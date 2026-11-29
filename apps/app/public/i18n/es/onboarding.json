@@ -1,0 +1,105 @@
+{
+  "onboarding": {
+    "consent": {
+      "title": "Tus datos de salud",
+      "logout": "Cerrar sesión",
+      "heading": "Antes de empezar",
+      "intro": "Para crear tu plan necesitamos tratar algunos datos que la ley considera de salud. Solo lo haremos con tu consentimiento explícito.",
+      "whatTitle": "Qué datos",
+      "whatText": "Altura, peso, porcentaje de grasa (opcional), nivel de actividad, lesiones o molestias que nos cuentes, restricciones alimentarias y tus registros de entrenamiento.",
+      "whyTitle": "Para qué",
+      "whyText": "Únicamente para personalizar tu plan de entrenamiento y tus recomendaciones de nutrición. No los vendemos ni los usamos para publicidad.",
+      "safeTitle": "Cómo los protegemos",
+      "safeText": "Se guardan cifrados en tránsito, solo tú puedes verlos y puedes descargarlos o borrarlos cuando quieras.",
+      "withdrawTitle": "Puedes retirarlo cuando quieras",
+      "withdrawText": "Puedes retirar este consentimiento en cualquier momento desde Ajustes. Dejaremos de usar tus datos de salud y podrás eliminarlos.",
+      "checkbox": "He leído la información y doy mi consentimiento explícito para que Corner trate mis datos de salud con estos fines.",
+      "accept": "Acepto y continúo",
+      "declineNote": "Sin este consentimiento no podemos personalizar tu plan. Si prefieres no darlo, puedes cerrar sesión."
+    },
+    "profile": {
+      "title": "Tu perfil",
+      "editTitle": "Editar perfil",
+      "stepOf": "Paso {{current}} de {{total}}",
+      "regenerate": "Regenerar mi plan",
+      "regenerateHelp": "Crea un plan nuevo con estos cambios. Tu plan actual se sustituirá.",
+      "saving": "Guardando…",
+      "save": "Guardar cambios",
+      "saveAndGenerate": "Guardar y crear mi plan"
+    },
+    "steps": {
+      "body": {
+        "title": "Sobre ti",
+        "subtitle": "Usamos estos datos para ajustar cargas, volumen y, si lo quieres, tu nutrición."
+      },
+      "training": {
+        "title": "Tu entrenamiento",
+        "subtitle": "Cuéntanos tu nivel, qué buscas y cómo es tu día a día."
+      },
+      "schedule": {
+        "title": "Tu disponibilidad",
+        "subtitle": "¿Cuántos días puedes entrenar y cuánto tiempo por sesión?"
+      },
+      "sports": {
+        "title": "Tus deportes",
+        "subtitle": "Elige al menos uno e indica tu nivel en cada uno."
+      },
+      "equipment": {
+        "title": "Tu material",
+        "subtitle": "Marca lo que tienes a mano para que el plan solo use ejercicios que puedas hacer."
+      },
+      "health": {
+        "title": "Salud y alimentación",
+        "subtitle": "Último paso: lesiones a tener en cuenta y preferencias de dieta."
+      }
+    },
+    "fields": {
+      "sex": "Sexo",
+      "heightCm": "Altura",
+      "weightKg": "Peso",
+      "bodyFatPct": "Grasa corporal (opcional)",
+      "level": "Nivel general",
+      "goal": "Objetivo principal",
+      "activityLevel": "Actividad diaria (fuera del entrenamiento)",
+      "daysPerWeek": "Días por semana",
+      "sessionMinutes": "Minutos por sesión",
+      "sportLevel": "Nivel en {{sport}}",
+      "injuriesNotes": "Lesiones o molestias (opcional)"
+    },
+    "help": {
+      "sex": "Lo usamos para estimar tus necesidades energéticas.",
+      "bodyFat": "Si no lo sabes, déjalo vacío (entre 3 y 60 %).",
+      "injuries": "Por ejemplo: «molestias en la rodilla derecha». Esto no sustituye la valoración de un profesional sanitario."
+    },
+    "activityHelp": {
+      "SEDENTARY": "Trabajo sentado y poco movimiento.",
+      "LIGHT": "Caminas algo a diario.",
+      "MODERATE": "Estás de pie o te mueves buena parte del día.",
+      "HIGH": "Trabajo físico o mucho movimiento.",
+      "VERY_HIGH": "Trabajo físico intenso a diario."
+    },
+    "validation": {
+      "required": "Este campo es obligatorio.",
+      "integer": "Introduce un número entero.",
+      "number": "Introduce un número válido.",
+      "range": "Entre {{min}} y {{max}}.",
+      "invalid": "Valor no válido.",
+      "sportRequired": "Elige al menos un deporte.",
+      "maxLength": "Máximo {{max}} caracteres."
+    },
+    "sports": {
+      "empty": "No hay deportes disponibles ahora mismo."
+    },
+    "equipment": {
+      "fullGymHelp": "Incluye todo el material: barras, mancuernas, máquinas, sacos…",
+      "noneHelp": "Solo ejercicios con tu peso corporal.",
+      "fullGymNotice": "Con «Gimnasio completo» damos por hecho que tienes acceso a todo el material, así que no hace falta marcar nada más.",
+      "optional": "Si no marcas nada, el plan usará solo ejercicios sin material."
+    },
+    "diet": {
+      "title": "Restricciones alimentarias",
+      "subtitle": "Adaptamos tus recomendaciones de nutrición a tu dieta, alergias o intolerancias.",
+      "locked": "Hazte premium para indicar tus restricciones alimentarias."
+    }
+  }
+}

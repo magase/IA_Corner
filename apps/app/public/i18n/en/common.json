@@ -1,0 +1,34 @@
+{
+  "common": {
+    "appName": "Corner",
+    "tabs": {
+      "plan": "Plan",
+      "workouts": "Log",
+      "exercises": "Exercises",
+      "nutrition": "Nutrition",
+      "wiki": "Wiki"
+    },
+    "actions": {
+      "save": "Save",
+      "cancel": "Cancel",
+      "close": "Close",
+      "retry": "Retry",
+      "continue": "Continue",
+      "back": "Back",
+      "delete": "Delete",
+      "edit": "Edit",
+      "search": "Search",
+      "generate": "Generate",
+      "seeMore": "See more",
+      "confirm": "Confirm"
+    },
+    "disclaimer": {
+      "nutrition": "General guidance only. It does not replace advice from a healthcare professional or registered dietitian.",
+      "supplement": "Check with a healthcare professional before taking supplements, especially if you have a medical condition or take medication."
+    },
+    "premium": "Premium",
+    "locked": "Premium feature",
+    "loading": "Loading…",
+    "empty": "Nothing here yet"
+  }
+}

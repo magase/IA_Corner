@@ -1,0 +1,89 @@
+.general ion-item {
+  --background: transparent;
+  --padding-start: 16px;
+  --inner-padding-end: 16px;
+  margin-bottom: 4px;
+}
+
+.section {
+  margin: 16px 0 4px;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.banner {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 0.9rem;
+}
+.banner.info {
+  background: rgba(var(--ion-color-tertiary-rgb), 0.15);
+  color: var(--ion-color-tertiary-tint);
+}
+.banner.warn {
+  background: rgba(var(--ion-color-warning-rgb), 0.15);
+  color: var(--ion-color-warning);
+}
+.banner.error {
+  background: rgba(var(--ion-color-danger-rgb), 0.15);
+  color: var(--ion-color-danger-tint);
+}
+
+.limit {
+  border: 1px solid var(--ion-color-warning);
+}
+
+.exercise {
+  margin-inline: 12px;
+}
+.ex-head {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+.ex-head ion-card-title {
+  font-size: 1.05rem;
+}
+
+.set {
+  border: 1px solid var(--ion-color-step-200, rgba(255, 255, 255, 0.12));
+  border-radius: 10px;
+  margin: 0 0 10px;
+  padding: 6px 10px 10px;
+}
+.set.invalid {
+  border-color: var(--ion-color-danger);
+}
+.set legend {
+  padding: 0 4px;
+  font-size: 0.8rem;
+  color: var(--ion-color-medium);
+}
+.set-fields {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+}
+.set-fields ion-input {
+  flex: 1 1 0;
+  min-width: 0;
+}
+.remove-set {
+  margin-top: 18px;
+}
+
+.searching {
+  display: flex;
+  justify-content: center;
+  padding: 12px;
+}
+
+.spacer {
+  height: 24px;
+}

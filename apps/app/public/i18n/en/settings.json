@@ -1,0 +1,60 @@
+{
+  "settings": {
+    "title": "Settings",
+    "account": {
+      "editProfile": "Edit athlete profile",
+      "goPremium": "Discover Premium",
+      "tierFree": "Free plan",
+      "tierPremium": "Premium"
+    },
+    "language": {
+      "title": "Language",
+      "es": "Español",
+      "en": "English"
+    },
+    "privacy": {
+      "title": "Privacy and data"
+    },
+    "consent": {
+      "label": "Consent for health data",
+      "hint": "Required to create your training and nutrition plans.",
+      "withdraw": {
+        "title": "Withdraw consent?",
+        "message": "If you withdraw it, we'll delete your athlete profile, your body metrics and your training and nutrition plans. Your workout log is kept. You can give consent again at any time from onboarding.",
+        "confirm": "Withdraw and delete",
+        "done": "Consent withdrawn. Your profile and plans have been deleted."
+      }
+    },
+    "data": {
+      "export": {
+        "label": "Export my data",
+        "hint": "Download a copy of your data as JSON.",
+        "done": "Export downloaded (corner-export.json)."
+      },
+      "delete": {
+        "label": "Delete my account",
+        "hint": "Permanently delete your account and all your data.",
+        "title": "Delete account",
+        "message": "This can't be undone: your account, profile, plans and log will be deleted. Enter your password to confirm.",
+        "password": "Password",
+        "confirm": "Delete permanently",
+        "passwordRequired": "Enter your password to delete your account.",
+        "done": "Your account has been deleted.",
+        "googleNote": "If you signed up with Google and have no password, deleting your account requires signing in with Google again, which isn't available in this version yet. Meanwhile you can withdraw consent and export your data."
+      }
+    },
+    "legal": {
+      "title": "Legal",
+      "terms": "Terms and conditions",
+      "privacy": "Privacy policy",
+      "soon": "You'll be able to read this here very soon."
+    },
+    "version": "Version",
+    "logout": {
+      "label": "Log out",
+      "title": "Log out?",
+      "message": "You'll need to log in again to use Corner.",
+      "confirm": "Log out"
+    }
+  }
+}

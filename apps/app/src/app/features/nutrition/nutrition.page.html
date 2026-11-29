@@ -1,0 +1,213 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>{{ 'nutrition.title' | translate }}</ion-title>
+    <ion-buttons slot="end">
+      <ion-button routerLink="/settings" [attr.aria-label]="'nutrition.settings' | translate">
+        <ion-icon slot="icon-only" name="settings-outline" aria-hidden="true" />
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-refresher slot="fixed" (ionRefresh)="onRefresh($event)">
+    <ion-refresher-content />
+  </ion-refresher>
+
+  @switch (store.state().status) {
+    @case ('loading') {
+      <corner-loading />
+    }
+    @case ('missing') {
+      <section class="cta-state">
+        <ion-icon name="restaurant" color="primary" aria-hidden="true" />
+        <h2>{{ 'nutrition.empty.title' | translate }}</h2>
+        <p>{{ 'nutrition.empty.text' | translate }}</p>
+        <ion-button expand="block" [disabled]="store.busy() !== null" (click)="generate()">
+          @if (store.busy() === 'GENERAL') {
+            <ion-spinner name="crescent" aria-hidden="true" />
+          }
+          {{ 'nutrition.empty.cta' | translate }}
+        </ion-button>
+      </section>
+    }
+    @case ('onboarding') {
+      <section class="cta-state" role="alert">
+        <ion-icon name="checkmark-circle" color="tertiary" aria-hidden="true" />
+        <h2>{{ 'nutrition.onboarding.title' | translate }}</h2>
+        <p>{{ 'nutrition.onboarding.text' | translate }}</p>
+        <ion-button expand="block" color="secondary" (click)="goOnboarding()">
+          {{ 'nutrition.onboarding.cta' | translate }}
+        </ion-button>
+      </section>
+    }
+    @case ('error') {
+      <corner-error [error]="store.error()" (retry)="store.load()" />
+    }
+  }
+
+  @if (store.view(); as v) {
+    <ion-card class="summary">
+      <ion-card-header>
+        <ion-card-subtitle>{{ 'nutrition.goal.label' | translate }}</ion-card-subtitle>
+        <ion-card-title>{{ v.goalKey | translate }}</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <ion-badge [color]="v.kind === 'CALCULATED' ? 'warning' : 'tertiary'">
+          {{ v.kindKey | translate }}
+        </ion-badge>
+        <ion-note class="updated">{{
+          'nutrition.updatedAt' | translate: { date: v.updatedAt }
+        }}</ion-note>
+        <ion-button
+          fill="clear"
+          size="small"
+          class="regen"
+          [disabled]="store.busy() !== null"
+          (click)="generate()"
+        >
+          <ion-icon slot="start" name="refresh" aria-hidden="true" />
+          {{ 'nutrition.actions.regenerate' | translate }}
+        </ion-button>
+      </ion-card-content>
+    </ion-card>
+
+    <corner-health-disclaimer kind="nutrition" />
+
+    <!-- Objetivos (premium) -->
+    @if (v.targets; as t) {
+      <ion-card class="targets">
+        <ion-card-header>
+          <ion-card-subtitle>{{ 'nutrition.targets.title' | translate }}</ion-card-subtitle>
+          <ion-card-title>
+            {{ 'nutrition.targets.kcal' | translate: { kcal: t.kcal } }}
+          </ion-card-title>
+        </ion-card-header>
+        <ion-card-content>
+          <ul class="macros">
+            @for (m of t.macros; track m.key) {
+              <li [class]="'macro macro--' + m.key">
+                <span class="macro__value">{{ m.grams }} g</span>
+                <span class="macro__label">{{ m.labelKey | translate }}</span>
+                <span class="macro__pct">{{ m.pct }} %</span>
+              </li>
+            }
+          </ul>
+          <p class="hint">{{ 'nutrition.targets.note' | translate }}</p>
+        </ion-card-content>
+      </ion-card>
+    }
+
+    <!-- Calculadora de macros -->
+    <ion-button
+      expand="block"
+      [color]="store.canCalculate() ? 'primary' : 'warning'"
+      [fill]="store.canCalculate() ? 'solid' : 'outline'"
+      [disabled]="store.busy() !== null"
+      (click)="calculate()"
+    >
+      @if (store.busy() === 'CALCULATED') {
+        <ion-spinner slot="start" name="crescent" aria-hidden="true" />
+      } @else {
+        <ion-icon
+          slot="start"
+          [name]="store.canCalculate() ? 'calculator' : 'lock-closed'"
+          aria-hidden="true"
+        />
+      }
+      {{
+        (v.targets ? 'nutrition.calculator.recalculate' : 'nutrition.calculator.cta') | translate
+      }}
+    </ion-button>
+    @if (!store.canCalculate()) {
+      <p class="hint center">{{ 'nutrition.calculator.lockedHint' | translate }}</p>
+    }
+
+    <!-- Recomendaciones -->
+    <h2 class="section-title">{{ 'nutrition.guidelines.title' | translate }}</h2>
+    <ion-list inset lines="full" class="guidelines">
+      @for (g of v.guidelines; track g.code) {
+        <ion-item>
+          <ion-icon slot="start" name="checkmark-circle" color="tertiary" aria-hidden="true" />
+          <ion-label class="ion-text-wrap">
+            <h3>{{ g.titleKey | translate }}</h3>
+            <p>{{ g.textKey | translate: g.params }}</p>
+          </ion-label>
+        </ion-item>
+      }
+    </ion-list>
+
+    <!-- Menú orientativo -->
+    @if (v.menu; as menu) {
+      <h2 class="section-title">{{ 'nutrition.menu.title' | translate }}</h2>
+      <ion-card class="menu">
+        <ion-card-header>
+          <ion-card-title>{{ menu.title }}</ion-card-title>
+          <ion-card-subtitle>{{ 'nutrition.menu.subtitle' | translate }}</ion-card-subtitle>
+        </ion-card-header>
+        <ion-card-content>
+          @for (s of menu.sections; track s.code) {
+            <div class="menu__section">
+              <h3>{{ s.labelKey | translate }}</h3>
+              <ul>
+                @for (item of s.items; track $index) {
+                  <li>{{ item }}</li>
+                }
+              </ul>
+            </div>
+          }
+        </ion-card-content>
+      </ion-card>
+    }
+
+    <!-- Suplementos -->
+    @if (v.supplements.length) {
+      <h2 class="section-title">{{ 'nutrition.supplements.title' | translate }}</h2>
+      <p class="hint">{{ 'nutrition.supplements.intro' | translate }}</p>
+      <corner-health-disclaimer kind="supplement" />
+      <ion-list inset lines="full">
+        @for (s of v.supplements; track s.slug) {
+          <ion-item
+            [routerLink]="s.link"
+            [button]="true"
+            [detail]="true"
+            [attr.aria-label]="('nutrition.supplements.readMore' | translate) + ': ' + s.title"
+          >
+            <ion-label class="ion-text-wrap">
+              <h3>{{ s.title }}</h3>
+              @if (s.reasonKey) {
+                <p>{{ s.reasonKey | translate }}</p>
+              }
+            </ion-label>
+          </ion-item>
+        }
+      </ion-list>
+    }
+
+    <!-- Próximamente / premium -->
+    <h2 class="section-title">{{ 'nutrition.teasers.title' | translate }}</h2>
+    <ion-list inset lines="full" class="teasers">
+      @for (t of teasers; track t.feature) {
+        <ion-item [button]="true" [detail]="false" (click)="openTeaser(t)">
+          <ion-icon slot="start" [name]="t.icon" color="warning" aria-hidden="true" />
+          <ion-label class="ion-text-wrap">
+            <h3>{{ 'nutrition.teasers.items.' + t.feature + '.title' | translate }}</h3>
+            <p>{{ 'nutrition.teasers.items.' + t.feature + '.text' | translate }}</p>
+          </ion-label>
+          @if (me.has(t.feature)) {
+            <ion-badge slot="end" color="medium">{{
+              'nutrition.teasers.soonBadge' | translate
+            }}</ion-badge>
+          } @else {
+            <ion-badge slot="end" color="warning">
+              <ion-icon name="lock-closed" aria-hidden="true" />
+              {{ (t.addOn ? 'nutrition.teasers.addOn' : 'common.premium') | translate }}
+            </ion-badge>
+          }
+        </ion-item>
+      }
+    </ion-list>
+  } @else if (store.state().status !== 'loading') {
+    <corner-health-disclaimer kind="nutrition" />
+  }
+</ion-content>

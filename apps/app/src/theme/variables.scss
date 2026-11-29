@@ -1,0 +1,49 @@
+/*
+ * Tema Corner: rojo (energía, golpeo), negro (fondo) y verde militar (disciplina).
+ * Modo oscuro siempre activo; contrastes AA sobre fondo negro.
+ */
+:root {
+  --ion-font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  --ion-background-color: #0b0b0c;
+  --ion-background-color-rgb: 11, 11, 12;
+  --ion-text-color: #f2f2f2;
+  --ion-text-color-rgb: 242, 242, 242;
+  --ion-card-background: #161618;
+  --ion-item-background: #161618;
+  --ion-toolbar-background: #0b0b0c;
+  --ion-tab-bar-background: #0b0b0c;
+  --ion-border-color: #2a2a2e;
+
+  /* Rojo Corner */
+  --ion-color-primary: #d7192a;
+  --ion-color-primary-rgb: 215, 25, 42;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #bd1625;
+  --ion-color-primary-tint: #db303f;
+
+  /* Verde militar */
+  --ion-color-secondary: #5b6b3a;
+  --ion-color-secondary-rgb: 91, 107, 58;
+  --ion-color-secondary-contrast: #ffffff;
+  --ion-color-secondary-contrast-rgb: 255, 255, 255;
+  --ion-color-secondary-shade: #505e33;
+  --ion-color-secondary-tint: #6b7a4e;
+
+  /* Verde militar claro para acentos sobre negro */
+  --ion-color-tertiary: #8a9a5b;
+  --ion-color-tertiary-rgb: 138, 154, 91;
+  --ion-color-tertiary-contrast: #0b0b0c;
+  --ion-color-tertiary-contrast-rgb: 11, 11, 12;
+  --ion-color-tertiary-shade: #798850;
+  --ion-color-tertiary-tint: #96a46b;
+
+  /* Premium */
+  --ion-color-warning: #e0a526;
+  --ion-color-warning-rgb: 224, 165, 38;
+  --ion-color-warning-contrast: #0b0b0c;
+  --ion-color-warning-contrast-rgb: 11, 11, 12;
+  --ion-color-warning-shade: #c59121;
+  --ion-color-warning-tint: #e3ae3c;
+}

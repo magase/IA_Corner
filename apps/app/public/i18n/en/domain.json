@@ -1,0 +1,134 @@
+{
+  "domain": {
+    "goal": {
+      "GENERAL_FITNESS": "General fitness",
+      "STRENGTH_POWER": "Strength and power",
+      "CONDITIONING": "Endurance and cardio",
+      "TECHNIQUE": "Technique",
+      "BODY_COMPOSITION": "Body composition"
+    },
+    "level": {
+      "BEGINNER": "Beginner",
+      "INTERMEDIATE": "Intermediate",
+      "ADVANCED": "Advanced",
+      "COMPETITOR": "Competitor"
+    },
+    "difficulty": {
+      "BEGINNER": "Beginner",
+      "INTERMEDIATE": "Intermediate",
+      "ADVANCED": "Advanced"
+    },
+    "sex": {
+      "MALE": "Male",
+      "FEMALE": "Female"
+    },
+    "activity": {
+      "SEDENTARY": "Sedentary",
+      "LIGHT": "Light",
+      "MODERATE": "Moderate",
+      "HIGH": "High",
+      "VERY_HIGH": "Very high"
+    },
+    "category": {
+      "STRENGTH": "Strength",
+      "PLYOMETRICS": "Plyometrics",
+      "MOBILITY": "Mobility",
+      "FLEXIBILITY": "Flexibility",
+      "SPORT_DRILL": "Sport drill"
+    },
+    "measure": {
+      "REPS": "Reps",
+      "TIME": "Time",
+      "ROUNDS": "Rounds",
+      "DISTANCE": "Distance"
+    },
+    "focus": {
+      "STRENGTH_FULL": "Full-body strength",
+      "STRENGTH_LOWER": "Lower-body strength",
+      "STRENGTH_UPPER": "Upper-body strength",
+      "POWER": "Power",
+      "SPORT_TECHNIQUE": "Technique",
+      "SPORT_CONDITIONING": "Conditioning",
+      "MOBILITY_RECOVERY": "Mobility and recovery"
+    },
+    "block": {
+      "WARMUP": "Warm-up",
+      "MAIN": "Main block",
+      "FINISHER": "Finisher",
+      "COOLDOWN": "Cool-down"
+    },
+    "weekday": {
+      "1": "Monday",
+      "2": "Tuesday",
+      "3": "Wednesday",
+      "4": "Thursday",
+      "5": "Friday",
+      "6": "Saturday",
+      "7": "Sunday"
+    },
+    "muscle": {
+      "NECK": "Neck",
+      "SHOULDERS": "Shoulders",
+      "CHEST": "Chest",
+      "UPPER_BACK": "Upper back",
+      "LATS": "Lats",
+      "LOWER_BACK": "Lower back",
+      "BICEPS": "Biceps",
+      "TRICEPS": "Triceps",
+      "FOREARMS": "Forearms",
+      "CORE": "Core",
+      "OBLIQUES": "Obliques",
+      "GLUTES": "Glutes",
+      "HIP_FLEXORS": "Hip flexors",
+      "ADDUCTORS": "Adductors",
+      "ABDUCTORS": "Abductors",
+      "QUADRICEPS": "Quads",
+      "HAMSTRINGS": "Hamstrings",
+      "CALVES": "Calves",
+      "FULL_BODY": "Full body"
+    },
+    "equipment": {
+      "NONE": "No equipment",
+      "DUMBBELLS": "Dumbbells",
+      "KETTLEBELL": "Kettlebell",
+      "BARBELL": "Barbell",
+      "RESISTANCE_BAND": "Resistance bands",
+      "PULL_UP_BAR": "Pull-up bar",
+      "HEAVY_BAG": "Heavy bag",
+      "JUMP_ROPE": "Jump rope",
+      "BOX": "Box or bench",
+      "MEDICINE_BALL": "Medicine ball",
+      "FULL_GYM": "Full gym"
+    },
+    "wikiCategory": {
+      "MACRONUTRIENT": "Macronutrients",
+      "MICRONUTRIENT": "Micronutrients",
+      "HYDRATION": "Hydration",
+      "SUPPLEMENT": "Supplements",
+      "TRAINING_CONCEPT": "Training"
+    },
+    "evidence": {
+      "STRONG": "Strong evidence",
+      "MODERATE": "Moderate evidence",
+      "LIMITED": "Limited evidence",
+      "INSUFFICIENT": "Insufficient evidence"
+    },
+    "wada": {
+      "PERMITTED": "Permitted (WADA)",
+      "PROHIBITED": "Prohibited (WADA)",
+      "MONITORED": "Monitored (WADA)",
+      "CHECK_PRODUCT": "Use certified products"
+    },
+    "diet": {
+      "VEGETARIAN": "Vegetarian",
+      "VEGAN": "Vegan",
+      "HALAL": "Halal",
+      "KOSHER": "Kosher",
+      "GLUTEN_FREE": "Gluten-free",
+      "LACTOSE_FREE": "Lactose-free",
+      "NUT_ALLERGY": "Nut allergy",
+      "SHELLFISH_ALLERGY": "Shellfish allergy",
+      "EGG_ALLERGY": "Egg allergy"
+    }
+  }
+}

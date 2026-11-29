@@ -1,0 +1,49 @@
+{
+  "exercises": {
+    "title": "Ejercicios",
+    "list": {
+      "searchPlaceholder": "Busca un ejercicio",
+      "searchLabel": "Buscar ejercicios",
+      "categoryLabel": "Categoría",
+      "all": "Todos",
+      "filtersLabel": "Filtros",
+      "difficulty": "Dificultad",
+      "any": "Cualquiera",
+      "sport": "Deporte",
+      "anySport": "Todos los deportes",
+      "onlyMyEquipment": "Solo lo que puedo hacer con mi material",
+      "equipmentUnavailable": "No hemos podido leer tu material. Revisa tu perfil e inténtalo de nuevo.",
+      "results": "Resultados: {{count}}",
+      "clearFilters": "Quitar filtros",
+      "empty": "No hay ejercicios que coincidan con tu búsqueda.",
+      "musclesLabel": "Músculos principales",
+      "equipmentLabel": "Material",
+      "loadMoreError": "No se han podido cargar más ejercicios.",
+      "loadingMore": "Cargando más ejercicios…"
+    },
+    "detail": {
+      "title": "Ejercicio",
+      "mediaSoon": "Vídeo próximamente",
+      "mediaSoonHint": "Mientras tanto, sigue los pasos de abajo.",
+      "steps": "Cómo se hace",
+      "mistakes": "Errores comunes",
+      "tips": "Consejos",
+      "muscles": "Músculos",
+      "primary": "Principales",
+      "secondary": "Secundarios",
+      "equipment": "Material",
+      "sports": "Deportes",
+      "defaults": {
+        "title": "Recomendado",
+        "sets": "{{value}}",
+        "setsLabel": "Series",
+        "reps": "{{value}}",
+        "repsLabel": "Repeticiones",
+        "seconds": "{{value}}",
+        "secondsLabel": "Duración",
+        "rest": "{{value}}",
+        "restLabel": "Descanso"
+      }
+    }
+  }
+}

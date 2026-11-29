@@ -1,0 +1,111 @@
+.auth {
+  max-width: 440px;
+  margin: 0 auto;
+  padding-bottom: 32px;
+}
+
+.brand {
+  text-align: center;
+  margin: 16px 0 24px;
+}
+
+.brand h1 {
+  margin: 0;
+  font-size: 2.25rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ion-color-primary);
+}
+
+.brand p {
+  margin: 6px 0 0;
+  color: var(--ion-color-medium);
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.hint {
+  margin: -6px 4px 0;
+  font-size: 0.8rem;
+  color: var(--ion-color-medium);
+  line-height: 1.4;
+}
+
+.hint ul {
+  margin: 4px 0 0;
+  padding-left: 18px;
+}
+
+.hint li.ok {
+  color: var(--ion-color-success);
+}
+
+.notice {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  padding: 12px;
+  border-radius: 10px;
+  background: rgba(var(--ion-color-secondary-rgb), 0.18);
+  border: 1px solid rgba(var(--ion-color-secondary-rgb), 0.5);
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+
+.notice ion-icon {
+  flex: none;
+  font-size: 18px;
+  color: var(--ion-color-tertiary);
+  margin-top: 1px;
+}
+
+.terms ion-checkbox {
+  --size: 22px;
+}
+
+.terms {
+  font-size: 0.9rem;
+}
+
+.field-error {
+  margin: -6px 4px 0;
+  font-size: 0.8rem;
+  color: var(--ion-color-danger);
+}
+
+.form-error {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(var(--ion-color-primary-rgb), 0.15);
+  color: var(--ion-color-primary-tint);
+  font-size: 0.9rem;
+}
+
+ion-button[type='submit'] {
+  margin-top: 6px;
+  --border-radius: 12px;
+  min-height: 48px;
+  font-weight: 700;
+}
+
+.switch {
+  text-align: center;
+  margin-top: 24px;
+  color: var(--ion-color-medium);
+}
+
+.switch a {
+  color: var(--ion-color-primary-tint);
+  font-weight: 600;
+  text-decoration: none;
+  margin-left: 4px;
+}

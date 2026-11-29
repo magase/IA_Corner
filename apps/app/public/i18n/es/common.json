@@ -1,0 +1,34 @@
+{
+  "common": {
+    "appName": "Corner",
+    "tabs": {
+      "plan": "Plan",
+      "workouts": "Registro",
+      "exercises": "Ejercicios",
+      "nutrition": "Nutrición",
+      "wiki": "Wiki"
+    },
+    "actions": {
+      "save": "Guardar",
+      "cancel": "Cancelar",
+      "close": "Cerrar",
+      "retry": "Reintentar",
+      "continue": "Continuar",
+      "back": "Atrás",
+      "delete": "Eliminar",
+      "edit": "Editar",
+      "search": "Buscar",
+      "generate": "Generar",
+      "seeMore": "Ver más",
+      "confirm": "Confirmar"
+    },
+    "disclaimer": {
+      "nutrition": "Información general orientativa. No sustituye el consejo de un profesional sanitario o dietista-nutricionista.",
+      "supplement": "Consulta a un profesional sanitario antes de tomar suplementos, sobre todo si tienes alguna patología o tomas medicación."
+    },
+    "premium": "Premium",
+    "locked": "Función premium",
+    "loading": "Cargando…",
+    "empty": "No hay nada todavía"
+  }
+}

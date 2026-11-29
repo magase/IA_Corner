@@ -1,0 +1,78 @@
+{
+  "premium": {
+    "title": "Premium",
+    "hero": {
+      "title": "Entrena como en tu esquina",
+      "subtitle": "Desbloquea las herramientas para planificar, medir y alimentar tu entrenamiento.",
+      "active": "Tienes Premium activo"
+    },
+    "sections": {
+      "core": "Incluido en Premium",
+      "addOns": "Add-ons",
+      "addOnsHint": "Complementos opcionales que se añaden a Premium."
+    },
+    "addOnBadge": "Add-on",
+    "included": "Incluido en tu plan",
+    "features": {
+      "AI_PERSONALIZED_PLAN": {
+        "title": "Plan personalizado con IA",
+        "text": "Describe lo que buscas y recibe un plan adaptado a tu deporte, nivel y material."
+      },
+      "ROUND_TIMER": {
+        "title": "Temporizador de asaltos",
+        "text": "Asaltos, descansos y avisos configurables para saco, sombra y sparring."
+      },
+      "CALENDAR": {
+        "title": "Calendario",
+        "text": "Organiza tus sesiones por semanas y no pierdas el ritmo."
+      },
+      "BODY_METRICS": {
+        "title": "Métricas corporales",
+        "text": "Sigue tu peso y tu composición corporal con gráficas de evolución."
+      },
+      "MACRO_CALCULATOR": {
+        "title": "Calculadora de calorías y macros",
+        "text": "Una estimación orientativa de tus calorías y macronutrientes diarios."
+      },
+      "MEAL_PLAN": {
+        "title": "Plan de comidas",
+        "text": "Menús semanales adaptados a tu objetivo y a tu entrenamiento."
+      },
+      "DIET_RESTRICTIONS": {
+        "title": "Restricciones alimentarias",
+        "text": "Tus planes tienen en cuenta si eres vegetariano, vegano o tienes intolerancias."
+      },
+      "RECIPES": {
+        "title": "Recetas",
+        "text": "Recetas sencillas para deportistas, con sus macros."
+      },
+      "FOOD_LOG": {
+        "title": "Diario de comidas",
+        "text": "Registra lo que comes y compáralo con tu objetivo."
+      }
+    },
+    "free": "El plan gratuito incluye tu plan de entrenamiento, el registro de hasta 10 entrenamientos, recomendaciones nutricionales generales y la wiki.",
+    "soon": {
+      "cta": "Próximamente",
+      "text": "Los pagos aún no están disponibles. Te avisaremos cuando puedas suscribirte.",
+      "toast": "Aún no se puede contratar Premium. ¡Muy pronto!"
+    },
+    "sheet": {
+      "title": "Función Premium",
+      "cta": "Ver Premium"
+    },
+    "reasons": {
+      "DEFAULT": "Esta función forma parte de Corner Premium.",
+      "WORKOUT_LOG_LIMIT": "Has llegado al límite de entrenamientos del plan gratuito. Borra alguno o pásate a Premium para registrar sin límite.",
+      "AI_PERSONALIZED_PLAN": "El plan personalizado con IA es una función Premium.",
+      "MACRO_CALCULATOR": "La calculadora de calorías y macros es una función Premium.",
+      "DIET_RESTRICTIONS": "Adaptar tus planes a restricciones alimentarias es una función Premium.",
+      "ROUND_TIMER": "El temporizador de asaltos es una función Premium.",
+      "CALENDAR": "El calendario de entrenamientos es una función Premium.",
+      "BODY_METRICS": "El seguimiento de métricas corporales es una función Premium.",
+      "MEAL_PLAN": "El plan de comidas es una función Premium.",
+      "RECIPES": "Las recetas son un add-on de Premium.",
+      "FOOD_LOG": "El diario de comidas es un add-on de Premium."
+    }
+  }
+}

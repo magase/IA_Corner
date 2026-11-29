@@ -1,0 +1,78 @@
+{
+  "premium": {
+    "title": "Premium",
+    "hero": {
+      "title": "Train like you have a corner",
+      "subtitle": "Unlock the tools to plan, track and fuel your training.",
+      "active": "Your Premium is active"
+    },
+    "sections": {
+      "core": "Included in Premium",
+      "addOns": "Add-ons",
+      "addOnsHint": "Optional extras you can add to Premium."
+    },
+    "addOnBadge": "Add-on",
+    "included": "Included in your plan",
+    "features": {
+      "AI_PERSONALIZED_PLAN": {
+        "title": "AI personalised plan",
+        "text": "Describe what you're after and get a plan tailored to your sport, level and equipment."
+      },
+      "ROUND_TIMER": {
+        "title": "Round timer",
+        "text": "Configurable rounds, rest and alerts for bag work, shadowboxing and sparring."
+      },
+      "CALENDAR": {
+        "title": "Calendar",
+        "text": "Plan your sessions week by week and keep your rhythm."
+      },
+      "BODY_METRICS": {
+        "title": "Body metrics",
+        "text": "Track your weight and body composition with progress charts."
+      },
+      "MACRO_CALCULATOR": {
+        "title": "Calorie and macro calculator",
+        "text": "A rough estimate of your daily calories and macronutrients."
+      },
+      "MEAL_PLAN": {
+        "title": "Meal plan",
+        "text": "Weekly menus tailored to your goal and training."
+      },
+      "DIET_RESTRICTIONS": {
+        "title": "Dietary restrictions",
+        "text": "Your plans take into account whether you're vegetarian, vegan or have intolerances."
+      },
+      "RECIPES": {
+        "title": "Recipes",
+        "text": "Simple recipes for athletes, with their macros."
+      },
+      "FOOD_LOG": {
+        "title": "Food log",
+        "text": "Log what you eat and compare it with your target."
+      }
+    },
+    "free": "The free plan includes your training plan, logging up to 10 workouts, general nutrition guidelines and the wiki.",
+    "soon": {
+      "cta": "Coming soon",
+      "text": "Payments aren't available yet. We'll let you know when you can subscribe.",
+      "toast": "Premium can't be purchased yet. Coming very soon!"
+    },
+    "sheet": {
+      "title": "Premium feature",
+      "cta": "See Premium"
+    },
+    "reasons": {
+      "DEFAULT": "This feature is part of Corner Premium.",
+      "WORKOUT_LOG_LIMIT": "You've reached the free plan's workout log limit. Delete some entries or go Premium to log without limits.",
+      "AI_PERSONALIZED_PLAN": "The AI personalised plan is a Premium feature.",
+      "MACRO_CALCULATOR": "The calorie and macro calculator is a Premium feature.",
+      "DIET_RESTRICTIONS": "Tailoring your plans to dietary restrictions is a Premium feature.",
+      "ROUND_TIMER": "The round timer is a Premium feature.",
+      "CALENDAR": "The training calendar is a Premium feature.",
+      "BODY_METRICS": "Body metrics tracking is a Premium feature.",
+      "MEAL_PLAN": "The meal plan is a Premium feature.",
+      "RECIPES": "Recipes are a Premium add-on.",
+      "FOOD_LOG": "The food log is a Premium add-on."
+    }
+  }
+}

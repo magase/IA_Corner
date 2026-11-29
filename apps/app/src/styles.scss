@@ -1,0 +1,21 @@
+@use './theme/variables';
+
+/* Ionic: estilos base */
+@import '@ionic/angular/css/core.css';
+@import '@ionic/angular/css/normalize.css';
+@import '@ionic/angular/css/structure.css';
+@import '@ionic/angular/css/typography.css';
+@import '@ionic/angular/css/padding.css';
+@import '@ionic/angular/css/flex-utils.css';
+@import '@ionic/angular/css/display.css';
+@import '@ionic/angular/css/palettes/dark.always.css';
+
+html,
+body {
+  background: var(--ion-background-color);
+}
+
+.corner-disclaimer {
+  font-size: 0.8rem;
+  color: var(--ion-color-medium);
+}

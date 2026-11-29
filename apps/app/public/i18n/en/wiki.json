@@ -1,0 +1,31 @@
+{
+  "wiki": {
+    "title": "Wiki",
+    "list": {
+      "searchPlaceholder": "Search for a topic",
+      "searchLabel": "Search the wiki",
+      "categoryLabel": "Category",
+      "all": "All",
+      "results": "Articles: {{count}}",
+      "empty": "There are no articles in this category yet.",
+      "emptySearch": "No articles match your search."
+    },
+    "article": {
+      "title": "Article",
+      "updated": "Updated {{date}}",
+      "sources": "Sources",
+      "opensNewTab": "(opens in a new tab)",
+      "related": "Related articles"
+    },
+    "supplement": {
+      "title": "Supplement facts",
+      "evidence": "Evidence",
+      "wada": "WADA",
+      "whatItIs": "What it is",
+      "purpose": "What it's for",
+      "dosage": "Typical dosage",
+      "timing": "When to take it",
+      "sideEffects": "Side effects"
+    }
+  }
+}

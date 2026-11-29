@@ -1,0 +1,105 @@
+{
+  "onboarding": {
+    "consent": {
+      "title": "Your health data",
+      "logout": "Log out",
+      "heading": "Before you start",
+      "intro": "To build your plan we need to process some data that the law considers health data. We'll only do so with your explicit consent.",
+      "whatTitle": "What data",
+      "whatText": "Height, weight, body fat percentage (optional), activity level, any injuries or aches you tell us about, dietary restrictions and your workout logs.",
+      "whyTitle": "What for",
+      "whyText": "Only to personalise your training plan and nutrition recommendations. We never sell it or use it for advertising.",
+      "safeTitle": "How we protect it",
+      "safeText": "It's encrypted in transit, only you can see it, and you can download or delete it whenever you like.",
+      "withdrawTitle": "You can withdraw it at any time",
+      "withdrawText": "You can withdraw this consent at any time from Settings. We'll stop using your health data and you'll be able to delete it.",
+      "checkbox": "I've read this information and give my explicit consent for Corner to process my health data for these purposes.",
+      "accept": "Accept and continue",
+      "declineNote": "Without this consent we can't personalise your plan. If you'd rather not give it, you can log out."
+    },
+    "profile": {
+      "title": "Your profile",
+      "editTitle": "Edit profile",
+      "stepOf": "Step {{current}} of {{total}}",
+      "regenerate": "Regenerate my plan",
+      "regenerateHelp": "Builds a new plan with these changes. Your current plan will be replaced.",
+      "saving": "Saving…",
+      "save": "Save changes",
+      "saveAndGenerate": "Save and build my plan"
+    },
+    "steps": {
+      "body": {
+        "title": "About you",
+        "subtitle": "We use this to tune loads, volume and, if you want, your nutrition."
+      },
+      "training": {
+        "title": "Your training",
+        "subtitle": "Tell us your level, what you're after and what your days look like."
+      },
+      "schedule": {
+        "title": "Your availability",
+        "subtitle": "How many days can you train and how long per session?"
+      },
+      "sports": {
+        "title": "Your sports",
+        "subtitle": "Pick at least one and set your level in each."
+      },
+      "equipment": {
+        "title": "Your equipment",
+        "subtitle": "Tick what you have available so your plan only uses exercises you can do."
+      },
+      "health": {
+        "title": "Health and diet",
+        "subtitle": "Last step: injuries to keep in mind and diet preferences."
+      }
+    },
+    "fields": {
+      "sex": "Sex",
+      "heightCm": "Height",
+      "weightKg": "Weight",
+      "bodyFatPct": "Body fat (optional)",
+      "level": "Overall level",
+      "goal": "Main goal",
+      "activityLevel": "Daily activity (outside training)",
+      "daysPerWeek": "Days per week",
+      "sessionMinutes": "Minutes per session",
+      "sportLevel": "{{sport}} level",
+      "injuriesNotes": "Injuries or aches (optional)"
+    },
+    "help": {
+      "sex": "We use it to estimate your energy needs.",
+      "bodyFat": "If you don't know it, leave it blank (between 3 and 60%).",
+      "injuries": "For example: \"sore right knee\". This doesn't replace an assessment by a healthcare professional."
+    },
+    "activityHelp": {
+      "SEDENTARY": "Desk job and little movement.",
+      "LIGHT": "You walk a bit every day.",
+      "MODERATE": "You're on your feet or moving for much of the day.",
+      "HIGH": "Physical job or lots of movement.",
+      "VERY_HIGH": "Hard physical work every day."
+    },
+    "validation": {
+      "required": "This field is required.",
+      "integer": "Enter a whole number.",
+      "number": "Enter a valid number.",
+      "range": "Between {{min}} and {{max}}.",
+      "invalid": "Invalid value.",
+      "sportRequired": "Pick at least one sport.",
+      "maxLength": "Maximum {{max}} characters."
+    },
+    "sports": {
+      "empty": "No sports are available right now."
+    },
+    "equipment": {
+      "fullGymHelp": "Includes everything: barbells, dumbbells, machines, bags…",
+      "noneHelp": "Bodyweight exercises only.",
+      "fullGymNotice": "With \"Full gym\" we assume you have access to all equipment, so there's no need to tick anything else.",
+      "optional": "If you don't tick anything, your plan will only use bodyweight exercises."
+    },
+    "diet": {
+      "title": "Dietary restrictions",
+      "subtitle": "We adapt your nutrition recommendations to your diet, allergies or intolerances.",
+      "locked": "Go premium to set your dietary restrictions."
+    }
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "plan": {
+    "title": "My plan",
+    "today": "Today",
+    "sessionsPerWeek": "{{count}} sessions per week",
+    "sourceAi": "AI personalized",
+    "exerciseCount": "{{count}} exercises",
+    "minutes": "~{{min}} min",
+    "noSessions": "This plan has no sessions.",
+    "actions": {
+      "regenerate": "Regenerate plan",
+      "settings": "Settings",
+      "ai": "AI personalized plan",
+      "generate": "Generate my plan"
+    },
+    "onboarding": {
+      "title": "Complete your profile",
+      "text": "We need your athlete profile and health consent to build your plan.",
+      "cta": "Complete profile"
+    },
+    "empty": {
+      "title": "You don't have a plan yet",
+      "text": "Generate a weekly plan tailored to your sport, level and equipment."
+    },
+    "regenerate": {
+      "title": "Regenerate your plan?",
+      "text": "A new plan will be built from your profile and will replace the current one.",
+      "confirm": "Regenerate"
+    },
+    "ai": {
+      "title": "AI personalized plan",
+      "text": "Tell us what to prioritise (e.g. more cardio before a fight, a sore knee…).",
+      "placeholder": "What should your plan take into account?"
+    },
+    "toast": {
+      "generated": "Plan generated"
+    },
+    "rx": {
+      "setsReps": "{{sets}} × {{reps}} reps",
+      "reps": "{{reps}} reps",
+      "setsTime": "{{sets}} × {{time}}",
+      "time": "{{time}}",
+      "sets": "{{sets}} sets",
+      "rounds": "{{rounds}} rounds",
+      "roundsTime": "{{rounds}} rounds × {{time}}",
+      "rest": "rest {{time}}"
+    },
+    "session": {
+      "title": "Session",
+      "log": "Log this session",
+      "notFound": "We couldn't find this session in your current plan."
+    },
+    "timer": {
+      "open": "Round timer",
+      "title": "Timer",
+      "phase": {
+        "ready": "Ready",
+        "work": "Round",
+        "rest": "Rest",
+        "done": "Done!"
+      },
+      "remaining": "Time remaining",
+      "roundOf": "Round {{round}} of {{rounds}}",
+      "start": "Start",
+      "resume": "Resume",
+      "pause": "Pause",
+      "reset": "Reset",
+      "roundSec": "Round length (s)",
+      "restSec": "Rest (s)",
+      "rounds": "Rounds",
+      "total": "Total time: {{time}}",
+      "invalid": "Rounds between {{roundMin}} and {{roundMax}} s, rest up to {{restMax}} s and up to {{roundsMax}} rounds."
+    }
+  }
+}

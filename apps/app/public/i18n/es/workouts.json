@@ -1,0 +1,99 @@
+{
+  "workouts": {
+    "title": "Registro",
+    "actions": { "new": "Registrar entreno" },
+    "view": { "list": "Lista", "calendar": "Calendario" },
+    "usage": {
+      "text": "Has usado {{used}} de {{limit}} registros del plan gratuito.",
+      "full": "Borra registros antiguos para añadir nuevos o hazte premium.",
+      "aria": "{{used}} de {{limit}} registros usados"
+    },
+    "empty": { "text": "Todavía no has registrado ningún entreno. ¡Empieza hoy!" },
+    "swipeHint": "Desliza un registro a la izquierda para borrarlo.",
+    "fromPlan": "Del plan",
+    "durationValue": "{{min}} min",
+    "rpeValue": "RPE {{rpe}}",
+    "feeling": {
+      "1": "Muy mal",
+      "2": "Mal",
+      "3": "Normal",
+      "4": "Bien",
+      "5": "Genial"
+    },
+    "delete": {
+      "title": "¿Borrar este registro?",
+      "text": "Se eliminará el entreno y todas sus series. No se puede deshacer.",
+      "done": "Registro borrado"
+    },
+    "deleteAll": {
+      "action": "Borrar todo el historial",
+      "title": "¿Borrar todo el historial?",
+      "text": "Se eliminarán tus {{count}} registros. No se puede deshacer.",
+      "done": "Se han borrado {{count}} registros"
+    },
+    "calendar": {
+      "prev": "Mes anterior",
+      "next": "Mes siguiente",
+      "count": "{{count}} entrenos",
+      "pickDay": "Elige un día con entrenos para ver sus registros.",
+      "dow": { "1": "L", "2": "M", "3": "X", "4": "J", "5": "V", "6": "S", "7": "D" }
+    },
+    "detail": {
+      "title": "Entreno",
+      "viewSession": "Ver la sesión del plan",
+      "noEntries": "Este registro no tiene ejercicios."
+    },
+    "fields": {
+      "performedAt": "Fecha y hora",
+      "durationMin": "Duración (min)",
+      "rpe": "Esfuerzo percibido (RPE 1-10)",
+      "feeling": "Sensaciones",
+      "notes": "Notas",
+      "notesPlaceholder": "¿Cómo ha ido? Molestias, técnica, objetivos…",
+      "optional": "Opcional",
+      "reps": "Reps",
+      "weightKg": "Peso (kg)",
+      "seconds": "Segundos",
+      "rounds": "Rounds"
+    },
+    "set": {
+      "label": "Serie {{n}}",
+      "reps": "{{n}} reps",
+      "seconds": "{{n}} s",
+      "rounds": "{{n}} rounds",
+      "weight": "{{n}} kg",
+      "rpe": "RPE {{n}}"
+    },
+    "new": {
+      "title": "Nuevo registro",
+      "fromSession": "Hemos rellenado los ejercicios con la sesión de tu plan. Ajusta lo que hayas hecho de verdad.",
+      "sessionMissing": "No hemos encontrado esa sesión en tu plan actual. Añade los ejercicios a mano.",
+      "exercises": "Ejercicios",
+      "noExercises": "Añade los ejercicios que has hecho.",
+      "addExercise": "Añadir ejercicio",
+      "removeExercise": "Quitar {{name}}",
+      "addSet": "Añadir serie",
+      "removeSet": "Quitar la serie {{n}}",
+      "save": "Guardar entreno",
+      "saved": "Entreno guardado",
+      "limit": {
+        "title": "Has llegado al límite del plan gratuito",
+        "text": "Puedes borrar registros antiguos de tu historial para liberar espacio y guardar este entreno.",
+        "cta": "Ir al historial"
+      }
+    },
+    "search": {
+      "title": "Añadir ejercicio",
+      "placeholder": "Buscar ejercicios",
+      "empty": "No hay ejercicios que coincidan."
+    },
+    "validation": {
+      "range": "Debe estar entre {{min}} y {{max}}.",
+      "performedAt": "Elige una fecha desde el año 2000 y no más de 24 h en el futuro.",
+      "emptySet": "Indica repeticiones, tiempo o rounds.",
+      "tooManyEntries": "Máximo {{max}} series por registro.",
+      "tooManySets": "Máximo {{max}} series por ejercicio.",
+      "fixErrors": "Revisa los campos marcados antes de guardar."
+    }
+  }
+}

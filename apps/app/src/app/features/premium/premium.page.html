@@ -1,0 +1,85 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/plan" [text]="'common.actions.back' | translate" />
+    </ion-buttons>
+    <ion-title>{{ 'premium.title' | translate }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <section class="hero">
+    <ion-icon name="diamond" color="warning" aria-hidden="true" />
+    <h1>{{ 'premium.hero.title' | translate }}</h1>
+    <p>{{ 'premium.hero.subtitle' | translate }}</p>
+    @if (me.isPremium()) {
+      <ion-badge color="warning">{{ 'premium.hero.active' | translate }}</ion-badge>
+    }
+  </section>
+
+  @if (reason(); as r) {
+    <aside class="reason" role="status">
+      <ion-icon name="lock-closed" color="warning" aria-hidden="true" />
+      <p>{{ 'premium.reasons.' + r.reason | translate }}</p>
+    </aside>
+  }
+
+  <h2 class="section-title">{{ 'premium.sections.core' | translate }}</h2>
+  <ul class="features">
+    @for (f of core; track f.id) {
+      <li class="feature" [class.feature--highlight]="reason()?.featureId === f.id">
+        <ion-icon [name]="f.icon" color="warning" aria-hidden="true" />
+        <div>
+          <h3>{{ 'premium.features.' + f.id + '.title' | translate }}</h3>
+          <p>{{ 'premium.features.' + f.id + '.text' | translate }}</p>
+        </div>
+        @if (me.has(f.id)) {
+          <ion-icon
+            class="owned"
+            name="checkmark-circle"
+            color="tertiary"
+            [attr.aria-label]="'premium.included' | translate"
+          />
+        }
+      </li>
+    }
+  </ul>
+
+  <h2 class="section-title">{{ 'premium.sections.addOns' | translate }}</h2>
+  <p class="hint">{{ 'premium.sections.addOnsHint' | translate }}</p>
+  <ul class="features">
+    @for (f of addOns; track f.id) {
+      <li class="feature" [class.feature--highlight]="reason()?.featureId === f.id">
+        <ion-icon [name]="f.icon" color="tertiary" aria-hidden="true" />
+        <div>
+          <h3>
+            {{ 'premium.features.' + f.id + '.title' | translate }}
+            <ion-badge color="tertiary">{{ 'premium.addOnBadge' | translate }}</ion-badge>
+          </h3>
+          <p>{{ 'premium.features.' + f.id + '.text' | translate }}</p>
+        </div>
+        @if (me.has(f.id)) {
+          <ion-icon
+            class="owned"
+            name="checkmark-circle"
+            color="tertiary"
+            [attr.aria-label]="'premium.included' | translate"
+          />
+        }
+      </li>
+    }
+  </ul>
+
+  <p class="hint center">{{ 'premium.free' | translate }}</p>
+</ion-content>
+
+@if (!me.isPremium()) {
+  <ion-footer>
+    <ion-toolbar class="cta">
+      <ion-button expand="block" color="warning" (click)="subscribe()">
+        {{ 'premium.soon.cta' | translate }}
+      </ion-button>
+      <p class="hint center">{{ 'premium.soon.text' | translate }}</p>
+    </ion-toolbar>
+  </ion-footer>
+}

@@ -1,0 +1,139 @@
+{
+  "nutrition": {
+    "title": "Nutrition",
+    "settings": "Settings",
+    "goal": {
+      "label": "Your goal"
+    },
+    "kind": {
+      "GENERAL": "General plan",
+      "CALCULATED": "With calories and macros"
+    },
+    "updatedAt": "Updated {{date}}",
+    "actions": {
+      "regenerate": "Refresh plan"
+    },
+    "empty": {
+      "title": "You don't have a nutrition plan yet",
+      "text": "Get guidelines tailored to your goal and training volume.",
+      "cta": "Create my nutrition plan"
+    },
+    "onboarding": {
+      "title": "Complete your profile",
+      "text": "To give you guidelines we need your consent to process health data and a few profile details.",
+      "cta": "Complete profile"
+    },
+    "targets": {
+      "title": "Your daily target",
+      "kcal": "{{kcal}} kcal per day",
+      "protein": "Protein",
+      "carbs": "Carbs",
+      "fat": "Fat",
+      "note": "This is a rough starting point. Adjust it based on your progress, hunger and performance, ideally with a registered dietitian."
+    },
+    "calculator": {
+      "cta": "Calculate my calories and macros",
+      "recalculate": "Recalculate calories and macros",
+      "lockedHint": "The calorie and macro calculator is a premium feature."
+    },
+    "guidelines": {
+      "title": "Guidelines",
+      "codes": {
+        "PROTEIN_RANGE": {
+          "title": "Daily protein",
+          "text": "Aim for {{min}}–{{max}} {{unit}} of body weight per day."
+        },
+        "PROTEIN_DISTRIBUTION": {
+          "title": "Spread your protein",
+          "text": "Split it across {{meals}} meals a day, about {{perMealGPerKg}} g/kg each."
+        },
+        "PLATE_METHOD": {
+          "title": "The plate method",
+          "text": "Fill half your plate with vegetables, a quarter with protein and a quarter with carbs, plus a little healthy fat."
+        },
+        "VEGETABLES_FRUIT": {
+          "title": "Fruit and vegetables",
+          "text": "Have at least {{servingsPerDay}} servings of fruit and vegetables a day, in a variety of colours."
+        },
+        "HYDRATION_DAILY": {
+          "title": "Hydration",
+          "text": "Drink water throughout the day and replace fluids after training. Pale urine is a good guide."
+        },
+        "PRE_WORKOUT_MEAL": {
+          "title": "Before training",
+          "text": "Have a meal with carbs and some protein {{hoursBefore}} h before, low in fat and fibre so it sits well."
+        },
+        "POST_WORKOUT_MEAL": {
+          "title": "After training",
+          "text": "Within {{hoursAfter}} h, have a meal with protein and carbs to recover."
+        },
+        "SLEEP": {
+          "title": "Rest",
+          "text": "Sleep {{hours}} h a night: sleep affects recovery, appetite and performance."
+        },
+        "CARBS_HIGH_VOLUME": {
+          "title": "Carbs for high volume",
+          "text": "With a high training volume, carbs usually sit around {{min}}–{{max}} {{unit}} per day. Fine-tune it with a professional."
+        },
+        "MODERATE_DEFICIT_ONLY": {
+          "title": "Only a moderate deficit",
+          "text": "If you want to lose fat, do it gradually, with a deficit of no more than {{maxPct}}%, while still performing well in training."
+        },
+        "SLIGHT_SURPLUS": {
+          "title": "A slight surplus",
+          "text": "To build strength and muscle, a small surplus of around {{pct}}% of what you burn is usually enough."
+        }
+      }
+    },
+    "menu": {
+      "title": "Sample menu",
+      "subtitle": "An example day. Adapt it to your tastes and schedule.",
+      "sections": {
+        "BREAKFAST": "Breakfast",
+        "MID_MORNING": "Mid-morning",
+        "LUNCH": "Lunch",
+        "SNACK": "Afternoon snack",
+        "PRE_WORKOUT": "Before training",
+        "POST_WORKOUT": "After training",
+        "DINNER": "Dinner",
+        "HYDRATION": "Hydration"
+      }
+    },
+    "supplements": {
+      "title": "Supplements you could consider",
+      "intro": "They're not essential: food comes first. Tap one to see the evidence and its WADA status.",
+      "readMore": "Read article",
+      "reasons": {
+        "STRENGTH_AND_REPEATED_EFFORTS": "May help with strength and repeated high-intensity efforts.",
+        "ONLY_IF_DIET_IS_SHORT_ON_PROTEIN": "Only if your meals don't cover your daily protein.",
+        "OPTIONAL_PERFORMANCE_CHECK_TOLERANCE": "Optional for performance. Check your tolerance and avoid it in the afternoon and evening.",
+        "LONG_OR_HOT_SESSIONS": "Useful in long or hot sessions to replace fluids and salts.",
+        "ONLY_IF_LOW_LEVELS_CONFIRMED": "Only if a blood test confirms low levels."
+      }
+    },
+    "teasers": {
+      "title": "More tools",
+      "addOn": "Add-on",
+      "soonBadge": "Coming soon",
+      "soon": "This will be available very soon.",
+      "items": {
+        "MEAL_PLAN": {
+          "title": "Weekly meal plan",
+          "text": "Menus for the whole week, tailored to your goals."
+        },
+        "RECIPES": {
+          "title": "Recipes",
+          "text": "Simple recipes for athletes, with their macros."
+        },
+        "FOOD_LOG": {
+          "title": "Food log",
+          "text": "Log what you eat and compare it with your target."
+        }
+      }
+    },
+    "toast": {
+      "generated": "Nutrition plan updated.",
+      "calculated": "We've calculated your calories and macros."
+    }
+  }
+}

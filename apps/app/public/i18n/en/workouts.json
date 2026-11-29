@@ -1,0 +1,99 @@
+{
+  "workouts": {
+    "title": "Log",
+    "actions": { "new": "Log a workout" },
+    "view": { "list": "List", "calendar": "Calendar" },
+    "usage": {
+      "text": "You've used {{used}} of {{limit}} logs on the free plan.",
+      "full": "Delete old logs to add new ones, or go premium.",
+      "aria": "{{used}} of {{limit}} logs used"
+    },
+    "empty": { "text": "You haven't logged any workouts yet. Start today!" },
+    "swipeHint": "Swipe a log to the left to delete it.",
+    "fromPlan": "From plan",
+    "durationValue": "{{min}} min",
+    "rpeValue": "RPE {{rpe}}",
+    "feeling": {
+      "1": "Awful",
+      "2": "Bad",
+      "3": "Okay",
+      "4": "Good",
+      "5": "Great"
+    },
+    "delete": {
+      "title": "Delete this log?",
+      "text": "The workout and all its sets will be removed. This can't be undone.",
+      "done": "Log deleted"
+    },
+    "deleteAll": {
+      "action": "Delete all history",
+      "title": "Delete all history?",
+      "text": "All your {{count}} logs will be removed. This can't be undone.",
+      "done": "{{count}} logs deleted"
+    },
+    "calendar": {
+      "prev": "Previous month",
+      "next": "Next month",
+      "count": "{{count}} workouts",
+      "pickDay": "Pick a day with workouts to see its logs.",
+      "dow": { "1": "M", "2": "T", "3": "W", "4": "T", "5": "F", "6": "S", "7": "S" }
+    },
+    "detail": {
+      "title": "Workout",
+      "viewSession": "View plan session",
+      "noEntries": "This log has no exercises."
+    },
+    "fields": {
+      "performedAt": "Date and time",
+      "durationMin": "Duration (min)",
+      "rpe": "Perceived effort (RPE 1-10)",
+      "feeling": "How you felt",
+      "notes": "Notes",
+      "notesPlaceholder": "How did it go? Niggles, technique, goals…",
+      "optional": "Optional",
+      "reps": "Reps",
+      "weightKg": "Weight (kg)",
+      "seconds": "Seconds",
+      "rounds": "Rounds"
+    },
+    "set": {
+      "label": "Set {{n}}",
+      "reps": "{{n}} reps",
+      "seconds": "{{n}} s",
+      "rounds": "{{n}} rounds",
+      "weight": "{{n}} kg",
+      "rpe": "RPE {{n}}"
+    },
+    "new": {
+      "title": "New log",
+      "fromSession": "We've filled in the exercises from your plan session. Adjust them to what you actually did.",
+      "sessionMissing": "We couldn't find that session in your current plan. Add the exercises manually.",
+      "exercises": "Exercises",
+      "noExercises": "Add the exercises you did.",
+      "addExercise": "Add exercise",
+      "removeExercise": "Remove {{name}}",
+      "addSet": "Add set",
+      "removeSet": "Remove set {{n}}",
+      "save": "Save workout",
+      "saved": "Workout saved",
+      "limit": {
+        "title": "You've reached the free plan limit",
+        "text": "You can delete old logs from your history to free up space and save this workout.",
+        "cta": "Go to history"
+      }
+    },
+    "search": {
+      "title": "Add exercise",
+      "placeholder": "Search exercises",
+      "empty": "No matching exercises."
+    },
+    "validation": {
+      "range": "Must be between {{min}} and {{max}}.",
+      "performedAt": "Pick a date from 2000 onwards and no more than 24 h in the future.",
+      "emptySet": "Enter reps, time or rounds.",
+      "tooManyEntries": "Up to {{max}} sets per log.",
+      "tooManySets": "Up to {{max}} sets per exercise.",
+      "fixErrors": "Check the highlighted fields before saving."
+    }
+  }
+}

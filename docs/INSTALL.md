@@ -139,6 +139,33 @@ curl -i http://localhost:3000/api/v1/health
 | `200 {"status":"ok","database":"up"}`         | Todo correcto                                                       |
 | `503 {"status":"degraded","database":"down"}` | La API funciona, pero no conecta con MySQL (repasa los pasos 4 y 5) |
 
+## 6 bis. Arrancar la app (web)
+
+Con la API en marcha (paso 6), en otra terminal:
+
+```bash
+npm start -w @corner/app
+```
+
+Abre **http://localhost:4200**. El servidor de desarrollo de Angular redirige `/api` a `http://localhost:3000`
+(`apps/app/proxy.conf.json`), así que la app y la API comparten origen y la cookie de sesión funciona sin CORS.
+
+Login con Google: pon el client ID web en `apps/app/src/environments/environment.ts` (`googleClientId`) y el mismo
+valor en `GOOGLE_CLIENT_ID` de `apps/api/.env`. Si está vacío, el botón de Google no aparece.
+
+### Móvil (Capacitor)
+
+```bash
+cd apps/app
+npx cap add android      # requiere Android Studio
+npx cap add ios          # requiere macOS con Xcode
+npm run cap:sync         # compila la web y la copia a los proyectos nativos
+npx cap open android     # o: npx cap open ios
+```
+
+En el móvil la app no tiene el proxy de desarrollo: en producción la API debe servirse desde un dominio HTTPS y
+añadirse a `CORS_ORIGINS` (`capacitor://localhost`, `http://localhost` ya vienen en `.env.example`).
+
 ## 7. Verificar la calidad
 
 Antes de hacer commit, o para comprobar la instalación:

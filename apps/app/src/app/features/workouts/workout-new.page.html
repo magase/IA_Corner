@@ -1,0 +1,289 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/workouts" [text]="'common.actions.back' | translate" />
+    </ion-buttons>
+    <ion-title>{{ 'workouts.new.title' | translate }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    @if (prefilling()) {
+      <corner-loading />
+    }
+
+    @if (linkedSession()) {
+      <p class="banner info ion-margin-horizontal">
+        {{ 'workouts.new.fromSession' | translate }}
+      </p>
+    }
+    @if (sessionMissing()) {
+      <p class="banner warn ion-margin-horizontal" role="status">
+        <ion-icon name="warning" aria-hidden="true" />
+        {{ 'workouts.new.sessionMissing' | translate }}
+      </p>
+    }
+
+    @if (limitReached()) {
+      <ion-card class="limit" color="dark" role="alert">
+        <ion-card-header>
+          <ion-card-title>{{ 'workouts.new.limit.title' | translate }}</ion-card-title>
+        </ion-card-header>
+        <ion-card-content>
+          <p>{{ 'workouts.new.limit.text' | translate }}</p>
+          <ion-button expand="block" fill="outline" color="warning" routerLink="/tabs/workouts">
+            {{ 'workouts.new.limit.cta' | translate }}
+          </ion-button>
+        </ion-card-content>
+      </ion-card>
+    }
+
+    <ion-list class="general" lines="none">
+      <ion-item>
+        <ion-input
+          formControlName="performedAt"
+          type="datetime-local"
+          fill="outline"
+          labelPlacement="stacked"
+          [max]="nowMax"
+          [label]="'workouts.fields.performedAt' | translate"
+          [errorText]="'workouts.validation.performedAt' | translate"
+        />
+      </ion-item>
+      <ion-item>
+        <ion-input
+          formControlName="durationMin"
+          type="number"
+          inputmode="numeric"
+          fill="outline"
+          labelPlacement="stacked"
+          [min]="limits.durationMin.min"
+          [max]="limits.durationMin.max"
+          [label]="'workouts.fields.durationMin' | translate"
+          [errorText]="'workouts.validation.range' | translate: limits.durationMin"
+        >
+          <span slot="end" aria-hidden="true">min</span>
+        </ion-input>
+      </ion-item>
+      <ion-item>
+        <ion-select
+          formControlName="rpe"
+          fill="outline"
+          labelPlacement="stacked"
+          interface="popover"
+          [label]="'workouts.fields.rpe' | translate"
+          [placeholder]="'workouts.fields.optional' | translate"
+        >
+          @for (n of rpeOptions; track n) {
+            <ion-select-option [value]="n">{{ n }}</ion-select-option>
+          }
+        </ion-select>
+      </ion-item>
+      <ion-item>
+        <ion-select
+          formControlName="feeling"
+          fill="outline"
+          labelPlacement="stacked"
+          interface="popover"
+          [label]="'workouts.fields.feeling' | translate"
+          [placeholder]="'workouts.fields.optional' | translate"
+        >
+          @for (n of feelingOptions; track n) {
+            <ion-select-option [value]="n">{{
+              'workouts.feeling.' + n | translate
+            }}</ion-select-option>
+          }
+        </ion-select>
+      </ion-item>
+      <ion-item>
+        <ion-textarea
+          formControlName="notes"
+          fill="outline"
+          labelPlacement="stacked"
+          [autoGrow]="true"
+          [counter]="true"
+          [maxlength]="maxNotes"
+          [label]="'workouts.fields.notes' | translate"
+          [placeholder]="'workouts.fields.notesPlaceholder' | translate"
+        />
+      </ion-item>
+    </ion-list>
+
+    <h2 class="section ion-padding-horizontal">{{ 'workouts.new.exercises' | translate }}</h2>
+
+    @for (ex of exercises.controls; track ex; let ei = $index) {
+      <ion-card class="exercise">
+        <ion-card-header class="ex-head">
+          <div>
+            <ion-card-title>{{ ex.controls.name.value }}</ion-card-title>
+            <ion-card-subtitle>{{
+              'domain.measure.' + ex.controls.measureType.value | translate
+            }}</ion-card-subtitle>
+          </div>
+          <ion-button
+            fill="clear"
+            color="medium"
+            (click)="removeExercise(ei)"
+            [attr.aria-label]="
+              'workouts.new.removeExercise' | translate: { name: ex.controls.name.value }
+            "
+          >
+            <ion-icon slot="icon-only" name="close-circle" aria-hidden="true" />
+          </ion-button>
+        </ion-card-header>
+        <ion-card-content>
+          @for (s of ex.controls.sets.controls; track s; let si = $index) {
+            <fieldset class="set" [class.invalid]="s.errors?.['emptySet'] && s.touched">
+              <legend>{{ 'workouts.set.label' | translate: { n: si + 1 } }}</legend>
+              <div class="set-fields">
+                @for (f of fields(ex.controls.measureType.value); track f) {
+                  <ion-input
+                    [formControl]="s.controls[f]"
+                    type="number"
+                    [inputmode]="f === 'weightKg' ? 'decimal' : 'numeric'"
+                    fill="outline"
+                    labelPlacement="stacked"
+                    [min]="limits[f].min"
+                    [max]="limits[f].max"
+                    [step]="f === 'weightKg' ? '0.5' : '1'"
+                    [label]="'workouts.fields.' + f | translate"
+                    [errorText]="'workouts.validation.range' | translate: limits[f]"
+                  />
+                }
+                <ion-button
+                  fill="clear"
+                  color="medium"
+                  class="remove-set"
+                  (click)="removeSet(ex, si)"
+                  [attr.aria-label]="'workouts.new.removeSet' | translate: { n: si + 1 }"
+                >
+                  <ion-icon slot="icon-only" name="remove-circle-outline" aria-hidden="true" />
+                </ion-button>
+              </div>
+              @if (s.errors?.['emptySet'] && s.touched) {
+                <ion-note color="danger" role="alert">{{
+                  'workouts.validation.emptySet' | translate
+                }}</ion-note>
+              }
+            </fieldset>
+          }
+          <ion-button
+            fill="clear"
+            size="small"
+            color="tertiary"
+            (click)="addSet(ex)"
+            [disabled]="ex.controls.sets.length >= maxSets"
+          >
+            <ion-icon slot="start" name="add-circle-outline" aria-hidden="true" />
+            {{ 'workouts.new.addSet' | translate }}
+          </ion-button>
+        </ion-card-content>
+      </ion-card>
+    } @empty {
+      @if (!prefilling()) {
+        <corner-empty>{{ 'workouts.new.noExercises' | translate }}</corner-empty>
+      }
+    }
+
+    @if (exercises.errors?.['tooManyEntries']; as e) {
+      <ion-note class="ion-padding-horizontal" color="danger" role="alert">{{
+        'workouts.validation.tooManyEntries' | translate: e
+      }}</ion-note>
+    }
+    @if (exercises.errors?.['tooManySets']; as e) {
+      <ion-note class="ion-padding-horizontal" color="danger" role="alert">{{
+        'workouts.validation.tooManySets' | translate: e
+      }}</ion-note>
+    }
+
+    <div class="ion-padding">
+      <ion-button expand="block" fill="outline" color="tertiary" (click)="openSearch()">
+        <ion-icon slot="start" name="add" aria-hidden="true" />
+        {{ 'workouts.new.addExercise' | translate }}
+      </ion-button>
+    </div>
+
+    @if (submitError(); as err) {
+      <p class="banner error ion-margin-horizontal" role="alert">{{ err.i18nKey | translate }}</p>
+    }
+    @if (form.invalid && form.touched) {
+      <p class="banner error ion-margin-horizontal" role="alert">
+        {{ 'workouts.validation.fixErrors' | translate }}
+      </p>
+    }
+    <div class="spacer"></div>
+  </form>
+
+  <ion-modal [isOpen]="searchOpen()" (didDismiss)="searchOpen.set(false)">
+    <ng-template>
+      <ion-header>
+        <ion-toolbar>
+          <ion-title>{{ 'workouts.search.title' | translate }}</ion-title>
+          <ion-buttons slot="end">
+            <ion-button (click)="searchOpen.set(false)">{{
+              'common.actions.close' | translate
+            }}</ion-button>
+          </ion-buttons>
+        </ion-toolbar>
+        <ion-toolbar>
+          <ion-searchbar
+            [value]="query()"
+            [debounce]="0"
+            [placeholder]="'workouts.search.placeholder' | translate"
+            [attr.aria-label]="'workouts.search.placeholder' | translate"
+            (ionInput)="onSearch($event)"
+          />
+        </ion-toolbar>
+      </ion-header>
+      <ion-content>
+        @if (searching() && !results().length) {
+          <corner-loading />
+        } @else if (searchError(); as err) {
+          <p class="banner error ion-margin" role="alert">{{ err.i18nKey | translate }}</p>
+        } @else {
+          <ion-list>
+            @for (e of results(); track e.slug) {
+              <ion-item button detail="false" (click)="pickExercise(e)">
+                <ion-label>
+                  <h3>{{ e.name }}</h3>
+                  <p>
+                    {{ 'domain.category.' + e.category | translate }} ·
+                    {{ 'domain.measure.' + e.measureType | translate }}
+                  </p>
+                </ion-label>
+                <ion-icon
+                  slot="end"
+                  name="add-circle-outline"
+                  color="tertiary"
+                  aria-hidden="true"
+                />
+              </ion-item>
+            } @empty {
+              <corner-empty>{{ 'workouts.search.empty' | translate }}</corner-empty>
+            }
+          </ion-list>
+          @if (searching()) {
+            <div class="searching"><ion-spinner name="dots" /></div>
+          }
+        }
+      </ion-content>
+    </ng-template>
+  </ion-modal>
+</ion-content>
+
+<ion-footer>
+  <ion-toolbar>
+    <ion-button
+      expand="block"
+      class="ion-margin-horizontal"
+      [disabled]="saving() || prefilling()"
+      (click)="submit()"
+    >
+      @if (saving()) {
+        <ion-spinner name="crescent" slot="start" />
+      }
+      {{ 'workouts.new.save' | translate }}
+    </ion-button>
+  </ion-toolbar>
+</ion-footer>

@@ -1,0 +1,75 @@
+{
+  "plan": {
+    "title": "Mi plan",
+    "today": "Hoy",
+    "sessionsPerWeek": "{{count}} sesiones por semana",
+    "sourceAi": "Personalizado con IA",
+    "exerciseCount": "{{count}} ejercicios",
+    "minutes": "~{{min}} min",
+    "noSessions": "Este plan no tiene sesiones.",
+    "actions": {
+      "regenerate": "Regenerar plan",
+      "settings": "Ajustes",
+      "ai": "Plan personalizado con IA",
+      "generate": "Generar mi plan"
+    },
+    "onboarding": {
+      "title": "Completa tu perfil",
+      "text": "Necesitamos tu perfil de atleta y tu consentimiento de salud para crear tu plan.",
+      "cta": "Completar perfil"
+    },
+    "empty": {
+      "title": "Aún no tienes plan",
+      "text": "Genera un plan semanal adaptado a tu deporte, nivel y material."
+    },
+    "regenerate": {
+      "title": "¿Regenerar el plan?",
+      "text": "Se creará un plan nuevo a partir de tu perfil y sustituirá al actual.",
+      "confirm": "Regenerar"
+    },
+    "ai": {
+      "title": "Plan personalizado con IA",
+      "text": "Cuéntanos qué quieres priorizar (p. ej., más cardio antes de un combate, rodilla delicada…).",
+      "placeholder": "Qué quieres que tenga en cuenta tu plan"
+    },
+    "toast": {
+      "generated": "Plan generado"
+    },
+    "rx": {
+      "setsReps": "{{sets}} × {{reps}} reps",
+      "reps": "{{reps}} reps",
+      "setsTime": "{{sets}} × {{time}}",
+      "time": "{{time}}",
+      "sets": "{{sets}} series",
+      "rounds": "{{rounds}} rounds",
+      "roundsTime": "{{rounds}} rounds × {{time}}",
+      "rest": "descanso {{time}}"
+    },
+    "session": {
+      "title": "Sesión",
+      "log": "Registrar esta sesión",
+      "notFound": "No encontramos esta sesión en tu plan actual."
+    },
+    "timer": {
+      "open": "Temporizador de rounds",
+      "title": "Temporizador",
+      "phase": {
+        "ready": "Preparado",
+        "work": "Round",
+        "rest": "Descanso",
+        "done": "¡Terminado!"
+      },
+      "remaining": "Tiempo restante",
+      "roundOf": "Round {{round}} de {{rounds}}",
+      "start": "Empezar",
+      "resume": "Reanudar",
+      "pause": "Pausa",
+      "reset": "Reiniciar",
+      "roundSec": "Duración del round (s)",
+      "restSec": "Descanso (s)",
+      "rounds": "Rounds",
+      "total": "Tiempo total: {{time}}",
+      "invalid": "Round entre {{roundMin}} y {{roundMax}} s, descanso hasta {{restMax}} s y hasta {{roundsMax}} rounds."
+    }
+  }
+}

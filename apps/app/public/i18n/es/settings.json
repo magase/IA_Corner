@@ -1,0 +1,60 @@
+{
+  "settings": {
+    "title": "Ajustes",
+    "account": {
+      "editProfile": "Editar perfil deportivo",
+      "goPremium": "Descubre Premium",
+      "tierFree": "Plan gratuito",
+      "tierPremium": "Premium"
+    },
+    "language": {
+      "title": "Idioma",
+      "es": "Español",
+      "en": "English"
+    },
+    "privacy": {
+      "title": "Privacidad y datos"
+    },
+    "consent": {
+      "label": "Consentimiento para datos de salud",
+      "hint": "Necesario para generar tus planes de entrenamiento y nutrición.",
+      "withdraw": {
+        "title": "¿Retirar el consentimiento?",
+        "message": "Si lo retiras, eliminaremos tu perfil deportivo, tus métricas corporales y tus planes de entrenamiento y nutrición. Tu registro de entrenamientos se conserva. Podrás volver a darlo cuando quieras desde el onboarding.",
+        "confirm": "Retirar y eliminar",
+        "done": "Consentimiento retirado. Hemos eliminado tu perfil y tus planes."
+      }
+    },
+    "data": {
+      "export": {
+        "label": "Exportar mis datos",
+        "hint": "Descarga una copia de tus datos en formato JSON.",
+        "done": "Exportación descargada (corner-export.json)."
+      },
+      "delete": {
+        "label": "Eliminar mi cuenta",
+        "hint": "Borra tu cuenta y todos tus datos de forma permanente.",
+        "title": "Eliminar cuenta",
+        "message": "Esta acción es irreversible: se borrarán tu cuenta, tu perfil, tus planes y tu registro. Introduce tu contraseña para confirmar.",
+        "password": "Contraseña",
+        "confirm": "Eliminar definitivamente",
+        "passwordRequired": "Introduce tu contraseña para eliminar la cuenta.",
+        "done": "Tu cuenta se ha eliminado.",
+        "googleNote": "Si creaste tu cuenta con Google y no tienes contraseña, eliminarla requiere volver a identificarte con Google, algo que aún no está disponible en esta versión. Mientras tanto puedes retirar el consentimiento y exportar tus datos."
+      }
+    },
+    "legal": {
+      "title": "Legal",
+      "terms": "Términos y condiciones",
+      "privacy": "Política de privacidad",
+      "soon": "Muy pronto podrás consultarlo aquí."
+    },
+    "version": "Versión",
+    "logout": {
+      "label": "Cerrar sesión",
+      "title": "¿Cerrar sesión?",
+      "message": "Tendrás que volver a iniciar sesión para usar Corner.",
+      "confirm": "Cerrar sesión"
+    }
+  }
+}

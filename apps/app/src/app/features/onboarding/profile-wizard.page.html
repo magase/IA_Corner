@@ -1,0 +1,388 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    @if (editing()) {
+      <ion-buttons slot="start">
+        <ion-back-button defaultHref="/settings" [text]="'common.actions.back' | translate" />
+      </ion-buttons>
+    }
+    <ion-title>{{
+      (editing() ? 'onboarding.profile.editTitle' : 'onboarding.profile.title') | translate
+    }}</ion-title>
+  </ion-toolbar>
+  @if (!loading() && !loadError()) {
+    <ion-progress-bar
+      color="primary"
+      [value]="progress()"
+      [attr.aria-label]="
+        'onboarding.profile.stepOf' | translate: { current: step() + 1, total: steps.length }
+      "
+    />
+  }
+</ion-header>
+
+<ion-content class="ion-padding">
+  @if (loading()) {
+    <corner-loading />
+  } @else if (loadError()) {
+    <corner-error [error]="loadError()" (retry)="load()" />
+  } @else {
+    <div class="wrap">
+      <p class="step-count">
+        {{ 'onboarding.profile.stepOf' | translate: { current: step() + 1, total: steps.length } }}
+      </p>
+      <h1 class="step-title">{{ 'onboarding.steps.' + stepName() + '.title' | translate }}</h1>
+      <p class="step-sub">{{ 'onboarding.steps.' + stepName() + '.subtitle' | translate }}</p>
+
+      <form [formGroup]="form" (ngSubmit)="next()" novalidate>
+        @switch (stepName()) {
+          @case ('body') {
+            <div formGroupName="body" class="fields">
+              <div class="field">
+                <span class="label" id="lbl-sex">{{ 'onboarding.fields.sex' | translate }}</span>
+                <ion-segment formControlName="sex" aria-labelledby="lbl-sex">
+                  @for (s of sexes; track s) {
+                    <ion-segment-button [value]="s">
+                      <ion-label>{{ 'domain.sex.' + s | translate }}</ion-label>
+                    </ion-segment-button>
+                  }
+                </ion-segment>
+                <p class="help">{{ 'onboarding.help.sex' | translate }}</p>
+                @if (radioInvalid('sex')) {
+                  <p class="field-error" role="alert">
+                    {{ 'onboarding.validation.required' | translate }}
+                  </p>
+                }
+              </div>
+              <ion-input
+                formControlName="heightCm"
+                type="number"
+                inputmode="numeric"
+                fill="outline"
+                labelPlacement="floating"
+                [min]="ranges.heightCm.min"
+                [max]="ranges.heightCm.max"
+                [label]="'onboarding.fields.heightCm' | translate"
+                [helperText]="'onboarding.validation.range' | translate: ranges.heightCm"
+                [errorText]="numericError('body', 'heightCm') | translate: ranges.heightCm"
+              >
+                <span slot="end" aria-hidden="true">cm</span>
+              </ion-input>
+              <ion-input
+                formControlName="weightKg"
+                type="number"
+                inputmode="decimal"
+                step="0.1"
+                fill="outline"
+                labelPlacement="floating"
+                [min]="ranges.weightKg.min"
+                [max]="ranges.weightKg.max"
+                [label]="'onboarding.fields.weightKg' | translate"
+                [helperText]="'onboarding.validation.range' | translate: ranges.weightKg"
+                [errorText]="numericError('body', 'weightKg') | translate: ranges.weightKg"
+              >
+                <span slot="end" aria-hidden="true">kg</span>
+              </ion-input>
+              <ion-input
+                formControlName="bodyFatPct"
+                type="number"
+                inputmode="decimal"
+                step="0.1"
+                fill="outline"
+                labelPlacement="floating"
+                [min]="ranges.bodyFatPct.min"
+                [max]="ranges.bodyFatPct.max"
+                [label]="'onboarding.fields.bodyFatPct' | translate"
+                [helperText]="'onboarding.help.bodyFat' | translate"
+                [errorText]="numericError('body', 'bodyFatPct') | translate: ranges.bodyFatPct"
+              >
+                <span slot="end" aria-hidden="true">%</span>
+              </ion-input>
+            </div>
+          }
+
+          @case ('training') {
+            <div formGroupName="training" class="fields">
+              <ion-list class="choice" lines="full">
+                <ion-radio-group formControlName="level" aria-labelledby="lbl-level">
+                  <div class="list-head" id="lbl-level">
+                    {{ 'onboarding.fields.level' | translate }}
+                  </div>
+                  @for (l of levels; track l) {
+                    <ion-item>
+                      <ion-radio [value]="l" justify="space-between">
+                        {{ 'domain.level.' + l | translate }}
+                      </ion-radio>
+                    </ion-item>
+                  }
+                </ion-radio-group>
+              </ion-list>
+              @if (radioInvalid('level')) {
+                <p class="field-error" role="alert">
+                  {{ 'onboarding.validation.required' | translate }}
+                </p>
+              }
+
+              <ion-list class="choice" lines="full">
+                <ion-radio-group formControlName="goal" aria-labelledby="lbl-goal">
+                  <div class="list-head" id="lbl-goal">
+                    {{ 'onboarding.fields.goal' | translate }}
+                  </div>
+                  @for (g of goals; track g) {
+                    <ion-item>
+                      <ion-radio [value]="g" justify="space-between">
+                        {{ 'domain.goal.' + g | translate }}
+                      </ion-radio>
+                    </ion-item>
+                  }
+                </ion-radio-group>
+              </ion-list>
+              @if (radioInvalid('goal')) {
+                <p class="field-error" role="alert">
+                  {{ 'onboarding.validation.required' | translate }}
+                </p>
+              }
+
+              <ion-list class="choice" lines="full">
+                <ion-radio-group formControlName="activityLevel" aria-labelledby="lbl-activity">
+                  <div class="list-head" id="lbl-activity">
+                    {{ 'onboarding.fields.activityLevel' | translate }}
+                  </div>
+                  @for (a of activityLevels; track a) {
+                    <ion-item>
+                      <ion-radio [value]="a" justify="space-between">
+                        <ion-label>
+                          {{ 'domain.activity.' + a | translate }}
+                          <p>{{ 'onboarding.activityHelp.' + a | translate }}</p>
+                        </ion-label>
+                      </ion-radio>
+                    </ion-item>
+                  }
+                </ion-radio-group>
+              </ion-list>
+              @if (radioInvalid('activityLevel')) {
+                <p class="field-error" role="alert">
+                  {{ 'onboarding.validation.required' | translate }}
+                </p>
+              }
+            </div>
+          }
+
+          @case ('schedule') {
+            <div formGroupName="schedule" class="fields">
+              <div class="field">
+                <span class="label" id="lbl-days">
+                  {{ 'onboarding.fields.daysPerWeek' | translate }}:
+                  <strong>{{ form.controls.schedule.controls.daysPerWeek.value }}</strong>
+                </span>
+                <ion-range
+                  formControlName="daysPerWeek"
+                  aria-labelledby="lbl-days"
+                  [min]="ranges.daysPerWeek.min"
+                  [max]="ranges.daysPerWeek.max"
+                  [step]="1"
+                  [snaps]="true"
+                  [ticks]="true"
+                  [pin]="true"
+                >
+                  <span slot="start" aria-hidden="true">1</span>
+                  <span slot="end" aria-hidden="true">7</span>
+                </ion-range>
+              </div>
+              <ion-input
+                formControlName="sessionMinutes"
+                type="number"
+                inputmode="numeric"
+                step="5"
+                fill="outline"
+                labelPlacement="floating"
+                [min]="ranges.sessionMinutes.min"
+                [max]="ranges.sessionMinutes.max"
+                [label]="'onboarding.fields.sessionMinutes' | translate"
+                [helperText]="'onboarding.validation.range' | translate: ranges.sessionMinutes"
+                [errorText]="
+                  numericError('schedule', 'sessionMinutes') | translate: ranges.sessionMinutes
+                "
+              >
+                <span slot="end" aria-hidden="true">min</span>
+              </ion-input>
+            </div>
+          }
+
+          @case ('sports') {
+            <ion-list class="choice" lines="full">
+              @for (s of sports(); track s.code) {
+                <ion-item>
+                  <ion-checkbox
+                    justify="space-between"
+                    [checked]="isSportSelected(s.code)"
+                    (ionChange)="onToggleSport(s.code)"
+                  >
+                    <ion-label>
+                      {{ s.name }}
+                      <p>{{ s.description }}</p>
+                    </ion-label>
+                  </ion-checkbox>
+                </ion-item>
+                @if (isSportSelected(s.code)) {
+                  <ion-item class="sub-item">
+                    <ion-select
+                      interface="popover"
+                      [label]="'onboarding.fields.sportLevel' | translate: { sport: s.name }"
+                      [value]="sportLevel(s.code)"
+                      (ionChange)="onSportLevel(s.code, $event.detail.value)"
+                    >
+                      @for (l of levels; track l) {
+                        <ion-select-option [value]="l">{{
+                          'domain.level.' + l | translate
+                        }}</ion-select-option>
+                      }
+                    </ion-select>
+                  </ion-item>
+                }
+              } @empty {
+                <ion-item>
+                  <ion-label>{{ 'onboarding.sports.empty' | translate }}</ion-label>
+                </ion-item>
+              }
+            </ion-list>
+            @if (sportsInvalid()) {
+              <p class="field-error" role="alert">
+                {{ 'onboarding.validation.sportRequired' | translate }}
+              </p>
+            }
+          }
+
+          @case ('equipment') {
+            <ion-list class="choice" lines="full">
+              @for (e of equipmentList(); track e.code) {
+                <ion-item>
+                  <ion-checkbox
+                    justify="space-between"
+                    [checked]="selectedEquipment().includes(e.code)"
+                    (ionChange)="onToggleEquipment(e.code)"
+                  >
+                    <ion-label>
+                      {{ e.name }}
+                      @if (e.code === 'FULL_GYM') {
+                        <p>{{ 'onboarding.equipment.fullGymHelp' | translate }}</p>
+                      } @else if (e.code === 'NONE') {
+                        <p>{{ 'onboarding.equipment.noneHelp' | translate }}</p>
+                      }
+                    </ion-label>
+                  </ion-checkbox>
+                </ion-item>
+              }
+            </ion-list>
+            @if (hasFullGym()) {
+              <div class="notice" role="note">
+                <ion-icon name="information-circle" aria-hidden="true" />
+                <span>{{ 'onboarding.equipment.fullGymNotice' | translate }}</span>
+              </div>
+            }
+            <p class="help">{{ 'onboarding.equipment.optional' | translate }}</p>
+          }
+
+          @case ('health') {
+            <div formGroupName="health" class="fields">
+              <ion-textarea
+                formControlName="injuriesNotes"
+                fill="outline"
+                labelPlacement="floating"
+                [autoGrow]="true"
+                [rows]="3"
+                [maxlength]="injuriesMax"
+                [counter]="true"
+                [label]="'onboarding.fields.injuriesNotes' | translate"
+                [helperText]="'onboarding.help.injuries' | translate"
+                [errorText]="'onboarding.validation.maxLength' | translate: { max: injuriesMax }"
+              />
+
+              <section class="diet" aria-labelledby="lbl-diet">
+                <div class="diet-head">
+                  <h2 id="lbl-diet">{{ 'onboarding.diet.title' | translate }}</h2>
+                  @if (!canUseDiet()) {
+                    <span class="badge">
+                      <ion-icon name="lock-closed" aria-hidden="true" />
+                      {{ 'common.premium' | translate }}
+                    </span>
+                  }
+                </div>
+                <p class="help">{{ 'onboarding.diet.subtitle' | translate }}</p>
+                @if (canUseDiet()) {
+                  <ion-list class="choice" lines="full">
+                    @for (d of diets; track d) {
+                      <ion-item>
+                        <ion-checkbox
+                          justify="space-between"
+                          [checked]="selectedDiet().includes(d)"
+                          (ionChange)="onToggleDiet(d)"
+                        >
+                          {{ 'domain.diet.' + d | translate }}
+                        </ion-checkbox>
+                      </ion-item>
+                    }
+                  </ion-list>
+                } @else {
+                  <button type="button" class="locked" (click)="openDietPaywall()">
+                    <ion-icon name="lock-closed" color="warning" aria-hidden="true" />
+                    <span>
+                      <strong>{{ 'common.locked' | translate }}</strong>
+                      <span class="sub">{{ 'onboarding.diet.locked' | translate }}</span>
+                    </span>
+                  </button>
+                }
+              </section>
+
+              @if (editing()) {
+                <ion-list class="choice" lines="none">
+                  <ion-item>
+                    <ion-toggle
+                      justify="space-between"
+                      [checked]="regenerate()"
+                      (ionChange)="regenerate.set($event.detail.checked)"
+                    >
+                      <ion-label>
+                        {{ 'onboarding.profile.regenerate' | translate }}
+                        <p>{{ 'onboarding.profile.regenerateHelp' | translate }}</p>
+                      </ion-label>
+                    </ion-toggle>
+                  </ion-item>
+                </ion-list>
+              }
+            </div>
+          }
+        }
+
+        @if (saveError(); as err) {
+          <p class="form-error" role="alert">
+            <ion-icon name="alert-circle" aria-hidden="true" />
+            {{ err.i18nKey | translate }}
+          </p>
+        }
+
+        <div class="actions">
+          @if (step() > 0) {
+            <ion-button fill="outline" color="medium" type="button" (click)="back()">
+              {{ 'common.actions.back' | translate }}
+            </ion-button>
+          }
+          <ion-button type="submit" class="primary" [disabled]="saving()">
+            @if (saving()) {
+              <ion-spinner name="crescent" aria-hidden="true" />
+              <span class="sr-only">{{ 'onboarding.profile.saving' | translate }}</span>
+            } @else if (isLast()) {
+              {{
+                (editing() && !regenerate()
+                  ? 'onboarding.profile.save'
+                  : 'onboarding.profile.saveAndGenerate'
+                ) | translate
+              }}
+            } @else {
+              {{ 'common.actions.continue' | translate }}
+            }
+          </ion-button>
+        </div>
+      </form>
+    </div>
+  }
+</ion-content>

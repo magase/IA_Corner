@@ -12,7 +12,7 @@ planes de nutrición y una wiki de nutrientes y suplementos.
 ## Stack
 
 - `apps/api`: Node.js 22 **vanilla** (módulo `http` nativo, **sin Express/Fastify**) + TypeScript, Prisma + MySQL, Zod.
-- `apps/app`: Angular + Ionic + Capacitor (pendiente, fase 5).
+- `apps/app`: Angular 21 standalone + Ionic 9 + Capacitor 8 (ver `apps/app/CONVENTIONS.md`).
 - `packages/shared`: enums, contratos y catálogo de permisos compartidos.
 
 ## Comandos

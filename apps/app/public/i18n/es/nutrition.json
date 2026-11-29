@@ -1,0 +1,139 @@
+{
+  "nutrition": {
+    "title": "Nutrición",
+    "settings": "Ajustes",
+    "goal": {
+      "label": "Tu objetivo"
+    },
+    "kind": {
+      "GENERAL": "Plan general",
+      "CALCULATED": "Con calorías y macros"
+    },
+    "updatedAt": "Actualizado el {{date}}",
+    "actions": {
+      "regenerate": "Actualizar plan"
+    },
+    "empty": {
+      "title": "Aún no tienes plan nutricional",
+      "text": "Genera recomendaciones adaptadas a tu objetivo y a tu volumen de entrenamiento.",
+      "cta": "Generar mi plan nutricional"
+    },
+    "onboarding": {
+      "title": "Completa tu perfil",
+      "text": "Para darte recomendaciones necesitamos tu consentimiento para tratar datos de salud y algunos datos de tu perfil.",
+      "cta": "Completar perfil"
+    },
+    "targets": {
+      "title": "Tu objetivo diario",
+      "kcal": "{{kcal}} kcal al día",
+      "protein": "Proteína",
+      "carbs": "Hidratos",
+      "fat": "Grasas",
+      "note": "Es un punto de partida orientativo. Ajústalo según tu evolución, tu hambre y tu rendimiento, idealmente con un dietista-nutricionista."
+    },
+    "calculator": {
+      "cta": "Calcular mis calorías y macros",
+      "recalculate": "Recalcular calorías y macros",
+      "lockedHint": "La calculadora de calorías y macros es una función premium."
+    },
+    "guidelines": {
+      "title": "Recomendaciones",
+      "codes": {
+        "PROTEIN_RANGE": {
+          "title": "Proteína diaria",
+          "text": "Intenta tomar entre {{min}} y {{max}} {{unit}} de peso corporal al día."
+        },
+        "PROTEIN_DISTRIBUTION": {
+          "title": "Reparte la proteína",
+          "text": "Divídela en {{meals}} comidas al día, con unos {{perMealGPerKg}} g/kg en cada una."
+        },
+        "PLATE_METHOD": {
+          "title": "El método del plato",
+          "text": "Llena la mitad del plato con verduras, un cuarto con proteína y otro cuarto con hidratos de carbono, y añade un poco de grasa saludable."
+        },
+        "VEGETABLES_FRUIT": {
+          "title": "Fruta y verdura",
+          "text": "Toma al menos {{servingsPerDay}} raciones de fruta y verdura al día y varía los colores."
+        },
+        "HYDRATION_DAILY": {
+          "title": "Hidratación",
+          "text": "Bebe agua a lo largo del día y repón líquidos después de entrenar. Una orina de color claro es una buena referencia."
+        },
+        "PRE_WORKOUT_MEAL": {
+          "title": "Antes de entrenar",
+          "text": "Haz una comida con hidratos y algo de proteína unas {{hoursBefore}} h antes, baja en grasa y fibra para que te siente bien."
+        },
+        "POST_WORKOUT_MEAL": {
+          "title": "Después de entrenar",
+          "text": "En las {{hoursAfter}} h siguientes, toma una comida con proteína e hidratos para recuperarte."
+        },
+        "SLEEP": {
+          "title": "Descanso",
+          "text": "Duerme {{hours}} h cada noche: el sueño influye en la recuperación, el apetito y el rendimiento."
+        },
+        "CARBS_HIGH_VOLUME": {
+          "title": "Hidratos para un volumen alto",
+          "text": "Con mucho volumen de entrenamiento, los hidratos suelen situarse entre {{min}} y {{max}} {{unit}} al día. Ajústalo con un profesional."
+        },
+        "MODERATE_DEFICIT_ONLY": {
+          "title": "Solo un déficit moderado",
+          "text": "Si quieres perder grasa, hazlo poco a poco, con un déficit de como máximo el {{maxPct}} %, y sin dejar de rendir en los entrenamientos."
+        },
+        "SLIGHT_SURPLUS": {
+          "title": "Un ligero superávit",
+          "text": "Para ganar fuerza y masa muscular suele bastar con un superávit pequeño, en torno al {{pct}} % de lo que gastas."
+        }
+      }
+    },
+    "menu": {
+      "title": "Menú orientativo",
+      "subtitle": "Un día de ejemplo. Adáptalo a tus gustos y horarios.",
+      "sections": {
+        "BREAKFAST": "Desayuno",
+        "MID_MORNING": "Media mañana",
+        "LUNCH": "Comida",
+        "SNACK": "Merienda",
+        "PRE_WORKOUT": "Antes de entrenar",
+        "POST_WORKOUT": "Después de entrenar",
+        "DINNER": "Cena",
+        "HYDRATION": "Hidratación"
+      }
+    },
+    "supplements": {
+      "title": "Suplementos que podrías valorar",
+      "intro": "No son imprescindibles: primero, una buena alimentación. Toca cada uno para ver la evidencia y su estado WADA.",
+      "readMore": "Ver artículo",
+      "reasons": {
+        "STRENGTH_AND_REPEATED_EFFORTS": "Puede ayudar en la fuerza y en esfuerzos intensos repetidos.",
+        "ONLY_IF_DIET_IS_SHORT_ON_PROTEIN": "Solo si con la comida no llegas a tu proteína diaria.",
+        "OPTIONAL_PERFORMANCE_CHECK_TOLERANCE": "Opcional para rendir. Comprueba tu tolerancia y evítala por la tarde y por la noche.",
+        "LONG_OR_HOT_SESSIONS": "Útil en sesiones largas o con calor para reponer líquidos y sales.",
+        "ONLY_IF_LOW_LEVELS_CONFIRMED": "Solo si un análisis confirma que tienes niveles bajos."
+      }
+    },
+    "teasers": {
+      "title": "Más herramientas",
+      "addOn": "Add-on",
+      "soonBadge": "Próximamente",
+      "soon": "Estará disponible muy pronto.",
+      "items": {
+        "MEAL_PLAN": {
+          "title": "Plan de comidas semanal",
+          "text": "Menús para toda la semana, adaptados a tus objetivos."
+        },
+        "RECIPES": {
+          "title": "Recetas",
+          "text": "Recetas sencillas para deportistas, con sus macros."
+        },
+        "FOOD_LOG": {
+          "title": "Diario de comidas",
+          "text": "Registra lo que comes y compáralo con tu objetivo."
+        }
+      }
+    },
+    "toast": {
+      "generated": "Plan nutricional actualizado.",
+      "calculated": "Hemos calculado tus calorías y macros."
+    }
+  }
+}

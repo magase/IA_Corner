@@ -1,0 +1,49 @@
+{
+  "exercises": {
+    "title": "Exercises",
+    "list": {
+      "searchPlaceholder": "Search for an exercise",
+      "searchLabel": "Search exercises",
+      "categoryLabel": "Category",
+      "all": "All",
+      "filtersLabel": "Filters",
+      "difficulty": "Difficulty",
+      "any": "Any",
+      "sport": "Sport",
+      "anySport": "All sports",
+      "onlyMyEquipment": "Only what I can do with my equipment",
+      "equipmentUnavailable": "We couldn't read your equipment. Check your profile and try again.",
+      "results": "Results: {{count}}",
+      "clearFilters": "Clear filters",
+      "empty": "No exercises match your search.",
+      "musclesLabel": "Primary muscles",
+      "equipmentLabel": "Equipment",
+      "loadMoreError": "Couldn't load more exercises.",
+      "loadingMore": "Loading more exercises…"
+    },
+    "detail": {
+      "title": "Exercise",
+      "mediaSoon": "Video coming soon",
+      "mediaSoonHint": "In the meantime, follow the steps below.",
+      "steps": "How to do it",
+      "mistakes": "Common mistakes",
+      "tips": "Tips",
+      "muscles": "Muscles",
+      "primary": "Primary",
+      "secondary": "Secondary",
+      "equipment": "Equipment",
+      "sports": "Sports",
+      "defaults": {
+        "title": "Recommended",
+        "sets": "{{value}}",
+        "setsLabel": "Sets",
+        "reps": "{{value}}",
+        "repsLabel": "Reps",
+        "seconds": "{{value}}",
+        "secondsLabel": "Duration",
+        "rest": "{{value}}",
+        "restLabel": "Rest"
+      }
+    }
+  }
+}

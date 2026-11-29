@@ -5,7 +5,7 @@
 | Paquete           | Descripción                                                |
 | ----------------- | ---------------------------------------------------------- |
 | `apps/api`        | Node.js vanilla (http nativo) + TypeScript, Prisma + MySQL |
-| `apps/app`        | Angular + Ionic + Capacitor (web, iOS, Android) — fase 5   |
+| `apps/app`        | Angular + Ionic + Capacitor (web, iOS, Android)            |
 | `packages/shared` | Enums, contratos y catálogo de permisos (freemium)         |
 
 ## Persistencia
@@ -107,4 +107,4 @@ límite de tamaño de body, edad mínima 18, consentimiento RGPD de datos de sal
 2. ✅ Auth (email + Google), perfil, edad mínima, consentimiento.
 3. ✅ Catálogo + seeds (ejercicios, deportes, wiki) es/en.
 4. ✅ Generador determinista de entrenamiento y nutrición, registro con límite.
-5. App Angular/Ionic: tema Corner (rojo, negro, verde militar), onboarding, plan, registro, wiki.
+5. ✅ App Angular/Ionic: tema Corner (rojo, negro, verde militar), onboarding, plan, registro, wiki.

@@ -31,7 +31,7 @@ Grappling está modelado en la base de datos, pero aún no tiene sección en la 
 | ------------------------------ | ----------------------------------------------------------------- |
 | Backend (`apps/api`)           | Node.js 22 vanilla (`http` nativo) + TypeScript, Zod              |
 | Base de datos                  | MySQL 8.4 con Prisma ORM 7 (driver adapter `mariadb`)             |
-| Frontend (`apps/app`)          | Angular + Ionic + Capacitor _(fase 5, aún no creado)_             |
+| Frontend (`apps/app`)          | Angular 21 + Ionic 9 + Capacitor 8 (web, iOS, Android)            |
 | Compartido (`packages/shared`) | Enums y catálogo de permisos freemium                             |
 | Calidad                        | Vitest (TDD), ESLint, Prettier, Husky, commitlint, GitHub Actions |
 
@@ -136,6 +136,6 @@ el paywall), `404`, `405`, `413` petición demasiado grande, `415` el body no es
 - ✅ Fase 2: autenticación (email y Google), sesión con rotación, perfil, edad mínima, consentimiento y RGPD.
 - ✅ Fase 3: catálogo de 66 ejercicios, 50 drills en solitario (10+ por deporte), wiki de 39 artículos y menús (es/en).
 - ✅ Fase 4: plan de entrenamiento determinista, plan nutricional general (premium: cálculo de macros) y registro de entrenamientos con límite.
-- ⏳ Fase 5: app Angular + Ionic.
+- ✅ Fase 5: app Angular + Ionic (auth, onboarding, plan, registro, ejercicios, wiki, nutrición, ajustes, premium simulado).
 
 Ver la hoja de ruta completa en [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md#hoja-de-ruta).
