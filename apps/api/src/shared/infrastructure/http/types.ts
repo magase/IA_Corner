@@ -9,6 +9,7 @@ export interface HttpRequest {
   cookies: Record<string, string>;
   ip: string;
   body: unknown;
+  rawBody?: Buffer | undefined;
 }
 
 export interface HttpResponse {

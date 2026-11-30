@@ -70,6 +70,8 @@
     "EMAIL_ALREADY_VERIFIED": "Your email is already verified.",
     "INVALID_RESET_TOKEN": "This password reset link is not valid.",
     "RESET_TOKEN_USED": "This link has already been used.",
-    "RESET_TOKEN_EXPIRED": "This link has expired. Please request a new one."
+    "RESET_TOKEN_EXPIRED": "This link has expired. Please request a new one.",
+    "ALREADY_PREMIUM": "You already have an active Premium subscription.",
+    "NO_SUBSCRIPTION": "You don't have an active subscription."
   }
 }

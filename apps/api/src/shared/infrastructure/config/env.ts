@@ -31,6 +31,10 @@ const EnvSchema = z.object({
   SMTP_USER: z.string().default(''),
   SMTP_PASS: z.string().default(''),
   SMTP_FROM: z.string().default('Corner <noreply@corner.app>'),
+  /** Stripe — vacío = FakePaymentGateway (dev). */
+  STRIPE_SECRET_KEY: z.string().default(''),
+  STRIPE_WEBHOOK_SECRET: z.string().default(''),
+  STRIPE_PRICE_ID: z.string().default(''),
 });
 
 type RawEnv = z.infer<typeof EnvSchema>;

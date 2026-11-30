@@ -44,6 +44,14 @@ import { registerProfileRoutes } from './modules/profile/interfaces/http/profile
 import type { CatalogQueries } from './modules/catalog/application/ports.js';
 import { CatalogService } from './modules/catalog/application/catalog-use-cases.js';
 import { registerCatalogRoutes } from './modules/catalog/interfaces/http/catalog.routes.js';
+import { CreateCheckoutSession } from './modules/billing/application/create-checkout-session.js';
+import { CreatePortalSession } from './modules/billing/application/create-portal-session.js';
+import { HandleSubscriptionWebhook } from './modules/billing/application/handle-subscription-webhook.js';
+import type {
+  PaymentGateway,
+  SubscriptionRepository,
+} from './modules/billing/application/ports.js';
+import { registerBillingRoutes } from './modules/billing/interfaces/http/billing.routes.js';
 import {
   GenerateNutritionPlan,
   GetActiveNutritionPlan,
@@ -102,6 +110,9 @@ export interface AppDeps {
   trainingPlans: TrainingPlanRepository;
   nutritionPlans: NutritionPlanRepository;
   workouts: WorkoutRepository;
+  payments: PaymentGateway;
+  subscriptions: SubscriptionRepository;
+  stripePriceId: string;
   /** Premium (IA). Sin configurar en el MVP. */
   planPersonalizer?: PlanPersonalizer;
   /** Global: 300 req/min por IP. */
@@ -203,12 +214,25 @@ export function createApp(d: AppDeps): Server {
     authenticate,
     workouts: new WorkoutService(d.workouts, d.entitlements, d.clock),
   });
+  registerBillingRoutes(router, {
+    authenticate,
+    checkout: new CreateCheckoutSession(
+      d.payments,
+      d.subscriptions,
+      d.stripePriceId,
+      d.config.appUrl,
+    ),
+    portal: new CreatePortalSession(d.payments, d.subscriptions, d.config.appUrl),
+    webhook: new HandleSubscriptionWebhook(d.payments, d.subscriptions, d.logger),
+    userEmailFn: async (userId) => (await d.users.findById(userId))?.email ?? null,
+  });
 
   return buildServer({
     router,
     corsOrigins: d.config.corsOrigins,
     trustProxyHops: d.config.trustProxyHops,
     rateLimiter: d.rateLimiter ?? new InMemoryRateLimiter(300, 60_000),
+    rawBodyPaths: ['/webhooks/stripe'],
     ...(d.logger ? { logger: d.logger } : {}),
   });
 }

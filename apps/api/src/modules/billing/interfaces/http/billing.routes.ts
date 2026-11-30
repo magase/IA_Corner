@@ -1,0 +1,57 @@
+import { ConflictError } from '../../../../shared/domain/errors.js';
+import type { Authenticator, HttpResponse } from '../../../../shared/infrastructure/http/types.js';
+import type { Router } from '../../../../shared/infrastructure/http/router.js';
+import type { CreateCheckoutSession } from '../../application/create-checkout-session.js';
+import type { CreatePortalSession } from '../../application/create-portal-session.js';
+import type { HandleSubscriptionWebhook } from '../../application/handle-subscription-webhook.js';
+import { AlreadyPremiumError } from '../../application/create-checkout-session.js';
+import { NoSubscriptionError } from '../../application/create-portal-session.js';
+
+export interface BillingRoutesDeps {
+  authenticate: Authenticator;
+  checkout: CreateCheckoutSession;
+  portal: CreatePortalSession;
+  webhook: HandleSubscriptionWebhook;
+  userEmailFn: (userId: string) => Promise<string | null>;
+}
+
+export function registerBillingRoutes(router: Router, d: BillingRoutesDeps): void {
+  router.post('/billing/checkout', async (req): Promise<HttpResponse> => {
+    const userId = await d.authenticate(req);
+    const email = await d.userEmailFn(userId);
+    if (!email) return { status: 400, body: { error: 'USER_NOT_FOUND' } };
+
+    try {
+      const { url } = await d.checkout.execute(userId, email);
+      return { status: 200, body: { url } };
+    } catch (err) {
+      if (err instanceof AlreadyPremiumError) {
+        throw new ConflictError(err.message, err.code);
+      }
+      throw err;
+    }
+  });
+
+  router.post('/billing/portal', async (req): Promise<HttpResponse> => {
+    const userId = await d.authenticate(req);
+    try {
+      const { url } = await d.portal.execute(userId);
+      return { status: 200, body: { url } };
+    } catch (err) {
+      if (err instanceof NoSubscriptionError) {
+        return { status: 404, body: { error: err.code } };
+      }
+      throw err;
+    }
+  });
+
+  router.post('/webhooks/stripe', async (req): Promise<HttpResponse> => {
+    const signature = req.headers['stripe-signature'];
+    if (!signature || !req.rawBody) {
+      return { status: 400, body: { error: 'MISSING_SIGNATURE' } };
+    }
+    const sig = Array.isArray(signature) ? (signature[0] ?? '') : signature;
+    await d.webhook.execute(req.rawBody, sig);
+    return { status: 200, body: { received: true } };
+  });
+}

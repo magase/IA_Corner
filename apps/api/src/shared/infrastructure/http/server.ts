@@ -28,11 +28,15 @@ export interface ServerOptions {
    * las controla el cliente.
    */
   trustProxyHops: number;
+  rawBodyPaths?: readonly string[];
   logger?: { error: (msg: string, err?: unknown) => void };
 }
 
-async function readJsonBody(req: IncomingMessage): Promise<unknown> {
-  if (req.method === 'GET' || req.method === 'HEAD') return undefined;
+async function readBody(
+  req: IncomingMessage,
+  raw: boolean,
+): Promise<{ body: unknown; rawBody?: Buffer }> {
+  if (req.method === 'GET' || req.method === 'HEAD') return { body: undefined };
   const chunks: Buffer[] = [];
   let size = 0;
   for await (const chunk of req) {
@@ -40,12 +44,14 @@ async function readJsonBody(req: IncomingMessage): Promise<unknown> {
     if (size > MAX_BODY_BYTES) throw new HttpError(413, 'PAYLOAD_TOO_LARGE');
     chunks.push(chunk as Buffer);
   }
-  if (size === 0) return undefined;
+  if (size === 0) return { body: undefined };
+  const rawBody = Buffer.concat(chunks);
+  if (raw) return { body: undefined, rawBody };
   if (!req.headers['content-type']?.includes('application/json')) {
     throw new HttpError(415, 'UNSUPPORTED_MEDIA_TYPE');
   }
   try {
-    return JSON.parse(Buffer.concat(chunks).toString('utf8'));
+    return { body: JSON.parse(rawBody.toString('utf8')) };
   } catch {
     throw new HttpError(400, 'INVALID_JSON');
   }
@@ -121,7 +127,8 @@ export function buildServer(opts: ServerOptions): Server {
       if (match === null) throw new HttpError(404, 'NOT_FOUND');
       if (match === 'method-not-allowed') throw new HttpError(405, 'METHOD_NOT_ALLOWED');
 
-      const body = await readJsonBody(req);
+      const isRaw = opts.rawBodyPaths?.some((p) => url.pathname === p) ?? false;
+      const { body, rawBody } = await readBody(req, isRaw);
       const result = await match.handler({
         method: req.method ?? 'GET',
         path: url.pathname,
@@ -131,6 +138,7 @@ export function buildServer(opts: ServerOptions): Server {
         cookies: parseCookies(req.headers.cookie),
         ip,
         body,
+        rawBody,
       });
       send(res, result);
     } catch (err) {

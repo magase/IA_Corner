@@ -70,6 +70,8 @@
     "EMAIL_ALREADY_VERIFIED": "Tu email ya está verificado.",
     "INVALID_RESET_TOKEN": "El enlace para restablecer la contraseña no es válido.",
     "RESET_TOKEN_USED": "Este enlace ya fue utilizado.",
-    "RESET_TOKEN_EXPIRED": "El enlace ha caducado. Solicita uno nuevo."
+    "RESET_TOKEN_EXPIRED": "El enlace ha caducado. Solicita uno nuevo.",
+    "ALREADY_PREMIUM": "Ya tienes una suscripción Premium activa.",
+    "NO_SUBSCRIPTION": "No tienes una suscripción activa."
   }
 }

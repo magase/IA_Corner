@@ -52,10 +52,19 @@
       }
     },
     "free": "El plan gratuito incluye tu plan de entrenamiento, el registro de hasta 10 entrenamientos, recomendaciones nutricionales generales y la wiki.",
-    "soon": {
-      "cta": "Próximamente",
-      "text": "Los pagos aún no están disponibles. Te avisaremos cuando puedas suscribirte.",
-      "toast": "Aún no se puede contratar Premium. ¡Muy pronto!"
+    "subscribe": {
+      "cta": "Suscribirse a Premium",
+      "hint": "Cancela en cualquier momento desde la gestión de tu suscripción."
+    },
+    "manage": {
+      "cta": "Gestionar suscripción"
+    },
+    "checkout": {
+      "success": "¡Bienvenido a Premium! Ya tienes acceso a todas las funciones.",
+      "error": "No se pudo iniciar el pago. Inténtalo de nuevo."
+    },
+    "portal": {
+      "error": "No se pudo abrir la gestión de la suscripción. Inténtalo de nuevo."
     },
     "sheet": {
       "title": "Función Premium",

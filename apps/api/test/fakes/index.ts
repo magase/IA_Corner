@@ -241,3 +241,47 @@ export class FakeMailer implements Mailer {
     this.sent.push({ to, subject, html });
   }
 }
+
+import type {
+  SubscriptionRecord,
+  SubscriptionRepository,
+} from '../../src/modules/billing/application/ports.js';
+export { FakePaymentGateway } from '../../src/modules/billing/infrastructure/fake-payment-gateway.js';
+
+export class InMemorySubscriptions implements SubscriptionRepository {
+  readonly records = new Map<string, SubscriptionRecord>();
+
+  async findByUserId(userId: string) {
+    return [...this.records.values()].find((r) => r.userId === userId) ?? null;
+  }
+
+  async findByExternalId(externalId: string) {
+    return [...this.records.values()].find((r) => r.externalId === externalId) ?? null;
+  }
+
+  async upsertFromCheckout(
+    userId: string,
+    data: {
+      tier: 'PREMIUM';
+      status: 'ACTIVE';
+      provider: 'STRIPE';
+      externalId: string;
+      externalCustomerId: string;
+      currentPeriodEnd: Date;
+    },
+  ) {
+    const existing = await this.findByUserId(userId);
+    const id = existing?.id ?? `sub-${this.records.size + 1}`;
+    this.records.set(id, { id, userId, ...data });
+  }
+
+  async updateStatus(
+    externalId: string,
+    data: { status: 'ACTIVE' | 'PAST_DUE' | 'CANCELED' | 'EXPIRED'; currentPeriodEnd?: Date },
+  ) {
+    const rec = await this.findByExternalId(externalId);
+    if (!rec) return;
+    rec.status = data.status;
+    if (data.currentPeriodEnd !== undefined) rec.currentPeriodEnd = data.currentPeriodEnd;
+  }
+}

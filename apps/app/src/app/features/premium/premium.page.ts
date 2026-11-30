@@ -1,4 +1,4 @@
-import { Component, computed, inject } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute } from '@angular/router';
 import { IonBackButton } from '@ionic/angular/ion-back-button';
@@ -25,11 +25,13 @@ import {
   lockClosed,
   nutrition,
   restaurant,
+  settingsOutline,
   sparkles,
   timer,
 } from 'ionicons/icons';
 import { map } from 'rxjs';
 import { MeStore } from '../../core/account/me.store';
+import { BillingApi } from '../../core/api/corner-api';
 import { PaywallService } from '../../core/paywall/paywall.service';
 import { PREMIUM_FEATURES, resolveReason } from './premium.features';
 
@@ -54,9 +56,11 @@ import { PREMIUM_FEATURES, resolveReason } from './premium.features';
 export class PremiumPage {
   private readonly route = inject(ActivatedRoute);
   private readonly paywall = inject(PaywallService);
+  private readonly billing = inject(BillingApi);
   private readonly toasts = inject(ToastController);
   private readonly translate = inject(TranslateService);
   protected readonly me = inject(MeStore);
+  protected readonly busy = signal(false);
 
   protected readonly core = PREMIUM_FEATURES.filter((f) => !f.addOn);
   protected readonly addOns = PREMIUM_FEATURES.filter((f) => f.addOn);
@@ -82,19 +86,64 @@ export class PremiumPage {
       lockClosed,
       nutrition,
       restaurant,
+      settingsOutline,
       sparkles,
       timer,
     });
     void this.me.ensure().catch(() => undefined);
+    void this.showCheckoutResult();
   }
 
   async subscribe(): Promise<void> {
-    const t = await this.toasts.create({
-      message: this.translate.instant('premium.soon.toast'),
-      duration: 2500,
-      color: 'dark',
-      position: 'bottom',
-    });
-    await t.present();
+    if (this.busy()) return;
+    this.busy.set(true);
+    try {
+      const { url } = await this.billing.checkout();
+      window.location.href = url;
+    } catch {
+      const t = await this.toasts.create({
+        message: this.translate.instant('premium.checkout.error'),
+        duration: 3000,
+        color: 'danger',
+        position: 'bottom',
+      });
+      await t.present();
+    } finally {
+      this.busy.set(false);
+    }
+  }
+
+  async manageSubscription(): Promise<void> {
+    if (this.busy()) return;
+    this.busy.set(true);
+    try {
+      const { url } = await this.billing.portal();
+      window.location.href = url;
+    } catch {
+      const t = await this.toasts.create({
+        message: this.translate.instant('premium.portal.error'),
+        duration: 3000,
+        color: 'danger',
+        position: 'bottom',
+      });
+      await t.present();
+    } finally {
+      this.busy.set(false);
+    }
+  }
+
+  private async showCheckoutResult(): Promise<void> {
+    const checkout = this.route.snapshot.queryParamMap.get('checkout');
+    if (!checkout) return;
+    if (checkout === 'success') {
+      await this.me.load();
+      const t = await this.toasts.create({
+        message: this.translate.instant('premium.checkout.success'),
+        duration: 4000,
+        color: 'success',
+        position: 'bottom',
+      });
+      await t.present();
+    }
   }
 }

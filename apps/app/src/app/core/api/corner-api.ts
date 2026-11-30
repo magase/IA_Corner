@@ -65,6 +65,14 @@ export class AccountApi {
     });
 }
 
+/** Pagos y suscripción. */
+@Injectable({ providedIn: 'root' })
+export class BillingApi {
+  private readonly api = inject(ApiService);
+  checkout = () => this.api.post<{ url: string }>('/billing/checkout');
+  portal = () => this.api.post<{ url: string }>('/billing/portal');
+}
+
 /** Catálogo público: deportes, material, ejercicios y wiki. */
 @Injectable({ providedIn: 'root' })
 export class CatalogApi {

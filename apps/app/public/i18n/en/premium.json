@@ -52,10 +52,19 @@
       }
     },
     "free": "The free plan includes your training plan, logging up to 10 workouts, general nutrition guidelines and the wiki.",
-    "soon": {
-      "cta": "Coming soon",
-      "text": "Payments aren't available yet. We'll let you know when you can subscribe.",
-      "toast": "Premium can't be purchased yet. Coming very soon!"
+    "subscribe": {
+      "cta": "Subscribe to Premium",
+      "hint": "Cancel anytime from your subscription management."
+    },
+    "manage": {
+      "cta": "Manage subscription"
+    },
+    "checkout": {
+      "success": "Welcome to Premium! You now have access to all features.",
+      "error": "Could not start the payment. Please try again."
+    },
+    "portal": {
+      "error": "Could not open subscription management. Please try again."
     },
     "sheet": {
       "title": "Premium feature",

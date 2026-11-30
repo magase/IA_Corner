@@ -111,16 +111,20 @@ enum PaymentProvider {
 }
 
 model Subscription {
-  id                 String             @id @default(uuid()) @db.Char(36)
-  userId             String             @unique @db.Char(36)
-  tier               SubscriptionTier   @default(FREE)
-  status             SubscriptionStatus @default(ACTIVE)
-  provider           PaymentProvider    @default(FAKE)
-  externalId         String?            @db.VarChar(255)
-  currentPeriodEnd   DateTime?
-  createdAt          DateTime           @default(now())
-  updatedAt          DateTime           @updatedAt
-  user               User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  id                   String             @id @default(uuid()) @db.Char(36)
+  userId               String             @unique @db.Char(36)
+  tier                 SubscriptionTier   @default(FREE)
+  status               SubscriptionStatus @default(ACTIVE)
+  provider             PaymentProvider    @default(FAKE)
+  externalId           String?            @db.VarChar(255)
+  externalCustomerId   String?            @db.VarChar(255)
+  currentPeriodEnd     DateTime?
+  createdAt            DateTime           @default(now())
+  updatedAt            DateTime           @updatedAt
+  user                 User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([externalId])
+  @@index([externalCustomerId])
 }
 
 enum AddOnType {

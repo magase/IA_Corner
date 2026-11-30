@@ -23,6 +23,9 @@ import {
 } from './modules/training/infrastructure/prisma-training.js';
 import { PrismaWorkoutRepository } from './modules/workouts/infrastructure/prisma-workout-repository.js';
 import { loadEnv } from './shared/infrastructure/config/env.js';
+import { FakePaymentGateway } from './modules/billing/infrastructure/fake-payment-gateway.js';
+import { PrismaSubscriptionRepository } from './modules/billing/infrastructure/prisma-subscription-repository.js';
+import { StripePaymentGateway } from './modules/billing/infrastructure/stripe-payment-gateway.js';
 import { PrismaEntitlementsReader } from './shared/infrastructure/persistence/prisma-entitlements-reader.js';
 import { createPrismaClient } from './shared/infrastructure/persistence/prisma-client.js';
 import { PrismaHealthChecker } from './shared/infrastructure/persistence/prisma-health-checker.js';
@@ -41,6 +44,10 @@ const mailer = env.SMTP_HOST
       from: env.SMTP_FROM,
     })
   : new ConsoleMailer();
+
+const payments = env.STRIPE_SECRET_KEY
+  ? new StripePaymentGateway(env.STRIPE_SECRET_KEY, env.STRIPE_WEBHOOK_SECRET)
+  : new FakePaymentGateway();
 
 const server = createApp({
   config: {
@@ -70,6 +77,9 @@ const server = createApp({
   trainingPlans: new PrismaTrainingPlanRepository(prisma),
   nutritionPlans: new PrismaNutritionPlanRepository(prisma),
   workouts: new PrismaWorkoutRepository(prisma),
+  payments,
+  subscriptions: new PrismaSubscriptionRepository(prisma),
+  stripePriceId: env.STRIPE_PRICE_ID,
   logger: { error: (m, e) => console.error(m, e instanceof Error ? e.message : e) },
 });
 
