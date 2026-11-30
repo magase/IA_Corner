@@ -87,6 +87,10 @@ import { PostAuthNavigator } from './post-auth';
               {{ 'auth.login.submit' | translate }}
             }
           </ion-button>
+
+          <p class="forgot-link">
+            <a routerLink="/auth/forgot-password">{{ 'auth.forgotPassword.title' | translate }}</a>
+          </p>
         </form>
 
         <corner-google-button text="signin_with" (credential)="google($event)" />

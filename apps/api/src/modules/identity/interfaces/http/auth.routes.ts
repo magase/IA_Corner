@@ -5,13 +5,25 @@ import type { RateLimiter } from '../../../../shared/infrastructure/http/rate-li
 import type { Router } from '../../../../shared/infrastructure/http/router.js';
 import type { HttpRequest, HttpResponse } from '../../../../shared/infrastructure/http/types.js';
 import { enforceRateLimit, parseBody } from '../../../../shared/infrastructure/http/validation.js';
+import type { ForgotPassword } from '../../application/forgot-password.js';
 import type { LoginWithEmail } from '../../application/login-with-email.js';
 import type { LoginWithGoogle } from '../../application/login-with-google.js';
 import type { Logout } from '../../application/logout.js';
 import type { RefreshSession } from '../../application/refresh-session.js';
 import type { RegisterWithEmail } from '../../application/register-with-email.js';
+import type { ResendVerification } from '../../application/resend-verification.js';
+import type { ResetPassword } from '../../application/reset-password.js';
 import type { Session, SessionContext } from '../../application/session-issuer.js';
-import { GoogleLoginSchema, LoginSchema, RegisterSchema } from './schemas.js';
+import type { VerifyEmail } from '../../application/verify-email.js';
+import type { Authenticator } from './auth-guard.js';
+import {
+  ForgotPasswordSchema,
+  GoogleLoginSchema,
+  LoginSchema,
+  RegisterSchema,
+  ResetPasswordSchema,
+  VerifyEmailSchema,
+} from './schemas.js';
 
 export const REFRESH_COOKIE = 'corner_rt';
 const COOKIE_PATH = '/api/v1/auth';
@@ -22,6 +34,11 @@ export interface AuthRoutesDeps {
   google: LoginWithGoogle;
   refresh: RefreshSession;
   logout: Logout;
+  verifyEmail: VerifyEmail;
+  resendVerification: ResendVerification;
+  forgotPassword: ForgotPassword;
+  resetPassword: ResetPassword;
+  authenticate: Authenticator;
   /** Credenciales (register/login/google): estricto. */
   limiter: RateLimiter;
   /** Refresh: generoso (varias pestañas, recargas). */
@@ -101,5 +118,33 @@ export function registerAuthRoutes(router: Router, d: AuthRoutesDeps): void {
     requireClientHeader(req);
     await d.logout.execute(req.cookies[REFRESH_COOKIE]);
     return clear();
+  });
+
+  router.post('/api/v1/auth/verify-email', async (req) => {
+    enforceRateLimit(req, d.limiter, 'auth');
+    const { token } = parseBody(VerifyEmailSchema, req.body);
+    await d.verifyEmail.execute(token);
+    return { status: 200, body: { ok: true } };
+  });
+
+  router.post('/api/v1/auth/resend-verification', async (req) => {
+    enforceRateLimit(req, d.limiter, 'auth');
+    const userId = await d.authenticate(req);
+    await d.resendVerification.execute(userId);
+    return { status: 200, body: { ok: true } };
+  });
+
+  router.post('/api/v1/auth/forgot-password', async (req) => {
+    enforceRateLimit(req, d.limiter, 'auth');
+    const { email } = parseBody(ForgotPasswordSchema, req.body);
+    await d.forgotPassword.execute(email);
+    return { status: 200, body: { ok: true } };
+  });
+
+  router.post('/api/v1/auth/reset-password', async (req) => {
+    enforceRateLimit(req, d.limiter, 'auth');
+    const { token, password } = parseBody(ResetPasswordSchema, req.body);
+    await d.resetPassword.execute(token, password);
+    return { status: 200, body: { ok: true } };
   });
 }

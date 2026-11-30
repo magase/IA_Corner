@@ -108,3 +108,7 @@ límite de tamaño de body, edad mínima 18, consentimiento RGPD de datos de sal
 3. ✅ Catálogo + seeds (ejercicios, deportes, wiki) es/en.
 4. ✅ Generador determinista de entrenamiento y nutrición, registro con límite.
 5. ✅ App Angular/Ionic: tema Corner (rojo, negro, verde militar), onboarding, plan, registro, wiki.
+6. Producción lista:
+   - 6a. Verificación de email y recuperación de contraseña (puerto `Mailer`, tokens de un solo uso).
+   - 6b. Pasarela de pagos real (Stripe): webhooks, checkout, gestión de suscripción.
+   - 6c. Google OAuth en la app, IA para planes (adaptador Claude), deploy a producción (Hostinger VPS).

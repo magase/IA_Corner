@@ -1,11 +1,14 @@
 /* eslint-disable no-console */
 import { createApp } from './app.js';
 import { Argon2PasswordHasher } from './modules/identity/infrastructure/argon2-password-hasher.js';
+import { ConsoleMailer } from './modules/identity/infrastructure/console-mailer.js';
 import { CryptoOpaqueTokenGenerator } from './modules/identity/infrastructure/crypto-opaque-token-generator.js';
 import { GoogleJwksVerifier } from './modules/identity/infrastructure/google-jwks-verifier.js';
 import { JoseAccessTokenService } from './modules/identity/infrastructure/jose-access-token-service.js';
+import { PrismaEmailTokenStore } from './modules/identity/infrastructure/prisma-email-token-store.js';
 import { PrismaRefreshTokenStore } from './modules/identity/infrastructure/prisma-refresh-token-store.js';
 import { PrismaUserRepository } from './modules/identity/infrastructure/prisma-user-repository.js';
+import { SmtpMailer } from './modules/identity/infrastructure/smtp-mailer.js';
 import {
   PrismaCatalogReader,
   PrismaHealthConsentReader,
@@ -29,21 +32,34 @@ const env = loadEnv();
 const prisma = createPrismaClient(env.DATABASE_URL);
 const clock = new SystemClock();
 
+const mailer = env.SMTP_HOST
+  ? new SmtpMailer({
+      host: env.SMTP_HOST,
+      port: env.SMTP_PORT,
+      user: env.SMTP_USER,
+      pass: env.SMTP_PASS,
+      from: env.SMTP_FROM,
+    })
+  : new ConsoleMailer();
+
 const server = createApp({
   config: {
     corsOrigins: env.CORS_ORIGINS,
     cookieSecure: env.COOKIE_SECURE,
     trustProxyHops: env.TRUST_PROXY_HOPS,
+    appUrl: env.APP_URL,
   },
   clock,
   ids: new CryptoIdGenerator(),
   healthChecker: new PrismaHealthChecker(prisma),
   users: new PrismaUserRepository(prisma),
   refreshTokens: new PrismaRefreshTokenStore(prisma),
+  emailTokens: new PrismaEmailTokenStore(prisma),
   hasher: new Argon2PasswordHasher(),
   accessTokens: new JoseAccessTokenService(env.JWT_ACCESS_SECRET),
   opaqueTokens: new CryptoOpaqueTokenGenerator(),
   google: new GoogleJwksVerifier(env.GOOGLE_CLIENT_ID),
+  mailer,
   profiles: new PrismaProfileRepository(prisma),
   catalog: new PrismaCatalogReader(prisma),
   consent: new PrismaHealthConsentReader(prisma),

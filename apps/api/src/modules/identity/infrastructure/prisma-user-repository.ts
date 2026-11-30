@@ -89,6 +89,14 @@ export class PrismaUserRepository implements UserRepository {
     ]);
   }
 
+  async markEmailVerified(userId: string, at: Date) {
+    await this.db.user.update({ where: { id: userId }, data: { emailVerifiedAt: at } });
+  }
+
+  async updatePassword(userId: string, passwordHash: string) {
+    await this.db.user.update({ where: { id: userId }, data: { passwordHash } });
+  }
+
   async setHealthConsent(userId: string, at: Date | null) {
     if (at) {
       await this.db.user.update({ where: { id: userId }, data: { healthDataConsentAt: at } });

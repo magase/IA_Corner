@@ -59,5 +59,14 @@ export const routes: Routes = [
     canActivate: [authGuard],
     loadChildren: () => import('./features/premium/premium.routes').then((m) => m.PREMIUM_ROUTES),
   },
+  {
+    path: 'verify-email',
+    loadComponent: () => import('./features/auth/verify-email.page').then((m) => m.VerifyEmailPage),
+  },
+  {
+    path: 'reset-password',
+    loadComponent: () =>
+      import('./features/auth/reset-password.page').then((m) => m.ResetPasswordPage),
+  },
   { path: '**', redirectTo: 'tabs/plan' },
 ];

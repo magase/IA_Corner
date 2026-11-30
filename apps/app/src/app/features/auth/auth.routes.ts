@@ -12,4 +12,8 @@ export const AUTH_ROUTES: Routes = [
     path: 'google-complete',
     loadComponent: () => import('./google-complete.page').then((m) => m.GoogleCompletePage),
   },
+  {
+    path: 'forgot-password',
+    loadComponent: () => import('./forgot-password.page').then((m) => m.ForgotPasswordPage),
+  },
 ];

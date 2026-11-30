@@ -62,6 +62,14 @@
     "UNSUPPORTED_MEDIA_TYPE": "Formato de datos no admitido.",
     "INVALID_JSON": "Los datos enviados no son válidos.",
     "CORS_FORBIDDEN": "Origen no permitido.",
-    "METHOD_NOT_ALLOWED": "Operación no permitida."
+    "METHOD_NOT_ALLOWED": "Operación no permitida.",
+    "MISSING_TOKEN": "Falta el enlace de verificación.",
+    "INVALID_EMAIL_TOKEN": "El enlace de verificación no es válido.",
+    "EMAIL_TOKEN_USED": "Este enlace ya fue utilizado.",
+    "EMAIL_TOKEN_EXPIRED": "El enlace ha caducado. Solicita uno nuevo.",
+    "EMAIL_ALREADY_VERIFIED": "Tu email ya está verificado.",
+    "INVALID_RESET_TOKEN": "El enlace para restablecer la contraseña no es válido.",
+    "RESET_TOKEN_USED": "Este enlace ya fue utilizado.",
+    "RESET_TOKEN_EXPIRED": "El enlace ha caducado. Solicita uno nuevo."
   }
 }

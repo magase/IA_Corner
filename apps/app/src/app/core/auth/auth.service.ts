@@ -92,6 +92,30 @@ export class AuthService {
     }
   }
 
+  async forgotPassword(email: string): Promise<void> {
+    try {
+      await firstValueFrom(this.http.post(`${API_BASE}/auth/forgot-password`, { email }));
+    } catch (e) {
+      throw ApiError.from(e);
+    }
+  }
+
+  async resetPassword(token: string, password: string): Promise<void> {
+    try {
+      await firstValueFrom(this.http.post(`${API_BASE}/auth/reset-password`, { token, password }));
+    } catch (e) {
+      throw ApiError.from(e);
+    }
+  }
+
+  async verifyEmail(token: string): Promise<void> {
+    try {
+      await firstValueFrom(this.http.post(`${API_BASE}/auth/verify-email`, { token }));
+    } catch (e) {
+      throw ApiError.from(e);
+    }
+  }
+
   /** Tras borrar la cuenta o fallar el refresh. */
   clear(): void {
     this.session.set(null);

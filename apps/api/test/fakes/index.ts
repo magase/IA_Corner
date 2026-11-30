@@ -5,8 +5,12 @@ import { ConflictError, UnauthorizedError } from '../../src/shared/domain/errors
 import type { IdentityProvider, User } from '../../src/modules/identity/domain/user.js';
 import type {
   AccessTokenService,
+  EmailTokenPurpose,
+  EmailTokenRecord,
+  EmailTokenStore,
   GoogleIdentity,
   GoogleTokenVerifier,
+  Mailer,
   OpaqueTokenGenerator,
   PasswordHasher,
   RefreshTokenRecord,
@@ -169,6 +173,16 @@ export class InMemoryUsers implements UserRepository, HealthConsentReader {
     const { passwordHash: _ph, ...user } = this.users.get(userId)!;
     return { user, profile: this.profiles.data.get(userId) ?? null };
   }
+  async markEmailVerified(userId: string, at: Date) {
+    const u = this.users.get(userId);
+    if (u) u.emailVerifiedAt = at;
+  }
+
+  async updatePassword(userId: string, passwordHash: string) {
+    const u = this.users.get(userId);
+    if (u) u.passwordHash = passwordHash;
+  }
+
   async hasHealthConsent(userId: string) {
     return this.users.get(userId)?.healthDataConsentAt != null;
   }
@@ -191,5 +205,39 @@ export class InMemoryEntitlements implements EntitlementsReader {
   readonly plans = new Map<string, UserPlan>();
   async forUser(userId: string) {
     return this.plans.get(userId) ?? { tier: 'FREE' as const, addOns: [] };
+  }
+}
+
+export class InMemoryEmailTokens implements EmailTokenStore {
+  readonly records = new Map<string, EmailTokenRecord>();
+
+  async save(r: EmailTokenRecord) {
+    this.records.set(r.id, { ...r });
+  }
+
+  async findByHash(tokenHash: string, purpose: EmailTokenPurpose) {
+    return (
+      [...this.records.values()].find((r) => r.tokenHash === tokenHash && r.purpose === purpose) ??
+      null
+    );
+  }
+
+  async markUsed(id: string, at: Date) {
+    const r = this.records.get(id);
+    if (r) r.usedAt = at;
+  }
+
+  async revokeAllForUser(userId: string, purpose: EmailTokenPurpose) {
+    for (const [id, r] of this.records) {
+      if (r.userId === userId && r.purpose === purpose && !r.usedAt) this.records.delete(id);
+    }
+  }
+}
+
+export class FakeMailer implements Mailer {
+  readonly sent: { to: string; subject: string; html: string }[] = [];
+
+  async send(to: string, subject: string, html: string) {
+    this.sent.push({ to, subject, html });
   }
 }

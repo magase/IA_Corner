@@ -5,12 +5,15 @@ import {
   GetMe,
   SetHealthConsent,
 } from './modules/identity/application/account.js';
+import { ForgotPassword } from './modules/identity/application/forgot-password.js';
 import { LoginWithEmail } from './modules/identity/application/login-with-email.js';
 import { LoginWithGoogle } from './modules/identity/application/login-with-google.js';
 import { Logout } from './modules/identity/application/logout.js';
 import type {
   AccessTokenService,
+  EmailTokenStore,
   GoogleTokenVerifier,
+  Mailer,
   OpaqueTokenGenerator,
   PasswordHasher,
   RefreshTokenStore,
@@ -18,7 +21,11 @@ import type {
 } from './modules/identity/application/ports.js';
 import { RefreshSession } from './modules/identity/application/refresh-session.js';
 import { RegisterWithEmail } from './modules/identity/application/register-with-email.js';
+import { ResendVerification } from './modules/identity/application/resend-verification.js';
+import { ResetPassword } from './modules/identity/application/reset-password.js';
+import { SendVerificationEmail } from './modules/identity/application/send-verification-email.js';
 import { SessionIssuer } from './modules/identity/application/session-issuer.js';
+import { VerifyEmail } from './modules/identity/application/verify-email.js';
 import { bearerAuthenticator } from './modules/identity/interfaces/http/auth-guard.js';
 import { registerAuthRoutes } from './modules/identity/interfaces/http/auth.routes.js';
 import { registerMeRoutes } from './modules/identity/interfaces/http/me.routes.js';
@@ -68,16 +75,23 @@ import { Router } from './shared/infrastructure/http/router.js';
 import { buildServer } from './shared/infrastructure/http/server.js';
 
 export interface AppDeps {
-  config: { corsOrigins: readonly string[]; cookieSecure: boolean; trustProxyHops: number };
+  config: {
+    corsOrigins: readonly string[];
+    cookieSecure: boolean;
+    trustProxyHops: number;
+    appUrl: string;
+  };
   clock: Clock;
   ids: IdGenerator;
   healthChecker: HealthChecker;
   users: UserRepository;
   refreshTokens: RefreshTokenStore;
+  emailTokens: EmailTokenStore;
   hasher: PasswordHasher;
   accessTokens: AccessTokenService;
   opaqueTokens: OpaqueTokenGenerator;
   google: GoogleTokenVerifier;
+  mailer: Mailer;
   profiles: ProfileRepository;
   catalog: CatalogReader;
   consent: HealthConsentReader;
@@ -112,13 +126,39 @@ export function createApp(d: AppDeps): Server {
   const authenticate = bearerAuthenticator(d.accessTokens);
   const authLimiter = d.authRateLimiter ?? new InMemoryRateLimiter(10, 15 * 60_000);
 
+  const verificationDeps = {
+    users: d.users,
+    tokens: d.emailTokens,
+    opaque: d.opaqueTokens,
+    mailer: d.mailer,
+    ids: d.ids,
+    clock: d.clock,
+    appUrl: d.config.appUrl,
+  };
+  const sendVerification = new SendVerificationEmail(verificationDeps);
+
   registerHealthRoutes(router, new GetHealth(d.healthChecker));
   registerAuthRoutes(router, {
-    register: new RegisterWithEmail(d.users, d.hasher, sessions, d.ids, d.clock),
+    register: new RegisterWithEmail(d.users, d.hasher, sessions, d.ids, d.clock, sendVerification),
     login: new LoginWithEmail(d.users, d.hasher, sessions),
     google: new LoginWithGoogle(d.users, d.google, d.refreshTokens, sessions, d.ids, d.clock),
     refresh: new RefreshSession(d.refreshTokens, d.opaqueTokens, d.users, sessions, d.clock),
     logout: new Logout(d.refreshTokens, d.opaqueTokens, d.clock),
+    verifyEmail: new VerifyEmail(d.users, d.emailTokens, d.opaqueTokens, d.clock),
+    resendVerification: new ResendVerification(d.users, sendVerification),
+    forgotPassword: new ForgotPassword({
+      ...verificationDeps,
+      tokens: d.emailTokens,
+    }),
+    resetPassword: new ResetPassword(
+      d.users,
+      d.emailTokens,
+      d.opaqueTokens,
+      d.hasher,
+      d.refreshTokens,
+      d.clock,
+    ),
+    authenticate,
     limiter: authLimiter,
     refreshLimiter: d.refreshRateLimiter ?? new InMemoryRateLimiter(60, 15 * 60_000),
     cookieSecure: d.config.cookieSecure,

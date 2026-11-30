@@ -53,6 +53,7 @@ export interface WorkoutInput {
 export class AccountApi {
   private readonly api = inject(ApiService);
   me = () => this.api.get<MeResponse>('/me');
+  resendVerification = () => this.api.post<void>('/auth/resend-verification');
   setHealthConsent = (accepted: boolean) => this.api.put<void>('/me/consents/health', { accepted });
   getProfile = () => this.api.get<AthleteProfileDto>('/me/profile');
   saveProfile = (p: AthleteProfileDto) => this.api.put<AthleteProfileDto>('/me/profile', p);

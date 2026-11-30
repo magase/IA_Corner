@@ -62,6 +62,14 @@
     "UNSUPPORTED_MEDIA_TYPE": "Unsupported data format.",
     "INVALID_JSON": "The data you sent is not valid.",
     "CORS_FORBIDDEN": "Origin not allowed.",
-    "METHOD_NOT_ALLOWED": "Operation not allowed."
+    "METHOD_NOT_ALLOWED": "Operation not allowed.",
+    "MISSING_TOKEN": "Verification link is missing.",
+    "INVALID_EMAIL_TOKEN": "This verification link is not valid.",
+    "EMAIL_TOKEN_USED": "This link has already been used.",
+    "EMAIL_TOKEN_EXPIRED": "This link has expired. Please request a new one.",
+    "EMAIL_ALREADY_VERIFIED": "Your email is already verified.",
+    "INVALID_RESET_TOKEN": "This password reset link is not valid.",
+    "RESET_TOKEN_USED": "This link has already been used.",
+    "RESET_TOKEN_EXPIRED": "This link has expired. Please request a new one."
   }
 }

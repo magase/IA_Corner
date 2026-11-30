@@ -109,3 +109,14 @@ ion-button[type='submit'] {
   text-decoration: none;
   margin-left: 4px;
 }
+
+.forgot-link {
+  text-align: right;
+  margin: -4px 0 0;
+}
+
+.forgot-link a {
+  color: var(--ion-color-medium);
+  font-size: 0.85rem;
+  text-decoration: none;
+}

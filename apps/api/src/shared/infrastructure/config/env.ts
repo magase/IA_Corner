@@ -23,6 +23,14 @@ const EnvSchema = z.object({
   COOKIE_SECURE: bool,
   /** Número de proxies inversos propios delante de la API. 0 = ignorar X-Forwarded-For. */
   TRUST_PROXY_HOPS: z.coerce.number().int().min(0).max(5).default(0),
+  /** URL base de la app (para enlaces en emails). */
+  APP_URL: z.string().url().default('http://localhost:4200'),
+  /** SMTP — vacío = ConsoleMailer (dev). */
+  SMTP_HOST: z.string().default(''),
+  SMTP_PORT: z.coerce.number().int().min(0).max(65535).default(587),
+  SMTP_USER: z.string().default(''),
+  SMTP_PASS: z.string().default(''),
+  SMTP_FROM: z.string().default('Corner <noreply@corner.app>'),
 });
 
 type RawEnv = z.infer<typeof EnvSchema>;

@@ -7,8 +7,10 @@ import { InMemoryRateLimiter } from '../../src/shared/infrastructure/http/rate-l
 import {
   FakeGoogle,
   FakeHasher,
+  FakeMailer,
   FixedClock,
   InMemoryCatalog,
+  InMemoryEmailTokens,
   InMemoryEntitlements,
   InMemoryProfiles,
   InMemoryRefreshTokens,
@@ -37,7 +39,7 @@ export async function startTestApp(overrides: Partial<AppDeps> = {}) {
   const workouts = new InMemoryWorkouts();
   const trainingPlans = new InMemoryTrainingPlans();
   const deps: AppDeps = {
-    config: { corsOrigins: [ORIGIN], cookieSecure: true, trustProxyHops: 0 },
+    config: { corsOrigins: [ORIGIN], cookieSecure: true, trustProxyHops: 0, appUrl: ORIGIN },
     clock,
     ids: new SequentialIds(),
     healthChecker: { isDatabaseUp: async () => true },
@@ -47,6 +49,8 @@ export async function startTestApp(overrides: Partial<AppDeps> = {}) {
     accessTokens: new JoseAccessTokenService('e2e-secret-'.repeat(4)),
     opaqueTokens: new CryptoOpaqueTokenGenerator(),
     google,
+    mailer: new FakeMailer(),
+    emailTokens: new InMemoryEmailTokens(),
     profiles,
     catalog: new InMemoryCatalog(),
     consent: users,

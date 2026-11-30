@@ -18,6 +18,8 @@ export interface UserRepository {
     providerId: string,
     at: Date,
   ): Promise<void>;
+  markEmailVerified(userId: string, at: Date): Promise<void>;
+  updatePassword(userId: string, passwordHash: string): Promise<void>;
   /** `null` = retirar consentimiento: también borra los datos de salud (perfil, métricas). */
   setHealthConsent(userId: string, at: Date | null): Promise<void>;
   delete(userId: string): Promise<void>;
@@ -70,4 +72,29 @@ export interface GoogleIdentity {
 export interface GoogleTokenVerifier {
   /** Lanza UnauthorizedError si el ID token no es válido. */
   verify(idToken: string): Promise<GoogleIdentity>;
+}
+
+// ─── Email verification & password reset ───
+
+export type EmailTokenPurpose = 'EMAIL_VERIFICATION' | 'PASSWORD_RESET';
+
+export interface EmailTokenRecord {
+  id: string;
+  userId: string;
+  tokenHash: string;
+  purpose: EmailTokenPurpose;
+  expiresAt: Date;
+  usedAt: Date | null;
+  createdAt: Date;
+}
+
+export interface EmailTokenStore {
+  save(record: EmailTokenRecord): Promise<void>;
+  findByHash(tokenHash: string, purpose: EmailTokenPurpose): Promise<EmailTokenRecord | null>;
+  markUsed(id: string, at: Date): Promise<void>;
+  revokeAllForUser(userId: string, purpose: EmailTokenPurpose): Promise<void>;
+}
+
+export interface Mailer {
+  send(to: string, subject: string, html: string): Promise<void>;
 }

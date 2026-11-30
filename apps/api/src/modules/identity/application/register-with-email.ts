@@ -6,6 +6,7 @@ import { normalizeEmail } from '../domain/email.js';
 import { assertPasswordPolicy } from '../domain/password-policy.js';
 import { createUser } from '../domain/user.js';
 import type { PasswordHasher, UserRepository } from './ports.js';
+import type { SendVerificationEmail } from './send-verification-email.js';
 import type { Session, SessionContext, SessionIssuer } from './session-issuer.js';
 
 export interface RegisterWithEmailInput {
@@ -24,6 +25,7 @@ export class RegisterWithEmail {
     private readonly sessions: SessionIssuer,
     private readonly ids: IdGenerator,
     private readonly clock: Clock,
+    private readonly verification: SendVerificationEmail | null = null,
   ) {}
 
   async execute(input: RegisterWithEmailInput, ctx: SessionContext): Promise<Session> {
@@ -54,6 +56,9 @@ export class RegisterWithEmail {
       now: this.clock.now(),
     });
     await this.users.create(user, { provider: 'EMAIL', providerId: email });
-    return this.sessions.issue(user, ctx);
+    const session = await this.sessions.issue(user, ctx);
+    // Fire and forget: el registro no falla si el envío falla.
+    this.verification?.execute(user.id).catch(() => {});
+    return session;
   }
 }

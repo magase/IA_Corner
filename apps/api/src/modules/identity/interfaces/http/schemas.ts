@@ -31,6 +31,16 @@ export const GoogleLoginSchema = z
 
 export const ConsentSchema = z.object({ accepted: z.boolean() }).strict();
 
+export const VerifyEmailSchema = z.object({ token: z.string().min(1).max(256) }).strict();
+
+export const ResendVerificationSchema = z.object({}).strict();
+
+export const ForgotPasswordSchema = z.object({ email: z.string().max(254) }).strict();
+
+export const ResetPasswordSchema = z
+  .object({ token: z.string().min(1).max(256), password: z.string().max(128) })
+  .strict();
+
 export const DeleteAccountSchema = z
   .object({
     password: z.string().max(128).nullable().default(null),
