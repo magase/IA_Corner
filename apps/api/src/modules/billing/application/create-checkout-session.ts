@@ -9,10 +9,11 @@ export class CreateCheckoutSession {
   ) {}
 
   async execute(userId: string, email: string): Promise<{ url: string }> {
-    const existing = await this.subscriptions.findByUserId(userId);
-    if (existing?.tier === 'PREMIUM' && existing.status === 'ACTIVE') {
-      throw new AlreadyPremiumError();
-    }
+    // TODO: revertir bypass — permite checkout múltiples veces mientras se prueba Stripe
+    // const existing = await this.subscriptions.findByUserId(userId);
+    // if (existing?.tier === 'PREMIUM' && existing.status === 'ACTIVE') {
+    //   throw new AlreadyPremiumError();
+    // }
 
     return this.payments.createCheckoutSession({
       userId,

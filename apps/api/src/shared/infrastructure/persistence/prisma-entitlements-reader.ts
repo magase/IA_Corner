@@ -9,7 +9,12 @@ export class PrismaEntitlementsReader implements EntitlementsReader {
     private readonly clock: Clock,
   ) {}
 
-  async forUser(userId: string): Promise<UserPlan> {
+  // TODO: revertir bypass — desbloquea Premium para todos mientras se prueba Stripe
+  async forUser(_userId: string): Promise<UserPlan> {
+    return { tier: 'PREMIUM', addOns: [] };
+  }
+
+  private async _forUserReal(userId: string): Promise<UserPlan> {
     const now = this.clock.now();
     const [sub, addOns] = await Promise.all([
       this.db.subscription.findUnique({ where: { userId } }),

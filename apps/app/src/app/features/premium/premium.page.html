@@ -73,22 +73,16 @@
   <p class="hint center">{{ 'premium.free' | translate }}</p>
 </ion-content>
 
-@if (me.isPremium()) {
-  <ion-footer>
-    <ion-toolbar class="cta">
-      <ion-button expand="block" fill="outline" (click)="manageSubscription()" [disabled]="busy()">
-        <ion-icon name="settings-outline" slot="start" />
-        {{ 'premium.manage.cta' | translate }}
-      </ion-button>
-    </ion-toolbar>
-  </ion-footer>
-} @else {
-  <ion-footer>
-    <ion-toolbar class="cta">
-      <ion-button expand="block" color="warning" (click)="subscribe()" [disabled]="busy()">
-        {{ 'premium.subscribe.cta' | translate }}
-      </ion-button>
-      <p class="hint center">{{ 'premium.subscribe.hint' | translate }}</p>
-    </ion-toolbar>
-  </ion-footer>
-}
+<!-- TODO: revertir bypass — mostrar solo el botón que corresponda según isPremium -->
+<ion-footer>
+  <ion-toolbar class="cta">
+    <ion-button expand="block" color="warning" (click)="subscribe()" [disabled]="busy()">
+      {{ 'premium.subscribe.cta' | translate }}
+    </ion-button>
+    <ion-button expand="block" fill="outline" (click)="manageSubscription()" [disabled]="busy()">
+      <ion-icon name="settings-outline" slot="start" />
+      {{ 'premium.manage.cta' | translate }}
+    </ion-button>
+    <p class="hint center">{{ 'premium.subscribe.hint' | translate }}</p>
+  </ion-toolbar>
+</ion-footer>
