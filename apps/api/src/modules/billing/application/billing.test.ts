@@ -3,52 +3,29 @@ import { FakePaymentGateway } from '../infrastructure/fake-payment-gateway.js';
 import { CreateCheckoutSession, AlreadyPremiumError } from './create-checkout-session.js';
 import { CreatePortalSession, NoSubscriptionError } from './create-portal-session.js';
 import { HandleSubscriptionWebhook } from './handle-subscription-webhook.js';
-import type { SubscriptionRecord, SubscriptionRepository } from './ports.js';
+import { InvalidWebhookSignatureError, type SubscriptionRecord } from './ports.js';
+import { FixedClock, InMemorySubscriptions } from '../../../../test/fakes/index.js';
 
-class InMemorySubs implements SubscriptionRepository {
-  readonly records = new Map<string, SubscriptionRecord>();
-  private n = 0;
-
-  async findByUserId(userId: string) {
-    return [...this.records.values()].find((r) => r.userId === userId) ?? null;
-  }
-  async findByExternalId(externalId: string) {
-    return [...this.records.values()].find((r) => r.externalId === externalId) ?? null;
-  }
-  async upsertFromCheckout(
-    userId: string,
-    data: {
-      tier: 'PREMIUM';
-      status: 'ACTIVE';
-      provider: 'STRIPE';
-      externalId: string;
-      externalCustomerId: string;
-      currentPeriodEnd: Date;
-    },
-  ) {
-    const existing = await this.findByUserId(userId);
-    const id = existing?.id ?? `sub-${++this.n}`;
-    this.records.set(id, { id, userId, ...data });
-  }
-  async updateStatus(
-    externalId: string,
-    data: { status: 'ACTIVE' | 'PAST_DUE' | 'CANCELED' | 'EXPIRED'; currentPeriodEnd?: Date },
-  ) {
-    const rec = await this.findByExternalId(externalId);
-    if (!rec) return;
-    rec.status = data.status;
-    if (data.currentPeriodEnd !== undefined) rec.currentPeriodEnd = data.currentPeriodEnd;
-  }
-}
+const activeSub = (over: Partial<SubscriptionRecord> = {}): SubscriptionRecord => ({
+  id: 'sub-1',
+  userId: 'user-1',
+  tier: 'PREMIUM',
+  status: 'ACTIVE',
+  provider: 'STRIPE',
+  externalId: 'sub_stripe',
+  externalCustomerId: 'cus_stripe',
+  currentPeriodEnd: new Date('2027-01-25'),
+  ...over,
+});
 
 describe('CreateCheckoutSession', () => {
   let payments: FakePaymentGateway;
-  let subs: InMemorySubs;
+  let subs: InMemorySubscriptions;
   let useCase: CreateCheckoutSession;
 
   beforeEach(() => {
     payments = new FakePaymentGateway();
-    subs = new InMemorySubs();
+    subs = new InMemorySubscriptions();
     useCase = new CreateCheckoutSession(payments, subs, 'price_test', 'http://app.test');
   });
 
@@ -62,8 +39,7 @@ describe('CreateCheckoutSession', () => {
     expect(payments.checkouts[0]!.cancelUrl).toContain('checkout=cancel');
   });
 
-  // TODO: revertir bypass — descomentar cuando se restaure el check de AlreadyPremiumError
-  it.skip('throws AlreadyPremiumError when user is already premium', async () => {
+  it('throws AlreadyPremiumError when user is already premium', async () => {
     subs.records.set('sub-1', {
       id: 'sub-1',
       userId: 'user-1',
@@ -98,12 +74,12 @@ describe('CreateCheckoutSession', () => {
 
 describe('CreatePortalSession', () => {
   let payments: FakePaymentGateway;
-  let subs: InMemorySubs;
+  let subs: InMemorySubscriptions;
   let useCase: CreatePortalSession;
 
   beforeEach(() => {
     payments = new FakePaymentGateway();
-    subs = new InMemorySubs();
+    subs = new InMemorySubscriptions();
     useCase = new CreatePortalSession(payments, subs, 'http://app.test');
   });
 
@@ -147,13 +123,13 @@ describe('CreatePortalSession', () => {
 
 describe('HandleSubscriptionWebhook', () => {
   let payments: FakePaymentGateway;
-  let subs: InMemorySubs;
+  let subs: InMemorySubscriptions;
   let useCase: HandleSubscriptionWebhook;
 
   beforeEach(() => {
     payments = new FakePaymentGateway();
-    subs = new InMemorySubs();
-    useCase = new HandleSubscriptionWebhook(payments, subs);
+    subs = new InMemorySubscriptions();
+    useCase = new HandleSubscriptionWebhook(payments, subs, new FixedClock());
   });
 
   it('creates subscription on checkout_completed', async () => {
@@ -201,7 +177,7 @@ describe('HandleSubscriptionWebhook', () => {
     expect(subs.records.get('sub-1')!.status).toBe('PAST_DUE');
   });
 
-  it('marks CANCELED when cancelAtPeriodEnd is true', async () => {
+  it('keeps premium ACTIVE until period end when cancelAtPeriodEnd is true', async () => {
     subs.records.set('sub-1', {
       id: 'sub-1',
       userId: 'user-1',
@@ -222,7 +198,69 @@ describe('HandleSubscriptionWebhook', () => {
     };
 
     await useCase.execute(Buffer.from(''), 'sig');
+    const sub = subs.records.get('sub-1')!;
+    expect(sub.status).toBe('ACTIVE');
+    expect(sub.currentPeriodEnd).toEqual(new Date('2027-01-25'));
+  });
+
+  it('marks CANCELED when Stripe reports the subscription as canceled', async () => {
+    subs.records.set('sub-1', activeSub());
+    payments.nextEvent = {
+      type: 'subscription_updated',
+      subscriptionId: 'sub_stripe',
+      status: 'canceled',
+      cancelAtPeriodEnd: false,
+    };
+    await useCase.execute(Buffer.from(''), 'sig');
     expect(subs.records.get('sub-1')!.status).toBe('CANCELED');
+  });
+
+  it('keeps the stored period end when the event does not include one', async () => {
+    subs.records.set('sub-1', activeSub({ status: 'PAST_DUE' }));
+    payments.nextEvent = { type: 'invoice_paid', subscriptionId: 'sub_stripe' };
+    await useCase.execute(Buffer.from(''), 'sig');
+    const sub = subs.records.get('sub-1')!;
+    expect(sub.status).toBe('ACTIVE');
+    expect(sub.currentPeriodEnd).toEqual(new Date('2027-01-25'));
+  });
+
+  it('processes a redelivered event only once', async () => {
+    subs.records.set('sub-1', activeSub());
+    payments.nextEventId = 'evt_1';
+    payments.nextEvent = { type: 'subscription_deleted', subscriptionId: 'sub_stripe' };
+    await useCase.execute(Buffer.from(''), 'sig');
+    expect(subs.records.get('sub-1')!.status).toBe('EXPIRED');
+
+    // Alguien reactiva la suscripción y Stripe reenvía el evento antiguo con el mismo id.
+    subs.records.get('sub-1')!.status = 'ACTIVE';
+    await useCase.execute(Buffer.from(''), 'sig');
+    expect(subs.records.get('sub-1')!.status).toBe('ACTIVE');
+  });
+
+  it('ignores events older than the last one applied', async () => {
+    subs.records.set('sub-1', activeSub());
+    payments.nextOccurredAt = new Date('2027-01-10T00:00:00Z');
+    payments.nextEvent = { type: 'invoice_paid', subscriptionId: 'sub_stripe' };
+    await useCase.execute(Buffer.from(''), 'sig');
+
+    payments.nextOccurredAt = new Date('2027-01-09T00:00:00Z');
+    payments.nextEvent = {
+      type: 'subscription_updated',
+      subscriptionId: 'sub_stripe',
+      status: 'past_due',
+      cancelAtPeriodEnd: false,
+    };
+    await useCase.execute(Buffer.from(''), 'sig');
+    expect(subs.records.get('sub-1')!.status).toBe('ACTIVE');
+  });
+
+  it('rejects invalid signatures without touching data', async () => {
+    payments.nextEvent = { type: 'subscription_deleted', subscriptionId: 'sub_stripe' };
+    subs.records.set('sub-1', activeSub());
+    await expect(useCase.execute(Buffer.from(''), 'forged')).rejects.toBeInstanceOf(
+      InvalidWebhookSignatureError,
+    );
+    expect(subs.records.get('sub-1')!.status).toBe('ACTIVE');
   });
 
   it('sets EXPIRED on subscription_deleted', async () => {
