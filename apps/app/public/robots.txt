@@ -1,0 +1,8 @@
+# Corner: el contenido público es la portada. La API no es para rastreadores.
+# Se permiten todos los agentes, incluidos los de buscadores e IA (GPTBot, ClaudeBot,
+# PerplexityBot, Google-Extended...), para que puedan encontrar y describir el sitio.
+User-agent: *
+Allow: /
+Disallow: /api/
+
+Sitemap: https://ia-corner.simbad.net/sitemap.xml

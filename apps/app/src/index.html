@@ -1,13 +1,72 @@
 <!doctype html>
-<html lang="en">
+<html lang="es">
   <head>
     <meta charset="utf-8" />
-    <title>Corner</title>
+    <title>Corner · Entrenamiento para deportes de contacto y nutrición</title>
     <base href="/" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Corner es una app de entrenamiento para deportes de contacto: planes de gimnasio, pliometría, movilidad, flexibilidad, drills de striking en solitario, planes de nutrición y una wiki de nutrientes y suplementos."
+    />
+    <meta name="theme-color" content="#0b0b0c" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="canonical" href="https://ia-corner.simbad.net/" />
     <link rel="icon" type="image/x-icon" href="favicon.ico" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Corner" />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:locale:alternate" content="en_GB" />
+    <meta property="og:url" content="https://ia-corner.simbad.net/" />
+    <meta property="og:title" content="Corner · Entrenamiento para deportes de contacto" />
+    <meta
+      property="og:description"
+      content="Planes de entrenamiento y nutrición para muay thai, boxeo, kickboxing, taekwondo y kárate."
+    />
+    <meta name="twitter:card" content="summary" />
+
+    <!-- Datos estructurados (no ejecutables: la CSP no los bloquea). -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Corner",
+        "url": "https://ia-corner.simbad.net/",
+        "applicationCategory": "HealthApplication",
+        "operatingSystem": "Web, Android, iOS",
+        "inLanguage": ["es", "en"],
+        "description": "App de entrenamiento para deportes de contacto (muay thai, boxeo, kickboxing, taekwondo y kárate): planes de gimnasio, pliometría, movilidad, flexibilidad, drills de striking en solitario, planes de nutrición y una wiki de nutrientes y suplementos.",
+        "offers": [
+          { "@type": "Offer", "name": "Gratis", "price": "0", "priceCurrency": "EUR" },
+          { "@type": "Offer", "name": "Premium", "category": "subscription" }
+        ]
+      }
+    </script>
   </head>
   <body>
-    <corner-root></corner-root>
+    <corner-root>
+      <!--
+        Contenido estático: se ve antes de que cargue el JavaScript (mejora FCP/LCP) y lo leen
+        los buscadores y las herramientas de IA que no ejecutan JS. Angular lo sustituye al arrancar.
+      -->
+      <main class="boot-shell">
+        <h1>Corner</h1>
+        <p class="boot-shell__lead">
+          Entrenamiento para deportes de contacto: muay thai, boxeo, kickboxing, taekwondo y kárate.
+        </p>
+        <ul>
+          <li>Planes de gimnasio, pliometría, movilidad y flexibilidad adaptados a tu deporte.</li>
+          <li>Drills de striking para entrenar en solitario.</li>
+          <li>Registro de entrenamientos.</li>
+          <li>Planes de nutrición y wiki de nutrientes y suplementos con nivel de evidencia.</li>
+        </ul>
+        <p class="boot-shell__note">
+          La información de nutrición y suplementos es orientativa y no sustituye el consejo de un
+          profesional sanitario o dietista-nutricionista.
+        </p>
+        <noscript><p>Corner necesita JavaScript para funcionar.</p></noscript>
+      </main>
+    </corner-root>
   </body>
 </html>

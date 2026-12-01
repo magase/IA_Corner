@@ -14,6 +14,8 @@ beforeAll(() => {
   writeFileSync(join(root, 'main-ABCD1234.js'), 'js');
   writeFileSync(join(root, 'styles-WXYZ9876.css'), 'css');
   writeFileSync(join(root, 'favicon.png'), 'png');
+  writeFileSync(join(root, 'robots.txt'), 'User-agent: *');
+  writeFileSync(join(root, 'sitemap.xml'), '<urlset/>');
   writeFileSync(join(root, 'i18n', 'es', 'common.json'), '{}');
   writeFileSync(join(root, '.env'), 'SECRET=1');
   // Fichero hermano fuera de la raíz con un prefijo común (browser-secret).
@@ -38,6 +40,14 @@ describe('resolveStaticFile', () => {
     expect(f?.contentType).toBe('application/json; charset=utf-8');
     expect(f?.cacheControl).toBe('no-cache');
     expect((await resolveStaticFile(root, '/favicon.png'))?.contentType).toBe('image/png');
+  });
+
+  it('serves crawler files (robots.txt, sitemap.xml) with their text types', async () => {
+    const robots = await resolveStaticFile(root, '/robots.txt');
+    expect(robots?.contentType).toBe('text/plain; charset=utf-8');
+    const sitemap = await resolveStaticFile(root, '/sitemap.xml');
+    expect(sitemap?.contentType).toBe('application/xml; charset=utf-8');
+    expect(sitemap?.cacheControl).toBe('no-cache');
   });
 
   it('falls back to index.html for app routes (SPA)', async () => {

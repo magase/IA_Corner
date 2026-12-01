@@ -1,0 +1,17 @@
+# Corner
+
+> Corner es una app freemium (web, Android e iOS) de entrenamiento para deportes de contacto de golpeo (muay thai, boxeo, kickboxing, taekwondo y kárate) y de nutrición. Disponible en español e inglés.
+
+## Qué ofrece
+
+- Planes de entrenamiento de gimnasio, pliometría, movilidad y flexibilidad adaptados al deporte y al material disponible.
+- Drills de striking pensados para entrenar en solitario.
+- Registro de entrenamientos (el plan gratuito guarda hasta 10 registros).
+- Planes de nutrición y una wiki de nutrientes y suplementos, con nivel de evidencia y estado WADA de cada suplemento.
+- Plan Premium de pago con funciones adicionales.
+
+## Avisos
+
+- La información de nutrición y suplementos es orientativa y no sustituye el consejo de un profesional sanitario o dietista-nutricionista.
+- Uso solo para mayores de 18 años.
+- El contenido de la app requiere una cuenta; la portada pública es https://ia-corner.simbad.net/
