@@ -24,26 +24,52 @@ export class PrismaSubscriptionRepository implements SubscriptionRepository {
       externalCustomerId: string;
       currentPeriodEnd: Date;
     },
+    eventAt: Date,
   ): Promise<void> {
-    await this.db.subscription.upsert({
-      where: { userId },
-      create: { userId, ...data },
-      update: data,
+    const row = { ...data, lastEventAt: eventAt };
+    await this.db.$transaction(async (tx) => {
+      const existing = await tx.subscription.findUnique({ where: { userId } });
+      if (!existing) {
+        await tx.subscription.create({ data: { userId, ...row } });
+        return;
+      }
+      // Un evento más reciente de la misma suscripción ya se aplicó: no retroceder.
+      const stale =
+        existing.externalId === data.externalId &&
+        existing.lastEventAt !== null &&
+        existing.lastEventAt > eventAt;
+      if (!stale) await tx.subscription.update({ where: { userId }, data: row });
     });
   }
 
   async updateStatus(
     externalId: string,
     data: { status: 'ACTIVE' | 'PAST_DUE' | 'CANCELED' | 'EXPIRED'; currentPeriodEnd?: Date },
+    eventAt: Date,
   ): Promise<void> {
-    const sub = await this.db.subscription.findFirst({ where: { externalId } });
-    if (!sub) return;
-    await this.db.subscription.update({
-      where: { id: sub.id },
+    // Condición en el propio UPDATE: atómico frente a webhooks concurrentes o desordenados.
+    await this.db.subscription.updateMany({
+      where: {
+        externalId,
+        OR: [{ lastEventAt: null }, { lastEventAt: { lte: eventAt } }],
+      },
       data: {
         status: data.status,
+        lastEventAt: eventAt,
         ...(data.currentPeriodEnd !== undefined ? { currentPeriodEnd: data.currentPeriodEnd } : {}),
       },
+    });
+  }
+
+  async hasProcessedEvent(eventId: string): Promise<boolean> {
+    return (await this.db.processedWebhookEvent.count({ where: { id: eventId } })) > 0;
+  }
+
+  async recordProcessedEvent(eventId: string, at: Date): Promise<void> {
+    await this.db.processedWebhookEvent.upsert({
+      where: { id: eventId },
+      create: { id: eventId, processedAt: at },
+      update: {},
     });
   }
 

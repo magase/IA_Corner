@@ -13,8 +13,21 @@ export function parseBody<S extends z.ZodTypeAny>(schema: S, body: unknown): z.o
   return r.data;
 }
 
-export function enforceRateLimit(req: HttpRequest, limiter: RateLimiter, scope: string): void {
-  const r = limiter.hit(`${scope}:${req.ip}`);
+export function enforceRateLimit(
+  req: Pick<HttpRequest, 'ip'>,
+  limiter: RateLimiter,
+  scope: string,
+): void {
+  hitOrThrow(limiter, `${scope}:${req.ip}`);
+}
+
+/** Límite por usuario autenticado: no se esquiva cambiando de IP. */
+export function enforceUserRateLimit(userId: string, limiter: RateLimiter, scope: string): void {
+  hitOrThrow(limiter, `${scope}:user:${userId}`);
+}
+
+function hitOrThrow(limiter: RateLimiter, key: string): void {
+  const r = limiter.hit(key);
   if (!r.allowed) {
     throw new HttpError(429, 'TOO_MANY_REQUESTS', { 'Retry-After': String(r.retryAfterSec) });
   }

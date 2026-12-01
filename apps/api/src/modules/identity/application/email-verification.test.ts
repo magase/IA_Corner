@@ -209,6 +209,24 @@ describe('ResetPassword', () => {
     ).rejects.toMatchObject({ reason: 'RESET_TOKEN_EXPIRED' });
   });
 
+  it('only lets one of two concurrent resets use the same token', async () => {
+    await s.register.execute(valid, ctx);
+    await new Promise((r) => setTimeout(r, 10));
+    await s.forgotPassword.execute('test@corner.app');
+    const tokenRecord = [...s.emailTokens.records.values()].find(
+      (r) => r.purpose === 'PASSWORD_RESET',
+    )!;
+    const rawToken = findRawToken(s.opaqueTokens, tokenRecord.tokenHash);
+    const results = await Promise.allSettled([
+      s.resetPassword.execute(rawToken, 'primera-clave-segura-2026'),
+      s.resetPassword.execute(rawToken, 'segunda-clave-segura-2026'),
+    ]);
+    expect(results.filter((r) => r.status === 'fulfilled')).toHaveLength(1);
+    expect(results.find((r) => r.status === 'rejected')).toMatchObject({
+      reason: { reason: 'RESET_TOKEN_USED' },
+    });
+  });
+
   it('rejects weak new passwords', async () => {
     await s.register.execute(valid, ctx);
     await new Promise((r) => setTimeout(r, 10));

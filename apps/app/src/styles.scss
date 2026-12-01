@@ -19,3 +19,8 @@ body {
   font-size: 0.8rem;
   color: var(--ion-color-medium);
 }
+
+/* Aviso RGPD del plan con IA: respeta los saltos de línea entre la explicación y el consentimiento. */
+ion-alert.ai-consent-alert .alert-message {
+  white-space: pre-line;
+}

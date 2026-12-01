@@ -91,7 +91,8 @@ export interface EmailTokenRecord {
 export interface EmailTokenStore {
   save(record: EmailTokenRecord): Promise<void>;
   findByHash(tokenHash: string, purpose: EmailTokenPurpose): Promise<EmailTokenRecord | null>;
-  markUsed(id: string, at: Date): Promise<void>;
+  /** Compare-and-set: marca el token solo si no estaba usado. Devuelve false si otra petición ganó. */
+  markUsed(id: string, at: Date): Promise<boolean>;
   revokeAllForUser(userId: string, purpose: EmailTokenPurpose): Promise<void>;
 }
 

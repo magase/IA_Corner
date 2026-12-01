@@ -1,8 +1,11 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
+import { Capacitor } from '@capacitor/core';
 import { firstValueFrom } from 'rxjs';
+import { environment } from '../../../environments/environment';
+import { resolveApiBase } from './api-base';
 
-export const API_BASE = '/api/v1';
+export const API_BASE = resolveApiBase(Capacitor.isNativePlatform(), environment.nativeApiOrigin);
 
 type Query = Record<string, string | number | boolean | readonly string[] | null | undefined>;
 

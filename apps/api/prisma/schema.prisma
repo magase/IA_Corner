@@ -119,12 +119,20 @@ model Subscription {
   externalId           String?            @db.VarChar(255)
   externalCustomerId   String?            @db.VarChar(255)
   currentPeriodEnd     DateTime?
+  /// Fecha del último evento del proveedor aplicado (descarta webhooks desordenados).
+  lastEventAt          DateTime?
   createdAt            DateTime           @default(now())
   updatedAt            DateTime           @updatedAt
   user                 User               @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@index([externalId])
   @@index([externalCustomerId])
+}
+
+/// Eventos de webhook ya procesados (idempotencia frente a reenvíos del proveedor).
+model ProcessedWebhookEvent {
+  id          String   @id @db.VarChar(255)
+  processedAt DateTime @default(now())
 }
 
 enum AddOnType {

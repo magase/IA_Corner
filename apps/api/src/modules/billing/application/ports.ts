@@ -1,3 +1,5 @@
+import { ValidationError } from '../../../shared/domain/errors.js';
+
 export interface CheckoutParams {
   userId: string;
   email: string;
@@ -14,8 +16,34 @@ export interface PortalParams {
 export interface PaymentGateway {
   createCheckoutSession(params: CheckoutParams): Promise<{ url: string }>;
   createPortalSession(params: PortalParams): Promise<{ url: string }>;
-  parseWebhookEvent(payload: Buffer, signature: string): SubscriptionEvent;
+  /** Verifica la firma y traduce el evento. Firma inválida → `InvalidWebhookSignatureError`. */
+  parseWebhookEvent(payload: Buffer, signature: string): Promise<WebhookEnvelope>;
 }
+
+/** Firma del webhook ausente o incorrecta: la API responde 400. */
+export class InvalidWebhookSignatureError extends ValidationError {
+  constructor() {
+    super('Firma de webhook no válida', 'INVALID_WEBHOOK_SIGNATURE');
+  }
+}
+
+export interface WebhookEnvelope {
+  /** Id del evento en el proveedor: sirve para descartar reenvíos. */
+  eventId: string;
+  /** Cuándo se generó el evento: sirve para descartar eventos que llegan desordenados. */
+  occurredAt: Date;
+  event: SubscriptionEvent;
+}
+
+export type ProviderSubscriptionStatus =
+  | 'active'
+  | 'trialing'
+  | 'past_due'
+  | 'unpaid'
+  | 'canceled'
+  | 'incomplete'
+  | 'incomplete_expired'
+  | 'paused';
 
 export type SubscriptionEvent =
   | {
@@ -28,12 +56,13 @@ export type SubscriptionEvent =
   | {
       type: 'subscription_updated';
       subscriptionId: string;
-      status: 'active' | 'past_due' | 'canceled' | 'unpaid';
-      currentPeriodEnd: Date;
+      status: ProviderSubscriptionStatus;
+      /** Ausente si el proveedor no lo informa: se conserva el valor guardado. */
+      currentPeriodEnd?: Date;
       cancelAtPeriodEnd: boolean;
     }
   | { type: 'subscription_deleted'; subscriptionId: string }
-  | { type: 'invoice_paid'; subscriptionId: string; currentPeriodEnd: Date }
+  | { type: 'invoice_paid'; subscriptionId: string; currentPeriodEnd?: Date }
   | { type: 'ignored' };
 
 export interface SubscriptionRecord {
@@ -60,12 +89,21 @@ export interface SubscriptionRepository {
       externalCustomerId: string;
       currentPeriodEnd: Date;
     },
+    eventAt: Date,
   ): Promise<void>;
+  /**
+   * Aplica el cambio solo si `eventAt` no es anterior al último evento aplicado
+   * (los webhooks pueden llegar desordenados).
+   */
   updateStatus(
     externalId: string,
     data: {
       status: 'ACTIVE' | 'PAST_DUE' | 'CANCELED' | 'EXPIRED';
       currentPeriodEnd?: Date;
     },
+    eventAt: Date,
   ): Promise<void>;
+  hasProcessedEvent(eventId: string): Promise<boolean>;
+  /** Idempotente: registrar dos veces el mismo id no falla. */
+  recordProcessedEvent(eventId: string, at: Date): Promise<void>;
 }

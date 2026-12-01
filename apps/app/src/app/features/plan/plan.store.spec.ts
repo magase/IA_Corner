@@ -61,7 +61,11 @@ describe('PlanStore', () => {
     await store.load();
     api.generateTraining.mockRejectedValue(err(402, 'PREMIUM_REQUIRED'));
     await expect(store.generate('más cardio')).rejects.toBeInstanceOf(ApiError);
-    expect(api.generateTraining).toHaveBeenCalledWith({ mode: 'AI', request: 'más cardio' });
+    expect(api.generateTraining).toHaveBeenCalledWith({
+      mode: 'AI',
+      request: 'más cardio',
+      consentToAiProcessing: true,
+    });
     expect(store.plan()).toEqual(plan);
   });
 });

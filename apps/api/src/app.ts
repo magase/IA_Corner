@@ -51,7 +51,10 @@ import type {
   PaymentGateway,
   SubscriptionRepository,
 } from './modules/billing/application/ports.js';
-import { registerBillingRoutes } from './modules/billing/interfaces/http/billing.routes.js';
+import {
+  registerBillingRoutes,
+  STRIPE_WEBHOOK_PATH,
+} from './modules/billing/interfaces/http/billing.routes.js';
 import {
   GenerateNutritionPlan,
   GetActiveNutritionPlan,
@@ -88,6 +91,8 @@ export interface AppDeps {
     cookieSecure: boolean;
     trustProxyHops: number;
     appUrl: string;
+    /** Build web de la app servida desde la API (mismo origen). Opcional. */
+    staticDir?: string;
   };
   clock: Clock;
   ids: IdGenerator;
@@ -121,6 +126,10 @@ export interface AppDeps {
   authRateLimiter?: RateLimiter;
   /** Refresh de sesión: 60 / 15 min por IP. */
   refreshRateLimiter?: RateLimiter;
+  /** Checkout/portal de pagos: 10 / 15 min por usuario. */
+  billingRateLimiter?: RateLimiter;
+  /** Planes generados con IA (coste por llamada): 5 / 24 h por usuario. */
+  aiPlanRateLimiter?: RateLimiter;
   logger?: { error: (msg: string, err?: unknown) => void };
 }
 
@@ -209,6 +218,7 @@ export function createApp(d: AppDeps): Server {
       d.clock,
     ),
     getNutrition: new GetActiveNutritionPlan(d.nutritionPlans, d.athletes, d.entitlements),
+    aiPlanLimiter: d.aiPlanRateLimiter ?? new InMemoryRateLimiter(5, 24 * 60 * 60_000),
   });
   registerWorkoutRoutes(router, {
     authenticate,
@@ -223,8 +233,9 @@ export function createApp(d: AppDeps): Server {
       d.config.appUrl,
     ),
     portal: new CreatePortalSession(d.payments, d.subscriptions, d.config.appUrl),
-    webhook: new HandleSubscriptionWebhook(d.payments, d.subscriptions, d.logger),
+    webhook: new HandleSubscriptionWebhook(d.payments, d.subscriptions, d.clock),
     userEmailFn: async (userId) => (await d.users.findById(userId))?.email ?? null,
+    limiter: d.billingRateLimiter ?? new InMemoryRateLimiter(10, 15 * 60_000),
   });
 
   return buildServer({
@@ -232,7 +243,8 @@ export function createApp(d: AppDeps): Server {
     corsOrigins: d.config.corsOrigins,
     trustProxyHops: d.config.trustProxyHops,
     rateLimiter: d.rateLimiter ?? new InMemoryRateLimiter(300, 60_000),
-    rawBodyPaths: ['/webhooks/stripe'],
+    rawBodyPaths: [STRIPE_WEBHOOK_PATH],
+    ...(d.config.staticDir ? { staticDir: d.config.staticDir } : {}),
     ...(d.logger ? { logger: d.logger } : {}),
   });
 }

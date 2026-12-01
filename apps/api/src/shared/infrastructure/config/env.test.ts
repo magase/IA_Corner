@@ -28,4 +28,43 @@ describe('loadEnv', () => {
     expect(loadEnv({ ...base, TRUST_PROXY_HOPS: '1' }).TRUST_PROXY_HOPS).toBe(1);
     expect(() => loadEnv({ ...base, TRUST_PROXY_HOPS: '-1' })).toThrow();
   });
+
+  it('STATIC_DIR is optional (empty = API only)', () => {
+    expect(loadEnv({ ...base }).STATIC_DIR).toBe('');
+    expect(loadEnv({ ...base, STATIC_DIR: '/srv/app' }).STATIC_DIR).toBe('/srv/app');
+  });
+
+  describe('in production', () => {
+    const prod = {
+      ...base,
+      NODE_ENV: 'production',
+      APP_URL: 'https://corner.example.com',
+      CORS_ORIGINS: 'https://corner.example.com',
+      SMTP_HOST: 'smtp.example.com',
+      STRIPE_SECRET_KEY: 'sk_test_x',
+      STRIPE_WEBHOOK_SECRET: 'whsec_x',
+      STRIPE_PRICE_ID: 'price_x',
+    };
+
+    it('accepts a complete configuration', () => {
+      expect(loadEnv(prod).NODE_ENV).toBe('production');
+    });
+
+    it('requires SMTP: the console mailer would log reset tokens', () => {
+      expect(() => loadEnv({ ...prod, SMTP_HOST: '' })).toThrow(/SMTP_HOST/);
+    });
+
+    it('requires Stripe keys: the fake gateway is for development only', () => {
+      expect(() => loadEnv({ ...prod, STRIPE_SECRET_KEY: '' })).toThrow(/STRIPE_SECRET_KEY/);
+      expect(() => loadEnv({ ...prod, STRIPE_WEBHOOK_SECRET: '' })).toThrow(
+        /STRIPE_WEBHOOK_SECRET/,
+      );
+      expect(() => loadEnv({ ...prod, STRIPE_PRICE_ID: '' })).toThrow(/STRIPE_PRICE_ID/);
+    });
+
+    it('forbids insecure cookies and plain-HTTP app URLs', () => {
+      expect(() => loadEnv({ ...prod, COOKIE_SECURE: 'false' })).toThrow(/COOKIE_SECURE/);
+      expect(() => loadEnv({ ...prod, APP_URL: 'http://corner.example.com' })).toThrow(/APP_URL/);
+    });
+  });
 });

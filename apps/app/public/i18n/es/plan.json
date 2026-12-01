@@ -30,7 +30,9 @@
     "ai": {
       "title": "Plan personalizado con IA",
       "text": "Cuéntanos qué quieres priorizar (p. ej., más cardio antes de un combate, rodilla delicada…).",
-      "placeholder": "Qué quieres que tenga en cuenta tu plan"
+      "placeholder": "Qué quieres que tenga en cuenta tu plan",
+      "consent": "Para personalizarlo enviaremos a nuestro proveedor de IA (Anthropic) tu nivel, objetivo, deportes, material, sexo y tus notas de lesiones. No enviamos tu nombre, email, fecha de nacimiento ni peso. Al pulsar «Aceptar y generar» das tu consentimiento explícito para este envío.",
+      "acceptAndGenerate": "Aceptar y generar"
     },
     "toast": {
       "generated": "Plan generado"

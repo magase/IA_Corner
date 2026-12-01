@@ -72,6 +72,8 @@
     "RESET_TOKEN_USED": "This link has already been used.",
     "RESET_TOKEN_EXPIRED": "This link has expired. Please request a new one.",
     "ALREADY_PREMIUM": "You already have an active Premium subscription.",
-    "NO_SUBSCRIPTION": "You don't have an active subscription."
+    "NO_SUBSCRIPTION": "You don't have an active subscription.",
+    "AI_UNAVAILABLE": "AI personalization is not available right now. Please try again later.",
+    "AI_INVALID_RESPONSE": "The AI could not produce a valid plan. Please try again."
   }
 }

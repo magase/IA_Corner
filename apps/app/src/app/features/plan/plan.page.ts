@@ -312,7 +312,10 @@ export class PlanPage implements OnInit {
     const t = (k: string) => this.translate.instant(k) as string;
     const alert = await this.alerts.create({
       header: t('plan.ai.title'),
-      message: t('plan.ai.text'),
+      // RGPD: aviso específico antes de enviar datos de salud a la IA. Pulsar el botón
+      // «Aceptar y generar» es el consentimiento explícito (la API lo exige).
+      message: `${t('plan.ai.text')}\n\n${t('plan.ai.consent')}`,
+      cssClass: 'ai-consent-alert',
       inputs: [
         {
           name: 'request',
@@ -324,7 +327,7 @@ export class PlanPage implements OnInit {
       buttons: [
         { text: t('common.actions.cancel'), role: 'cancel' },
         {
-          text: t('common.actions.generate'),
+          text: t('plan.ai.acceptAndGenerate'),
           role: 'confirm',
           handler: (v: { request?: string }) => {
             const request = (v.request ?? '').trim();

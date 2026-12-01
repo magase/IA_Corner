@@ -30,7 +30,9 @@
     "ai": {
       "title": "AI personalized plan",
       "text": "Tell us what to prioritise (e.g. more cardio before a fight, a sore knee…).",
-      "placeholder": "What should your plan take into account?"
+      "placeholder": "What should your plan take into account?",
+      "consent": "To personalise it we will send your level, goal, sports, equipment, sex and injury notes to our AI provider (Anthropic). We do not send your name, email, date of birth or weight. By tapping \"Accept and generate\" you explicitly consent to this.",
+      "acceptAndGenerate": "Accept and generate"
     },
     "toast": {
       "generated": "Plan generated"

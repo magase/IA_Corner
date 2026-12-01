@@ -75,6 +75,7 @@ describe('Planes y registro (e2e)', () => {
     const res = await call('POST', '/api/v1/me/plans/training', {
       mode: 'AI',
       request: 'quiero más potencia',
+      consentToAiProcessing: true,
     });
     expect(res.status).toBe(402);
     expect((await res.json()).reason).toBe('AI_PERSONALIZED_PLAN');

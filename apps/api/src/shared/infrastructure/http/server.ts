@@ -5,6 +5,7 @@ import { HttpError } from './http-error.js';
 import type { RateLimiter } from './rate-limiter.js';
 import type { Router } from './router.js';
 import { applyCors, applySecurityHeaders } from './security.js';
+import { serveStatic } from './static-files.js';
 import type { HttpResponse } from './types.js';
 
 const MAX_BODY_BYTES = 100 * 1024;
@@ -16,6 +17,7 @@ const STATUS_BY_CODE: Record<string, number> = {
   FORBIDDEN: 403,
   NOT_FOUND: 404,
   CONFLICT: 409,
+  SERVICE_UNAVAILABLE: 503,
 };
 
 export interface ServerOptions {
@@ -29,6 +31,8 @@ export interface ServerOptions {
    */
   trustProxyHops: number;
   rawBodyPaths?: readonly string[];
+  /** Carpeta de la build web a servir (SPA) fuera de `/api`. Sin definir = solo API. */
+  staticDir?: string;
   logger?: { error: (msg: string, err?: unknown) => void };
 }
 
@@ -111,6 +115,11 @@ export function buildServer(opts: ServerOptions): Server {
         throw new HttpError(403, 'CORS_FORBIDDEN');
       }
       if (req.method === 'OPTIONS') return send(res, { status: 204 });
+
+      if (opts.staticDir) {
+        const { pathname } = new URL(req.url ?? '/', 'http://localhost');
+        if (await serveStatic(opts.staticDir, req, res, pathname)) return;
+      }
 
       const ip = clientIp(
         req.socket.remoteAddress,

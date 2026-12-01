@@ -224,7 +224,9 @@ export class InMemoryEmailTokens implements EmailTokenStore {
 
   async markUsed(id: string, at: Date) {
     const r = this.records.get(id);
-    if (r) r.usedAt = at;
+    if (!r || r.usedAt) return false;
+    r.usedAt = at;
+    return true;
   }
 
   async revokeAllForUser(userId: string, purpose: EmailTokenPurpose) {
@@ -250,6 +252,9 @@ export { FakePaymentGateway } from '../../src/modules/billing/infrastructure/fak
 
 export class InMemorySubscriptions implements SubscriptionRepository {
   readonly records = new Map<string, SubscriptionRecord>();
+  /** Fecha del último evento aplicado por id de registro. */
+  readonly lastEventAt = new Map<string, Date>();
+  readonly processedEvents = new Set<string>();
 
   async findByUserId(userId: string) {
     return [...this.records.values()].find((r) => r.userId === userId) ?? null;
@@ -269,19 +274,37 @@ export class InMemorySubscriptions implements SubscriptionRepository {
       externalCustomerId: string;
       currentPeriodEnd: Date;
     },
+    eventAt: Date,
   ) {
     const existing = await this.findByUserId(userId);
+    if (existing) {
+      const last = this.lastEventAt.get(existing.id);
+      if (existing.externalId === data.externalId && last && last > eventAt) return;
+    }
     const id = existing?.id ?? `sub-${this.records.size + 1}`;
     this.records.set(id, { id, userId, ...data });
+    this.lastEventAt.set(id, eventAt);
   }
 
   async updateStatus(
     externalId: string,
     data: { status: 'ACTIVE' | 'PAST_DUE' | 'CANCELED' | 'EXPIRED'; currentPeriodEnd?: Date },
+    eventAt: Date,
   ) {
     const rec = await this.findByExternalId(externalId);
     if (!rec) return;
+    const last = this.lastEventAt.get(rec.id);
+    if (last && last > eventAt) return;
     rec.status = data.status;
     if (data.currentPeriodEnd !== undefined) rec.currentPeriodEnd = data.currentPeriodEnd;
+    this.lastEventAt.set(rec.id, eventAt);
+  }
+
+  async hasProcessedEvent(eventId: string) {
+    return this.processedEvents.has(eventId);
+  }
+
+  async recordProcessedEvent(eventId: string) {
+    this.processedEvents.add(eventId);
   }
 }

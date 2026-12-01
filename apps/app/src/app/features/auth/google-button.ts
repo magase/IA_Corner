@@ -10,9 +10,15 @@ import {
   viewChild,
   afterNextRender,
 } from '@angular/core';
+import { Capacitor } from '@capacitor/core';
+import { IonButton } from '@ionic/angular/ion-button';
+import { IonIcon } from '@ionic/angular/ion-icon';
 import { TranslatePipe } from '@ngx-translate/core';
+import { addIcons } from 'ionicons';
+import { logoGoogle } from 'ionicons/icons';
 import { LanguageService } from '../../core/i18n/language.service';
 import { environment } from '../../../environments/environment';
+import { NATIVE_GOOGLE } from './native-google';
 
 /** Tipado mínimo de Google Identity Services. */
 interface GoogleCredentialResponse {
@@ -40,8 +46,9 @@ export class GoogleIdentityLoader {
 
   readonly clientId = environment.googleClientId;
 
+  /** Solo en web: dentro del WebView nativo se usa `NativeGoogleSignIn`. */
   get enabled(): boolean {
-    return this.clientId.trim().length > 0;
+    return !Capacitor.isNativePlatform() && this.clientId.trim().length > 0;
   }
 
   load(): Promise<GoogleAccountsId> {
@@ -68,16 +75,32 @@ export class GoogleIdentityLoader {
   }
 }
 
-/** Botón oficial de Google. Solo se muestra si hay `environment.googleClientId`. */
+/**
+ * Botón de Google. En web, el botón oficial de Google Identity Services; en iOS/Android,
+ * un botón propio que abre el SDK nativo. Oculto si no hay client ID para la plataforma.
+ */
 @Component({
   selector: 'corner-google-button',
-  imports: [TranslatePipe],
+  imports: [TranslatePipe, IonButton, IonIcon],
   template: `
-    @if (loader.enabled) {
+    @if (loader.enabled || native.enabled) {
       <div class="divider" aria-hidden="true">
         <span>{{ 'auth.google.or' | translate }}</span>
       </div>
-      <div #host class="google-host" [attr.aria-label]="'auth.google.button' | translate"></div>
+      @if (native.enabled) {
+        <ion-button
+          expand="block"
+          fill="outline"
+          color="light"
+          [disabled]="busy()"
+          (click)="nativeSignIn()"
+        >
+          <ion-icon slot="start" name="logo-google" aria-hidden="true" />
+          {{ 'auth.google.button' | translate }}
+        </ion-button>
+      } @else {
+        <div #host class="google-host" [attr.aria-label]="'auth.google.button' | translate"></div>
+      }
       @if (failed()) {
         <p class="error" role="alert">{{ 'auth.google.unavailable' | translate }}</p>
       }
@@ -124,10 +147,26 @@ export class GoogleButton {
   readonly text = input<'signin_with' | 'signup_with' | 'continue_with'>('continue_with');
   readonly credential = output<string>();
   protected readonly failed = signal(false);
+  protected readonly native = inject(NATIVE_GOOGLE);
+  protected readonly busy = signal(false);
 
   constructor() {
+    addIcons({ logoGoogle });
     inject(DestroyRef).onDestroy(() => (this.destroyed = true));
     afterNextRender(() => void this.render());
+  }
+
+  protected async nativeSignIn(): Promise<void> {
+    this.failed.set(false);
+    this.busy.set(true);
+    try {
+      const idToken = await this.native.signIn();
+      if (idToken && !this.destroyed) this.credential.emit(idToken);
+    } catch {
+      this.failed.set(true);
+    } finally {
+      this.busy.set(false);
+    }
   }
 
   private async render(): Promise<void> {

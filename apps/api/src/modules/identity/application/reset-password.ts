@@ -39,7 +39,10 @@ export class ResetPassword {
     const passwordHash = await this.hasher.hash(newPassword);
     const now = this.clock.now();
 
-    await this.tokens.markUsed(record.id, now);
+    // Reclamar el token antes de cambiar nada: si dos peticiones llegan a la vez, solo una gana.
+    if (!(await this.tokens.markUsed(record.id, now))) {
+      throw new UnauthorizedError('Token ya utilizado', 'RESET_TOKEN_USED');
+    }
     await this.users.updatePassword(record.userId, passwordHash);
     await this.refreshTokens.revokeAllForUser(record.userId, now);
   }

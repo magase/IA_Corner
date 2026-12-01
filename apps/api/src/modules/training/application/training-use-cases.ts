@@ -20,7 +20,8 @@ import {
 import { generateTrainingPlan, type GeneratorInput } from '../domain/plan-generator.js';
 import type { ExerciseCandidateReader, PlanPersonalizer, TrainingPlanRepository } from './ports.js';
 
-export type PlanMode = { mode: 'TEMPLATE' } | { mode: 'AI'; request: string };
+export type PlanMode =
+  { mode: 'TEMPLATE' } | { mode: 'AI'; request: string; consentToAiProcessing: true };
 
 export class GenerateTrainingPlan {
   constructor(
@@ -93,7 +94,8 @@ export class GenerateTrainingPlan {
       ...draft,
       source: mode.mode,
       startsOn: new Date(Date.UTC(today.getUTCFullYear(), today.getUTCMonth(), today.getUTCDate())),
-      params: { ...input },
+      // Se guarda cuándo se consintió el envío a la IA: el consentimiento debe poder demostrarse.
+      params: mode.mode === 'AI' ? { ...input, aiConsentAt: today.toISOString() } : { ...input },
       aiRationale: rationale,
     });
     const saved = await this.plans.findActive(userId, locale);

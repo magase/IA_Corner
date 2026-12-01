@@ -33,3 +33,7 @@ export class ConflictError extends DomainError {
 export class PremiumRequiredError extends DomainError {
   readonly code = 'PREMIUM_REQUIRED';
 }
+/** Un servicio externo (p. ej. la IA) falló o devolvió algo inutilizable: reintentar más tarde. */
+export class ServiceUnavailableError extends DomainError {
+  readonly code = 'SERVICE_UNAVAILABLE';
+}

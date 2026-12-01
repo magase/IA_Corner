@@ -94,7 +94,9 @@ export class PlansApi {
   private readonly api = inject(ApiService);
   training = () => this.api.get<TrainingPlanDto>('/me/plans/training');
   generateTraining = (
-    mode: { mode: 'TEMPLATE' } | { mode: 'AI'; request: string } = { mode: 'TEMPLATE' },
+    mode: { mode: 'TEMPLATE' } | { mode: 'AI'; request: string; consentToAiProcessing: true } = {
+      mode: 'TEMPLATE',
+    },
   ) => this.api.post<TrainingPlanDto>('/me/plans/training', mode);
   nutrition = () => this.api.get<NutritionPlanDto>('/me/plans/nutrition');
   generateNutrition = (kind: 'GENERAL' | 'CALCULATED' = 'GENERAL') =>

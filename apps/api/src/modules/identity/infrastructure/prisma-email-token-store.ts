@@ -36,8 +36,12 @@ export class PrismaEmailTokenStore implements EmailTokenStore {
       : null;
   }
 
-  async markUsed(id: string, at: Date): Promise<void> {
-    await this.db.emailToken.update({ where: { id }, data: { usedAt: at } });
+  async markUsed(id: string, at: Date): Promise<boolean> {
+    const { count } = await this.db.emailToken.updateMany({
+      where: { id, usedAt: null },
+      data: { usedAt: at },
+    });
+    return count === 1;
   }
 
   async revokeAllForUser(userId: string, purpose: EmailTokenPurpose): Promise<void> {

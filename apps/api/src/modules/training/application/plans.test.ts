@@ -98,14 +98,14 @@ describe('GenerateTrainingPlan', () => {
 
   it('AI mode is premium; premium without personalizer reports unavailable', async () => {
     await expect(
-      s.gen.execute('u1', { mode: 'AI', request: 'más cardio' }, 'es'),
+      s.gen.execute('u1', { mode: 'AI', request: 'más cardio', consentToAiProcessing: true }, 'es'),
     ).rejects.toMatchObject({
       code: 'PREMIUM_REQUIRED',
       reason: 'AI_PERSONALIZED_PLAN',
     });
     s.ent.plans.set('u1', { tier: 'PREMIUM', addOns: [] });
     await expect(
-      s.gen.execute('u1', { mode: 'AI', request: 'más cardio' }, 'es'),
+      s.gen.execute('u1', { mode: 'AI', request: 'más cardio', consentToAiProcessing: true }, 'es'),
     ).rejects.toMatchObject({
       reason: 'AI_PLAN_UNAVAILABLE',
     });

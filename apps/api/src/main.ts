@@ -1,4 +1,6 @@
 /* eslint-disable no-console */
+import { resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { createApp } from './app.js';
 import { Argon2PasswordHasher } from './modules/identity/infrastructure/argon2-password-hasher.js';
 import { ConsoleMailer } from './modules/identity/infrastructure/console-mailer.js';
@@ -23,15 +25,21 @@ import {
 } from './modules/training/infrastructure/prisma-training.js';
 import { PrismaWorkoutRepository } from './modules/workouts/infrastructure/prisma-workout-repository.js';
 import { loadEnv } from './shared/infrastructure/config/env.js';
+import { describeError } from './shared/infrastructure/logging.js';
 import { FakePaymentGateway } from './modules/billing/infrastructure/fake-payment-gateway.js';
 import { PrismaSubscriptionRepository } from './modules/billing/infrastructure/prisma-subscription-repository.js';
 import { StripePaymentGateway } from './modules/billing/infrastructure/stripe-payment-gateway.js';
+import { ClaudePlanPersonalizer } from './modules/training/infrastructure/claude-plan-personalizer.js';
 import { PrismaEntitlementsReader } from './shared/infrastructure/persistence/prisma-entitlements-reader.js';
 import { createPrismaClient } from './shared/infrastructure/persistence/prisma-client.js';
 import { PrismaHealthChecker } from './shared/infrastructure/persistence/prisma-health-checker.js';
 import { CryptoIdGenerator, SystemClock } from './shared/infrastructure/system.js';
 
 const env = loadEnv();
+/** Raíz del monorepo (este fichero compila a apps/api/dist/main.js). */
+const repoRoot = fileURLToPath(new URL('../../../', import.meta.url));
+/** STATIC_DIR relativo se interpreta desde la raíz del repo, sea cual sea el cwd. */
+const staticDir = env.STATIC_DIR ? resolve(repoRoot, env.STATIC_DIR) : '';
 const prisma = createPrismaClient(env.DATABASE_URL);
 const clock = new SystemClock();
 
@@ -55,6 +63,7 @@ const server = createApp({
     cookieSecure: env.COOKIE_SECURE,
     trustProxyHops: env.TRUST_PROXY_HOPS,
     appUrl: env.APP_URL,
+    ...(staticDir ? { staticDir } : {}),
   },
   clock,
   ids: new CryptoIdGenerator(),
@@ -80,7 +89,10 @@ const server = createApp({
   payments,
   subscriptions: new PrismaSubscriptionRepository(prisma),
   stripePriceId: env.STRIPE_PRICE_ID,
-  logger: { error: (m, e) => console.error(m, e instanceof Error ? e.message : e) },
+  ...(env.ANTHROPIC_API_KEY
+    ? { planPersonalizer: new ClaudePlanPersonalizer(env.ANTHROPIC_API_KEY) }
+    : {}),
+  logger: { error: (m, e) => console.error(m, describeError(e)) },
 });
 
 server.listen(env.PORT, () => console.log(`Corner API escuchando en :${env.PORT}`));

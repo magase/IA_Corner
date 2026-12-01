@@ -44,7 +44,9 @@ const uid = () => `00000000-0000-4000-8000-${String(++seq).padStart(12, '0')}`;
 
 export class InMemoryTrainingPlans implements TrainingPlanRepository {
   readonly plans: (TrainingPlanDto & { userId: string; active: boolean })[] = [];
+  lastParams: Record<string, unknown> | null = null;
   async replaceActive(userId: string, p: Parameters<TrainingPlanRepository['replaceActive']>[1]) {
+    this.lastParams = p.params;
     this.plans.filter((x) => x.userId === userId).forEach((x) => (x.active = false));
     const id = uid();
     this.plans.push({

@@ -13,11 +13,13 @@
     "test:cov": "vitest run --coverage",
     "prisma:generate": "prisma generate",
     "prisma:migrate": "prisma migrate dev",
+    "prisma:deploy": "prisma migrate deploy",
     "prisma:validate": "prisma validate",
     "prisma:seed": "prisma db seed",
     "postprisma:migrate": "prisma generate"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.14.0",
     "@corner/shared": "^0.1.0",
     "@node-rs/argon2": "^2.2.2",
     "@prisma/adapter-mariadb": "^7.10.1",

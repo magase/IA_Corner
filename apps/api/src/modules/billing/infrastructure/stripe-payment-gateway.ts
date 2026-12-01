@@ -1,9 +1,12 @@
 import Stripe from 'stripe';
-import type {
-  CheckoutParams,
-  PaymentGateway,
-  PortalParams,
-  SubscriptionEvent,
+import {
+  InvalidWebhookSignatureError,
+  type CheckoutParams,
+  type PaymentGateway,
+  type PortalParams,
+  type ProviderSubscriptionStatus,
+  type SubscriptionEvent,
+  type WebhookEnvelope,
 } from '../application/ports.js';
 
 export class StripePaymentGateway implements PaymentGateway {
@@ -38,73 +41,80 @@ export class StripePaymentGateway implements PaymentGateway {
     return { url: session.url };
   }
 
-  parseWebhookEvent(payload: Buffer, signature: string): SubscriptionEvent {
-    const event = this.stripe.webhooks.constructEvent(payload, signature, this.webhookSecret);
-    return this.mapEvent(event);
+  async parseWebhookEvent(payload: Buffer, signature: string): Promise<WebhookEnvelope> {
+    let event: Stripe.Event;
+    try {
+      event = this.stripe.webhooks.constructEvent(payload, signature, this.webhookSecret);
+    } catch (err) {
+      if (err instanceof Stripe.errors.StripeSignatureVerificationError) {
+        throw new InvalidWebhookSignatureError();
+      }
+      throw err;
+    }
+    return {
+      eventId: event.id,
+      occurredAt: new Date(event.created * 1000),
+      event: await this.mapEvent(event),
+    };
   }
 
-  private mapEvent(event: Stripe.Event): SubscriptionEvent {
+  private async mapEvent(event: Stripe.Event): Promise<SubscriptionEvent> {
     switch (event.type) {
       case 'checkout.session.completed':
-        return this.handleCheckout(event.data.object as Stripe.Checkout.Session);
+        return this.handleCheckout(event.data.object);
 
-      case 'customer.subscription.updated':
-        return this.handleSubUpdated(event.data.object as Stripe.Subscription);
+      case 'customer.subscription.updated': {
+        const sub = event.data.object;
+        const periodEnd = subscriptionPeriodEnd(sub);
+        return {
+          type: 'subscription_updated',
+          subscriptionId: sub.id,
+          status: sub.status as ProviderSubscriptionStatus,
+          ...(periodEnd ? { currentPeriodEnd: periodEnd } : {}),
+          cancelAtPeriodEnd: sub.cancel_at_period_end,
+        };
+      }
 
       case 'customer.subscription.deleted':
-        return {
-          type: 'subscription_deleted',
-          subscriptionId: (event.data.object as Stripe.Subscription).id,
-        };
+        return { type: 'subscription_deleted', subscriptionId: event.data.object.id };
 
-      case 'invoice.paid':
-        return this.handleInvoicePaid(event.data.object as Stripe.Invoice);
+      case 'invoice.paid': {
+        const invoice = event.data.object;
+        const subscriptionId = strId(invoice.parent?.subscription_details?.subscription ?? null);
+        if (!subscriptionId) return { type: 'ignored' };
+        const end = invoice.lines?.data?.[0]?.period?.end;
+        return {
+          type: 'invoice_paid',
+          subscriptionId,
+          ...(end ? { currentPeriodEnd: new Date(end * 1000) } : {}),
+        };
+      }
 
       default:
         return { type: 'ignored' };
     }
   }
 
-  private handleCheckout(session: Stripe.Checkout.Session): SubscriptionEvent {
+  private async handleCheckout(session: Stripe.Checkout.Session): Promise<SubscriptionEvent> {
     if (session.mode !== 'subscription') return { type: 'ignored' };
     const userId = session.metadata?.userId;
     const subscriptionId = strId(session.subscription);
     const customerId = strId(session.customer);
     if (!userId || !subscriptionId || !customerId) return { type: 'ignored' };
-    return {
-      type: 'checkout_completed',
-      userId,
-      subscriptionId,
-      customerId,
-      currentPeriodEnd: new Date(Date.now() + 30 * 86_400_000),
-    };
+    // La sesión de checkout no trae el fin de periodo: se lee de la suscripción real
+    // (planes anuales, periodos de prueba…) en vez de suponer 30 días.
+    const sub = await this.stripe.subscriptions.retrieve(subscriptionId);
+    const currentPeriodEnd = subscriptionPeriodEnd(sub);
+    if (!currentPeriodEnd) throw new Error('Stripe subscription without current_period_end');
+    return { type: 'checkout_completed', userId, subscriptionId, customerId, currentPeriodEnd };
   }
+}
 
-  private handleSubUpdated(sub: Stripe.Subscription): SubscriptionEvent {
-    const periodEnd = sub.items?.data?.[0]?.current_period_end;
-    return {
-      type: 'subscription_updated',
-      subscriptionId: sub.id,
-      status: sub.status as 'active' | 'past_due' | 'canceled' | 'unpaid',
-      currentPeriodEnd: periodEnd
-        ? new Date(periodEnd * 1000)
-        : new Date(Date.now() + 30 * 86_400_000),
-      cancelAtPeriodEnd: sub.cancel_at_period_end,
-    };
-  }
-
-  private handleInvoicePaid(invoice: Stripe.Invoice): SubscriptionEvent {
-    const subscriptionId = strId(invoice.parent?.subscription_details?.subscription ?? null);
-    if (!subscriptionId) return { type: 'ignored' };
-    const periodEnd = invoice.lines?.data?.[0]?.period?.end;
-    return {
-      type: 'invoice_paid',
-      subscriptionId,
-      currentPeriodEnd: periodEnd
-        ? new Date(periodEnd * 1000)
-        : new Date(Date.now() + 30 * 86_400_000),
-    };
-  }
+function subscriptionPeriodEnd(sub: Stripe.Subscription): Date | undefined {
+  const ends = (sub.items?.data ?? [])
+    .map((i) => i.current_period_end)
+    .filter((n): n is number => typeof n === 'number');
+  return ends.length ? new Date(Math.max(...ends) * 1000) : undefined;
 }
 
 function strId(ref: string | { id: string } | null | undefined): string | undefined {

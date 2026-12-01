@@ -33,10 +33,15 @@ export class PlanStore {
     return this.run(() => this.api.training());
   }
 
-  /** Genera un plan nuevo. `request` → plan personalizado con IA (premium). */
+  /**
+   * Genera un plan nuevo. `request` → plan personalizado con IA (premium); solo se llama
+   * tras aceptar el aviso de envío de datos a la IA, por eso el consentimiento va a `true`.
+   */
   async generate(request?: string): Promise<TrainingPlanDto | null> {
     return this.run(() =>
-      this.api.generateTraining(request ? { mode: 'AI', request } : { mode: 'TEMPLATE' }),
+      this.api.generateTraining(
+        request ? { mode: 'AI', request, consentToAiProcessing: true } : { mode: 'TEMPLATE' },
+      ),
     );
   }
 

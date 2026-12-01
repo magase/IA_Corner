@@ -72,6 +72,8 @@
     "RESET_TOKEN_USED": "Este enlace ya fue utilizado.",
     "RESET_TOKEN_EXPIRED": "El enlace ha caducado. Solicita uno nuevo.",
     "ALREADY_PREMIUM": "Ya tienes una suscripción Premium activa.",
-    "NO_SUBSCRIPTION": "No tienes una suscripción activa."
+    "NO_SUBSCRIPTION": "No tienes una suscripción activa.",
+    "AI_UNAVAILABLE": "La personalización con IA no está disponible ahora mismo. Inténtalo más tarde.",
+    "AI_INVALID_RESPONSE": "La IA no ha podido generar un plan válido. Inténtalo de nuevo."
   }
 }

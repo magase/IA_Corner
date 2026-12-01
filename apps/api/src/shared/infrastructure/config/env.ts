@@ -35,7 +35,31 @@ const EnvSchema = z.object({
   STRIPE_SECRET_KEY: z.string().default(''),
   STRIPE_WEBHOOK_SECRET: z.string().default(''),
   STRIPE_PRICE_ID: z.string().default(''),
+  /** Anthropic — vacío = sin personalización IA. */
+  ANTHROPIC_API_KEY: z.string().default(''),
+  /** Carpeta con la build web de la app para servirla desde la API. Vacío = solo API. */
+  STATIC_DIR: z.string().default(''),
 });
+
+/** En producción no se permiten los sustitutos de desarrollo ni la configuración insegura. */
+function productionIssues(e: z.infer<typeof EnvSchema>): string[] {
+  if (e.NODE_ENV !== 'production') return [];
+  const issues: string[] = [];
+  const required = [
+    // ConsoleMailer escribiría en los logs los enlaces con tokens de verificación/recuperación.
+    'SMTP_HOST',
+    // FakePaymentGateway es solo para desarrollo.
+    'STRIPE_SECRET_KEY',
+    'STRIPE_WEBHOOK_SECRET',
+    'STRIPE_PRICE_ID',
+  ] as const;
+  for (const key of required) {
+    if (!e[key]) issues.push(`${key}: obligatorio en producción`);
+  }
+  if (e.COOKIE_SECURE === false) issues.push('COOKIE_SECURE: no puede ser false en producción');
+  if (!e.APP_URL.startsWith('https://')) issues.push('APP_URL: debe usar https en producción');
+  return issues;
+}
 
 type RawEnv = z.infer<typeof EnvSchema>;
 export type Env = Omit<RawEnv, 'COOKIE_SECURE'> & { COOKIE_SECURE: boolean };
@@ -47,6 +71,8 @@ export function loadEnv(source: NodeJS.ProcessEnv = process.env): Env {
     throw new Error(`Configuración inválida: ${issues}`);
   }
   const e = parsed.data;
+  const prodIssues = productionIssues(e);
+  if (prodIssues.length > 0) throw new Error(`Configuración inválida: ${prodIssues.join('; ')}`);
   // Seguro por defecto: desactivarlo exige COOKIE_SECURE=false explícito.
   return { ...e, COOKIE_SECURE: e.COOKIE_SECURE ?? true };
 }

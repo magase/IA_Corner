@@ -22,7 +22,9 @@ export class VerifyEmail {
       throw new UnauthorizedError('Token expirado', 'EMAIL_TOKEN_EXPIRED');
     }
 
-    await this.tokens.markUsed(record.id, this.clock.now());
+    if (!(await this.tokens.markUsed(record.id, this.clock.now()))) {
+      throw new UnauthorizedError('Token ya utilizado', 'EMAIL_TOKEN_USED');
+    }
     await this.users.markEmailVerified(record.userId, this.clock.now());
   }
 }

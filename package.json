@@ -19,6 +19,7 @@
     "typecheck": "npm run typecheck --workspaces --if-present",
     "test": "npm run test --workspaces --if-present",
     "build": "npm run build --workspaces --if-present",
+    "build:prod": "npm run prisma:generate -w @corner/api && npm run build && npm run prisma:deploy -w @corner/api && npm run prisma:seed -w @corner/api",
     "start": "bash scripts/start.sh",
     "stop": "bash scripts/stop.sh",
     "db:up": "docker compose up -d mysql",
