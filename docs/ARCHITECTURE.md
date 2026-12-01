@@ -45,7 +45,23 @@ Límite alcanzado → `PremiumRequiredError` → HTTP 402 → el front muestra e
 
 ## Pagos
 
-Puerto `PaymentGateway`. MVP: `FakePaymentGateway`. Después: Stripe (web) y RevenueCat (App Store / Google Play).
+Puerto `PaymentGateway`. Adaptadores: `StripePaymentGateway` (web) y `FakePaymentGateway` (desarrollo y tests;
+prohibido en producción). Pendiente: RevenueCat (App Store / Google Play).
+
+## Despliegue (fase 6c)
+
+- **Un solo proceso Node:** la API sirve la build web de Angular (`STATIC_DIR`, `shared/infrastructure/http/static-files.ts`).
+  Solo atiende GET/HEAD fuera de `/api`, bloquea rutas con `..` o ficheros ocultos, devuelve `index.html` para las
+  rutas de la SPA y 404 para recursos que no existen. Los ficheros con hash se cachean como `immutable`.
+- **CSP propia para la web:** `script-src 'self'` más Google Identity Services; estilos inline permitidos (Ionic);
+  `frame-ancestors 'none'`; `COOP: same-origin-allow-popups` para el popup de Google. La API mantiene
+  `default-src 'none'`. Angular se compila sin CSS crítico inline (`inlineCritical: false`) para no necesitar
+  manejadores `onload` inline.
+- **Apps nativas:** usan `nativeApiOrigin` (HTTPS) como base de la API; en web la ruta es relativa.
+- **Guardas de producción** (`config/env.ts`): con `NODE_ENV=production` la API no arranca sin SMTP ni Stripe, con
+  `COOKIE_SECURE=false` o con `APP_URL` sin HTTPS.
+- **Hostinger:** build `build:prod` (Prisma generate → build → `migrate deploy` → seed), entrada `apps/api/dist/main.js`.
+  Detalles en [INSTALL.md](INSTALL.md#8-bis-despliegue-en-hostinger-hosting-web-business).
 
 ## Seguridad
 
@@ -74,7 +90,7 @@ límite de tamaño de body, edad mínima 18, consentimiento RGPD de datos de sal
 - **Concurrencia del perfil:** el upsert bloquea la fila `User` (`SELECT … FOR UPDATE`) y vuelve a comprobar el consentimiento dentro de la transacción. Retirar el consentimiento sigue el mismo orden de bloqueo.
 - **Capas:** ESLint prohíbe en `domain` y `application` importar capas externas **y** librerías de infraestructura (`@prisma/client`, `zod`, `jose`, `@node-rs/*`, `node:*`).
 - **RGPD:** retirar el consentimiento borra el perfil y las métricas corporales. `GET /me/export` exporta los datos y `DELETE /me` borra la cuenta en cascada.
-- **Pendiente:** verificación de email y recuperación de contraseña (requieren un servicio de correo). Las cookies en apps nativas con Capacitor se resolverán con CapacitorHttp en la fase 5.
+- **Google en apps nativas:** el SDK nativo devuelve el mismo ID token y la API lo verifica igual; `GOOGLE_CLIENT_ID` incluye los client IDs web (Android lo usa como _server client ID_) e iOS. Las cookies de sesión en nativo las gestiona CapacitorHttp.
 
 ## Catálogo y wiki (fase 3)
 
@@ -109,6 +125,6 @@ límite de tamaño de body, edad mínima 18, consentimiento RGPD de datos de sal
 4. ✅ Generador determinista de entrenamiento y nutrición, registro con límite.
 5. ✅ App Angular/Ionic: tema Corner (rojo, negro, verde militar), onboarding, plan, registro, wiki.
 6. Producción lista:
-   - 6a. Verificación de email y recuperación de contraseña (puerto `Mailer`, tokens de un solo uso).
-   - 6b. Pasarela de pagos real (Stripe): webhooks, checkout, gestión de suscripción.
-   - 6c. Google OAuth en la app, IA para planes (adaptador Claude), deploy a producción (Hostinger VPS).
+   - 6a. ✅ Verificación de email y recuperación de contraseña (puerto `Mailer`, tokens de un solo uso con compare-and-set).
+   - 6b. ✅ Pasarela de pagos Stripe (checkout, portal, webhooks con idempotencia y ordenación). Adaptador Claude (`ClaudePlanPersonalizer`) con validación Zod, fallback de servidor, timeout y consentimiento RGPD. Logs sin datos personales.
+   - 6c. ✅ Google nativo en iOS/Android (`@capgo/capacitor-social-login`), la API sirve la app web (mismo origen), validación de configuración de producción y despliegue en Hostinger (hosting Business, auto-deploy desde GitHub) en https://ia-corner.simbad.net.

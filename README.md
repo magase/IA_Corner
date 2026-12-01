@@ -70,18 +70,19 @@ La guía paso a paso, con requisitos previos y solución de problemas, está en 
 
 ## Scripts
 
-| Comando                                   | Descripción                                       |
-| ----------------------------------------- | ------------------------------------------------- |
-| `npm test`                                | Ejecuta todos los tests                           |
-| `npm run lint` / `npm run lint:fix`       | ESLint, incluidas las reglas de capas hexagonales |
-| `npm run typecheck`                       | Comprobación de tipos de TypeScript               |
-| `npm run format` / `npm run format:check` | Prettier                                          |
-| `npm run build`                           | Compila todos los paquetes                        |
-| `npm run db:up` / `npm run db:down`       | Arranca o para MySQL en Docker                    |
-| `npm run dev -w @corner/api`              | API en modo watch                                 |
-| `npm run start -w @corner/api`            | API compilada (producción)                        |
-| `npm run prisma:migrate -w @corner/api`   | Crea y aplica migraciones                         |
-| `npm run test:cov -w @corner/api`         | Tests con cobertura                               |
+| Comando                                   | Descripción                                                              |
+| ----------------------------------------- | ------------------------------------------------------------------------ |
+| `npm test`                                | Ejecuta todos los tests                                                  |
+| `npm run lint` / `npm run lint:fix`       | ESLint, incluidas las reglas de capas hexagonales                        |
+| `npm run typecheck`                       | Comprobación de tipos de TypeScript                                      |
+| `npm run format` / `npm run format:check` | Prettier                                                                 |
+| `npm run build`                           | Compila todos los paquetes                                               |
+| `npm run build:prod`                      | Build de producción: Prisma, compilación, migraciones y seed (Hostinger) |
+| `npm run db:up` / `npm run db:down`       | Arranca o para MySQL en Docker                                           |
+| `npm run dev -w @corner/api`              | API en modo watch                                                        |
+| `npm run start -w @corner/api`            | API compilada (producción)                                               |
+| `npm run prisma:migrate -w @corner/api`   | Crea y aplica migraciones                                                |
+| `npm run test:cov -w @corner/api`         | Tests con cobertura                                                      |
 
 ## API
 
@@ -126,8 +127,9 @@ el paywall), `404`, `405`, `413` petición demasiado grande, `415` el body no es
 
 ## Documentación
 
-- [docs/INSTALL.md](docs/INSTALL.md): instalación y arranque
+- [docs/INSTALL.md](docs/INSTALL.md): instalación, arranque y despliegue en Hostinger
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): arquitectura, freemium, seguridad y hoja de ruta
+- [docs/API.md](docs/API.md): referencia completa de la API (rutas, auth, errores, rate limits)
 - [AGENTS.md](AGENTS.md): convenciones y reglas del repositorio
 
 ## Estado
@@ -137,5 +139,8 @@ el paywall), `404`, `405`, `413` petición demasiado grande, `415` el body no es
 - ✅ Fase 3: catálogo de 66 ejercicios, 50 drills en solitario (10+ por deporte), wiki de 39 artículos y menús (es/en).
 - ✅ Fase 4: plan de entrenamiento determinista, plan nutricional general (premium: cálculo de macros) y registro de entrenamientos con límite.
 - ✅ Fase 5: app Angular + Ionic (auth, onboarding, plan, registro, ejercicios, wiki, nutrición, ajustes, premium simulado).
+- ✅ Fase 6a: verificación de email y recuperación de contraseña (tokens de un solo uso con compare-and-set atómico).
+- ✅ Fase 6b: pasarela Stripe (checkout, portal, webhooks con idempotencia), adaptador Claude con validación Zod y fallback de servidor, consentimiento RGPD para IA, logs sin datos personales.
+- ✅ Fase 6c: login de Google nativo (iOS/Android), la API sirve la app web, guardas de configuración de producción y despliegue en Hostinger: **https://ia-corner.simbad.net**.
 
 Ver la hoja de ruta completa en [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md#hoja-de-ruta).

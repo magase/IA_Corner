@@ -3,8 +3,7 @@
 Este manual explica cómo dejar Corner funcionando en local para desarrollo, y cómo compilar y arrancar la API
 en modo producción.
 
-> Estado actual (fase 2): solo existe la API (`apps/api`), con autenticación y perfil. La app Angular/Ionic se añadirá en la fase 5 y
-> este manual se ampliará entonces.
+> Estado actual (fase 6 completada): API y app web en producción en https://ia-corner.simbad.net, con login de Google en web y nativo.
 
 ## 1. Requisitos previos
 
@@ -42,16 +41,27 @@ cp apps/api/.env.example apps/api/.env
 
 Edita `apps/api/.env`:
 
-| Variable            | Obligatoria | Descripción                                                                                                                                               | Valor en local                                                 |
-| ------------------- | ----------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------- |
-| `NODE_ENV`          | No          | `development` · `test` · `production`                                                                                                                     | `development`                                                  |
-| `PORT`              | No          | Puerto de la API                                                                                                                                          | `3000`                                                         |
-| `DATABASE_URL`      | **Sí**      | Cadena de conexión a MySQL                                                                                                                                | `mysql://corner:corner_dev@127.0.0.1:3306/corner`              |
-| `CORS_ORIGINS`      | No          | Orígenes permitidos, separados por comas                                                                                                                  | `http://localhost:4200,capacitor://localhost,http://localhost` |
-| `JWT_ACCESS_SECRET` | **Sí**      | Secreto del token de acceso (mínimo 32 caracteres)                                                                                                        | Genéralo (ver abajo)                                           |
-| `GOOGLE_CLIENT_ID`  | No          | Client IDs de OAuth de Google (web, iOS, Android) separados por comas. Vacío = login con Google desactivado                                               | Vacío                                                          |
-| `COOKIE_SECURE`     | No          | Marca la cookie de sesión como `Secure`. **Por defecto `true`**; pon `false` solo en desarrollo local por HTTP. Nunca `false` en producción               | `false`                                                        |
-| `TRUST_PROXY_HOPS`  | No          | Número de proxies inversos propios delante de la API. La IP del cliente se toma contando desde la derecha de `X-Forwarded-For`. `0` = ignorar la cabecera | `0`                                                            |
+| Variable                                                        | Obligatoria     | Descripción                                                                                                                                               | Valor en local                                                 |
+| --------------------------------------------------------------- | --------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------- |
+| `NODE_ENV`                                                      | No              | `development` · `test` · `production`                                                                                                                     | `development`                                                  |
+| `PORT`                                                          | No              | Puerto de la API                                                                                                                                          | `3000`                                                         |
+| `DATABASE_URL`                                                  | **Sí**          | Cadena de conexión a MySQL                                                                                                                                | `mysql://corner:corner_dev@127.0.0.1:3306/corner`              |
+| `CORS_ORIGINS`                                                  | No              | Orígenes permitidos, separados por comas                                                                                                                  | `http://localhost:4200,capacitor://localhost,http://localhost` |
+| `JWT_ACCESS_SECRET`                                             | **Sí**          | Secreto del token de acceso (mínimo 32 caracteres)                                                                                                        | Genéralo (ver abajo)                                           |
+| `GOOGLE_CLIENT_ID`                                              | No              | Client IDs de OAuth de Google (web, iOS, Android) separados por comas. Vacío = login con Google desactivado                                               | Vacío                                                          |
+| `COOKIE_SECURE`                                                 | No              | Marca la cookie de sesión como `Secure`. **Por defecto `true`**; pon `false` solo en desarrollo local por HTTP. Nunca `false` en producción               | `false`                                                        |
+| `TRUST_PROXY_HOPS`                                              | No              | Número de proxies inversos propios delante de la API. La IP del cliente se toma contando desde la derecha de `X-Forwarded-For`. `0` = ignorar la cabecera | `0`                                                            |
+| `STRIPE_SECRET_KEY`                                             | En producción   | Clave secreta de Stripe (`sk_live_…` / `sk_test_…`)                                                                                                       | Vacío = Stripe desactivado                                     |
+| `STRIPE_WEBHOOK_SECRET`                                         | En producción   | Secreto del webhook de Stripe (`whsec_…`). Configurar la URL del webhook en Stripe como `https://<dominio>/api/v1/webhooks/stripe`                        | Vacío                                                          |
+| `ANTHROPIC_API_KEY`                                             | Para IA premium | Clave de la API de Anthropic. Sin ella el adaptador Claude devuelve `503 AI_UNAVAILABLE`                                                                  | Vacío                                                          |
+| `STRIPE_PRICE_ID`                                               | En producción   | ID del precio de la suscripción premium (`price_…`)                                                                                                       | Vacío                                                          |
+| `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `SMTP_FROM` | En producción   | Servidor de correo. Vacío = los correos se imprimen en la terminal (solo desarrollo)                                                                      | Vacío                                                          |
+| `APP_URL`                                                       | No              | URL pública de la app (enlaces de los emails y retorno de Stripe). En producción debe ser `https://`                                                      | `http://localhost:4200`                                        |
+| `STATIC_DIR`                                                    | No              | Carpeta de la build web que sirve la propia API, relativa a la raíz del repo. En producción: `apps/app/dist/app/browser`                                  | Vacío                                                          |
+
+> En producción (`NODE_ENV=production`) la API **no arranca** si faltan `SMTP_HOST` o las tres variables de Stripe,
+> si `COOKIE_SECURE=false` o si `APP_URL` no usa HTTPS. Así se evita usar en producción los sustitutos de
+> desarrollo (el mailer de consola escribiría tokens en los logs).
 
 Para generar secretos seguros:
 
@@ -163,8 +173,21 @@ npm run cap:sync         # compila la web y la copia a los proyectos nativos
 npx cap open android     # o: npx cap open ios
 ```
 
-En el móvil la app no tiene el proxy de desarrollo: en producción la API debe servirse desde un dominio HTTPS y
-añadirse a `CORS_ORIGINS` (`capacitor://localhost`, `http://localhost` ya vienen en `.env.example`).
+En el móvil la app no tiene el proxy de desarrollo: llama a la API en `nativeApiOrigin`
+(`apps/app/src/environments/environment.ts`, hoy `https://ia-corner.simbad.net`). `CORS_ORIGINS` de producción debe
+incluir `capacitor://localhost` (iOS) y `https://localhost` (Android).
+
+**Login con Google en móvil.** Google Identity Services no funciona dentro del WebView, así que en iOS y Android se
+usa el SDK nativo con `@capgo/capacitor-social-login`. En Google Cloud Console → Credenciales crea:
+
+1. un client ID **Web** (ya lo usa la web): va en `googleClientId`, y Android lo usa como _server client ID_;
+2. un client ID **Android** con el paquete `app.corner.training` y la huella SHA-1 del certificado de firma
+   (`cd android && ./gradlew signingReport`). No se pone en el código, Google lo asocia por paquete y firma;
+3. un client ID **iOS** con el bundle ID `app.corner.training`: va en `googleIosClientId`. En Xcode, añade su
+   _reversed client ID_ (`com.googleusercontent.apps.…`) como URL Scheme en `Info.plist`.
+
+En la API, `GOOGLE_CLIENT_ID` debe llevar el client ID web y el de iOS separados por comas: son los `aud` que
+aceptará. Si un client ID está vacío, el botón de Google se oculta en esa plataforma.
 
 ## 7. Verificar la calidad
 
@@ -197,6 +220,55 @@ En producción:
 - si la API está detrás de un proxy inverso, definir `TRUST_PROXY_HOPS` con el número de proxies (normalmente `1`) para que el rate limit use la IP real del cliente. No lo actives sin proxy: cualquiera podría falsear su IP;
 - gestionar el proceso con un supervisor (por ejemplo `pm2` o systemd). La API se cierra limpiamente al
   recibir `SIGTERM` o `SIGINT`.
+
+## 8 bis. Despliegue en Hostinger (hosting web Business)
+
+Corner corre como **una sola app Node.js**: la API sirve también la build web de Angular (`STATIC_DIR`), así que
+la app y la API comparten origen y la cookie de sesión funciona sin CORS. Producción: **https://ia-corner.simbad.net**.
+
+**Ajustes de build** (hPanel → Sitios web → ia-corner.simbad.net → Node.js):
+
+| Ajuste               | Valor                                                             |
+| -------------------- | ----------------------------------------------------------------- |
+| Origen               | GitHub `magase/IA_Corner`, rama `main` (auto-deploy en cada push) |
+| Versión de Node      | 22                                                                |
+| Tipo de app          | Express                                                           |
+| Directorio raíz      | `.`                                                               |
+| Script de build      | `build:prod`                                                      |
+| Directorio de salida | (vacío)                                                           |
+| Fichero de entrada   | `apps/api/dist/main.js`                                           |
+
+`build:prod` genera el cliente de Prisma, compila `shared`, la API y la app, aplica las migraciones
+(`prisma migrate deploy`) y ejecuta el seed, que es idempotente. `.npmrc` incluye las devDependencies aunque
+`NODE_ENV=production`, porque el build las necesita.
+
+**Base de datos:** MySQL creada en hPanel. Desde la app se conecta a `127.0.0.1:3306`. El host `srvNNN.hstgr.io`
+solo sirve para conexiones remotas.
+
+**Variables de entorno** (hPanel → Node.js → Variables de entorno):
+
+| Variable                                                        | Valor                                                                  |
+| --------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| `NODE_ENV`                                                      | `production`                                                           |
+| `DATABASE_URL`                                                  | `mysql://<usuario>:<contraseña>@127.0.0.1:3306/<base>`                 |
+| `JWT_ACCESS_SECRET`                                             | aleatorio, 48 bytes o más                                              |
+| `APP_URL`                                                       | `https://ia-corner.simbad.net`                                         |
+| `CORS_ORIGINS`                                                  | `https://ia-corner.simbad.net,capacitor://localhost,https://localhost` |
+| `STATIC_DIR`                                                    | `apps/app/dist/app/browser`                                            |
+| `TRUST_PROXY_HOPS`                                              | `1` (Hostinger pone un proxy delante)                                  |
+| `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `STRIPE_PRICE_ID` | de Stripe                                                              |
+| `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `SMTP_FROM` | buzón de correo (p. ej. Hostinger Mail: `smtp.hostinger.com`, `465`)   |
+| `ANTHROPIC_API_KEY`                                             | opcional (planes con IA)                                               |
+| `GOOGLE_CLIENT_ID`                                              | client IDs web e iOS, separados por comas                              |
+
+> ⚠️ Desde la API de Hostinger, cambiar variables **reemplaza el conjunto completo**. Edítalas desde hPanel una a una.
+
+**Stripe:** configura el webhook en `https://ia-corner.simbad.net/api/v1/webhooks/stripe` con los eventos
+`checkout.session.completed`, `customer.subscription.updated` y `customer.subscription.deleted`.
+
+**Comprobación:** `curl https://ia-corner.simbad.net/api/v1/health` debe responder `{"status":"ok","database":"up"}`.
+Si la app no arranca, el log del build y del proceso en hPanel muestra el motivo, normalmente
+`Configuración inválida: ...` por una variable que falta.
 
 ## 9. Parar y limpiar
 
