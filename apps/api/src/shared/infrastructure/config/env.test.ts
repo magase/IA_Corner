@@ -41,6 +41,9 @@ describe('loadEnv', () => {
       APP_URL: 'https://corner.example.com',
       CORS_ORIGINS: 'https://corner.example.com',
       SMTP_HOST: 'smtp.example.com',
+      SMTP_USER: 'noreply@example.com',
+      SMTP_PASS: 'smtp-pass',
+      SMTP_FROM: 'Corner <noreply@example.com>',
       STRIPE_SECRET_KEY: 'sk_test_x',
       STRIPE_WEBHOOK_SECRET: 'whsec_x',
       STRIPE_PRICE_ID: 'price_x',
@@ -52,6 +55,13 @@ describe('loadEnv', () => {
 
     it('requires SMTP: the console mailer would log reset tokens', () => {
       expect(() => loadEnv({ ...prod, SMTP_HOST: '' })).toThrow(/SMTP_HOST/);
+    });
+
+    it('requires SMTP credentials and a real sender (the default would fail SPF/DMARC)', () => {
+      expect(() => loadEnv({ ...prod, SMTP_USER: '' })).toThrow(/SMTP_USER/);
+      expect(() => loadEnv({ ...prod, SMTP_PASS: '' })).toThrow(/SMTP_PASS/);
+      const { SMTP_FROM: _omit, ...withoutFrom } = prod;
+      expect(() => loadEnv(withoutFrom)).toThrow(/SMTP_FROM/);
     });
 
     it('requires Stripe keys: the fake gateway is for development only', () => {

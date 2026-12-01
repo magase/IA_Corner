@@ -11,6 +11,9 @@ const bool = z
   .optional()
   .transform((v) => (v === undefined ? undefined : v === 'true'));
 
+/** Remitente de desarrollo: es un dominio ajeno y en producción fallaría SPF/DKIM/DMARC. */
+const DEV_SMTP_FROM = 'Corner <noreply@corner.app>';
+
 const EnvSchema = z.object({
   NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
   PORT: z.coerce.number().int().positive().default(3000),
@@ -30,7 +33,7 @@ const EnvSchema = z.object({
   SMTP_PORT: z.coerce.number().int().min(0).max(65535).default(587),
   SMTP_USER: z.string().default(''),
   SMTP_PASS: z.string().default(''),
-  SMTP_FROM: z.string().default('Corner <noreply@corner.app>'),
+  SMTP_FROM: z.string().default(DEV_SMTP_FROM),
   /** Stripe — vacío = FakePaymentGateway (dev). */
   STRIPE_SECRET_KEY: z.string().default(''),
   STRIPE_WEBHOOK_SECRET: z.string().default(''),
@@ -48,6 +51,8 @@ function productionIssues(e: z.infer<typeof EnvSchema>): string[] {
   const required = [
     // ConsoleMailer escribiría en los logs los enlaces con tokens de verificación/recuperación.
     'SMTP_HOST',
+    'SMTP_USER',
+    'SMTP_PASS',
     // FakePaymentGateway es solo para desarrollo.
     'STRIPE_SECRET_KEY',
     'STRIPE_WEBHOOK_SECRET',
@@ -55,6 +60,9 @@ function productionIssues(e: z.infer<typeof EnvSchema>): string[] {
   ] as const;
   for (const key of required) {
     if (!e[key]) issues.push(`${key}: obligatorio en producción`);
+  }
+  if (e.SMTP_FROM === DEV_SMTP_FROM) {
+    issues.push('SMTP_FROM: usa una dirección del dominio autenticado del buzón SMTP');
   }
   if (e.COOKIE_SECURE === false) issues.push('COOKIE_SECURE: no puede ser false en producción');
   if (!e.APP_URL.startsWith('https://')) issues.push('APP_URL: debe usar https en producción');

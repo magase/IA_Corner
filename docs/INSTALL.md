@@ -59,8 +59,8 @@ Edita `apps/api/.env`:
 | `APP_URL`                                                       | No              | URL pública de la app (enlaces de los emails y retorno de Stripe). En producción debe ser `https://`                                                      | `http://localhost:4200`                                        |
 | `STATIC_DIR`                                                    | No              | Carpeta de la build web que sirve la propia API, relativa a la raíz del repo. En producción: `apps/app/dist/app/browser`                                  | Vacío                                                          |
 
-> En producción (`NODE_ENV=production`) la API **no arranca** si faltan `SMTP_HOST` o las tres variables de Stripe,
-> si `COOKIE_SECURE=false` o si `APP_URL` no usa HTTPS. Así se evita usar en producción los sustitutos de
+> En producción (`NODE_ENV=production`) la API **no arranca** si faltan `SMTP_HOST`, `SMTP_USER`, `SMTP_PASS` o las tres
+> variables de Stripe, si `SMTP_FROM` conserva el valor de ejemplo, si `COOKIE_SECURE=false` o si `APP_URL` no usa HTTPS. Así se evita usar en producción los sustitutos de
 > desarrollo (el mailer de consola escribiría tokens en los logs).
 
 Para generar secretos seguros:
@@ -262,6 +262,10 @@ solo sirve para conexiones remotas.
 | `GOOGLE_CLIENT_ID`                                              | client IDs web e iOS, separados por comas                              |
 
 > ⚠️ Desde la API de Hostinger, cambiar variables **reemplaza el conjunto completo**. Edítalas desde hPanel una a una.
+
+**Correo:** `SMTP_USER` es la dirección completa del buzón y `SMTP_FROM` debe usar esa misma dirección
+(p. ej. `Corner <noreply@simbad.net>`). El dominio del remitente necesita MX, SPF, DKIM y DMARC de Hostinger
+Mail; `simbad.net` ya los tiene. Un buzón en `ia-corner.simbad.net` necesitaría sus propios registros.
 
 **Stripe:** configura el webhook en `https://ia-corner.simbad.net/api/v1/webhooks/stripe` con los eventos
 `checkout.session.completed`, `customer.subscription.updated` y `customer.subscription.deleted`.
