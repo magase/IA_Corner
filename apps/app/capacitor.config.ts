@@ -7,6 +7,8 @@ const config: CapacitorConfig = {
   plugins: {
     // Peticiones nativas: gestiona las cookies de sesión fuera del WebView.
     CapacitorHttp: { enabled: true },
+    // Android: iconos claros en las barras del sistema (la app solo tiene tema oscuro).
+    SystemBars: { style: 'DARK' },
   },
 };
 

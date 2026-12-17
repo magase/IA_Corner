@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Fondo de la app (ion-background-color). Lo usan la ventana y las barras del sistema. -->
+    <color name="cornerBackground">#0B0B0C</color>
+</resources>

@@ -2,3 +2,5 @@ node_modules
 dist
 coverage
 package-lock.json
+# Proyecto nativo de Capacitor (generado)
+apps/app/android

@@ -165,13 +165,18 @@ valor en `GOOGLE_CLIENT_ID` de `apps/api/.env`. Si está vacío, el botón de Go
 
 ### Móvil (Capacitor)
 
+El proyecto de Android ya está en el repositorio (`apps/app/android`); no hace falta `npx cap add android`.
+
 ```bash
 cd apps/app
-npx cap add android      # requiere Android Studio
 npx cap add ios          # requiere macOS con Xcode
 npm run cap:sync         # compila la web y la copia a los proyectos nativos
-npx cap open android     # o: npx cap open ios
+npx cap open android     # Android Studio
+npx cap open ios
 ```
+
+Android necesita **JDK 21** (Gradle no admite JDK 25): Android Studio trae el suyo; por terminal,
+exporta `JAVA_HOME` a un JDK 21 antes de `./gradlew assembleDebug`.
 
 En el móvil la app no tiene el proxy de desarrollo: llama a la API en `nativeApiOrigin`
 (`apps/app/src/environments/environment.ts`, hoy `https://ia-corner.simbad.net`). `CORS_ORIGINS` de producción debe
