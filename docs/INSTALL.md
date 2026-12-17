@@ -165,12 +165,14 @@ valor en `GOOGLE_CLIENT_ID` de `apps/api/.env`. Si está vacío, el botón de Go
 
 ### Móvil (Capacitor)
 
+El proyecto de iOS ya está en el repositorio (`apps/app/ios`); no hace falta `npx cap add ios`.
+
 ```bash
 cd apps/app
 npx cap add android      # requiere Android Studio
-npx cap add ios          # requiere macOS con Xcode
 npm run cap:sync         # compila la web y la copia a los proyectos nativos
-npx cap open android     # o: npx cap open ios
+npx cap open ios         # Xcode (macOS). Usa Swift Package Manager, sin CocoaPods
+npx cap open android
 ```
 
 En el móvil la app no tiene el proxy de desarrollo: llama a la API en `nativeApiOrigin`
